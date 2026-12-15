@@ -16,6 +16,7 @@ Sólo escucha en 127.0.0.1 (este computador). En GitHub Pages no existe /api, as
 versión publicada no muestra la edición.
 """
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -47,6 +48,53 @@ CAPAS = {
                    "obligatorios": [], "largo": "KM", "largo_al_editar": False},
 }
 CANDADO = threading.Lock()   # un guardado a la vez
+
+# ---------- Modo participación: aportes registrados en talleres e instancias con actores
+# Un archivo GeoJSON por instancia en <Visor_capas>/participacion/<id>.geojson (con "meta": nombre, fecha, etc.).
+# Cada guardado deja un respaldo y vuelve a generar data/participacion.js (lo lee el visor sin servidor).
+PARTICIPACION = pr.ENTRADA / "participacion"
+SALIDA_PART = RAIZ / "data" / "participacion.js"
+ID_OK = re.compile(r"^[a-z0-9][a-z0-9_-]{0,80}$")
+
+
+def instancias():
+    PARTICIPACION.mkdir(parents=True, exist_ok=True)
+    out = []
+    for f in sorted(PARTICIPACION.glob("*.geojson")):
+        try:
+            j = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        out.append({"id": f.stem, "meta": j.get("meta", {}), "features": j.get("features", [])})
+    return out
+
+
+def escribir_js_participacion():
+    datos = {"generado": datetime.now().strftime("%Y-%m-%d %H:%M"), "instancias": instancias()}
+    SALIDA_PART.write_text("window.PARTICIPACION = " + json.dumps(datos, ensure_ascii=False) + ";\n", encoding="utf-8")
+
+
+def guardar_instancia(iid, cuerpo):
+    if not ID_OK.match(iid):
+        raise ValueError("identificador de instancia inválido")
+    feats = cuerpo.get("features")
+    if not isinstance(feats, list):
+        raise ValueError("faltan los aportes")
+    for f in feats:
+        if (f.get("geometry") or {}).get("type") not in ("Point", "LineString", "Polygon"):
+            raise ValueError("geometría no permitida")
+    PARTICIPACION.mkdir(parents=True, exist_ok=True)
+    archivo = PARTICIPACION / f"{iid}.geojson"
+    if archivo.exists():
+        resp = PARTICIPACION / "respaldos"
+        resp.mkdir(exist_ok=True)
+        shutil.copy2(archivo, resp / f"{iid}_{datetime.now():%Y%m%d_%H%M%S}.geojson")
+    fc = {"type": "FeatureCollection", "meta": cuerpo.get("meta", {}), "features": feats}
+    tmp = archivo.with_suffix(".guardando")
+    tmp.write_text(json.dumps(fc, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(tmp, archivo)
+    escribir_js_participacion()
+    return {"aportes": len(feats), "archivo": str(archivo)}
 
 
 def leer(capa):
@@ -203,7 +251,10 @@ class Manejador(SimpleHTTPRequestHandler):
         if p is None:
             return
         if p == ["estado"]:
-            return self._json(200, {"edicion": True, "capas": {k: v["nombre"] for k, v in CAPAS.items()}})
+            return self._json(200, {"edicion": True, "participacion": True,
+                                     "capas": {k: v["nombre"] for k, v in CAPAS.items()}})
+        if p == ["participacion"]:
+            return self._json(200, {"instancias": instancias(), "carpeta": str(PARTICIPACION)})
         if len(p) == 2 and p[0] == "capa" and p[1] in CAPAS:
             try:
                 return self._json(200, capa_para_editar(p[1]))
@@ -215,6 +266,18 @@ class Manejador(SimpleHTTPRequestHandler):
         p = self._api()
         if p is None:
             return
+        if len(p) == 2 and p[0] == "participacion":
+            try:
+                largo = int(self.headers.get("Content-Length", 0))
+                cuerpo = json.loads(self.rfile.read(largo).decode("utf-8"))
+                with CANDADO:
+                    r = guardar_instancia(p[1], cuerpo)
+                print(f"Participación guardada: {r}")
+                return self._json(200, {"ok": True, **r})
+            except ValueError as e:
+                return self._json(400, {"error": str(e)})
+            except Exception as e:  # noqa: BLE001
+                return self._json(500, {"error": f"error al guardar: {e}"})
         if not (len(p) == 2 and p[0] == "capa" and p[1] in CAPAS):
             return self._json(404, {"error": "no existe"})
         try:

@@ -3,11 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Análisis de factibilidad de ejes priorizados</title>
+<title>Visor interno · Actores clave y factibilidad</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="data/datos.js?v=202611271048"></script>
 <script src="data/capas.js?v=202611271048"></script>
+<script src="data/actores.js"></script>
+<script src="data/participacion.js"></script>
+<script src="data/planificacion.js"></script>
+<script src="data/cifrado.js"></script><!-- planificación, actores y participación cifrados: lo único que se publica de las etapas 3 a 5 --><!-- PIIMEP y PLADECO comunales (lo genera procesar_planificacion.py) --><!-- aportes de talleres (lo genera servidor.py al guardar) --><!-- actores clave y conflictos (sólo en este repositorio privado) -->
 <script src="config.js"></script>
 <script src="config.local.js"></script><!-- claves privadas: sólo existe en el computador local, no se publica -->
 <style>
@@ -347,6 +351,30 @@
     #sv { width: 100%; height: 50%; border-left: 0; border-top: 1px solid var(--line); }
     #panelDer { width: 100%; max-height: 30%; border-left: 0; border-bottom: 1px solid var(--line); }
   }
+  /* Metodología de actores clave (diálogo) */
+  .btnMetodo { display: flex; align-items: center; gap: 8px; width: 100%; margin: -6px 0 14px; padding: 7px 10px;
+    border: 1px dashed #c9dcf3; border-radius: 8px; background: #f6f9fe; font: inherit; font-size: 12px; color: var(--ink);
+    cursor: pointer; text-align: left; }
+  .btnMetodo:hover { background: #ebf2fc; }
+  .btnMetodo .n { flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 10.5px; font-weight: 700; background: #e9e8e3; color: var(--ink-2); }
+  .btnMetodo small { color: var(--accent); margin-left: auto; white-space: nowrap; }
+  #dlgMetodo { width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); border: 0; border-radius: 12px;
+    padding: 0; box-shadow: 0 10px 40px rgba(0,0,0,.25); color: var(--ink); background: var(--surface); }
+  #dlgMetodo::backdrop { background: rgba(20,20,20,.35); }
+  #dlgMetodo .cabM { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  #dlgMetodo .cabM h2 { margin: 0; font-size: 16px; text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 600; }
+  #dlgMetodo .cabM button { border: 1px solid var(--line); background: #fff; border-radius: 6px; cursor: pointer; font: inherit; padding: 3px 10px; }
+  #dlgMetodo .cuerpoM { padding: 6px 20px 20px; font-size: 13px; line-height: 1.5; }
+  #dlgMetodo h3 { font-size: 13.5px; margin: 16px 0 4px; }
+  #dlgMetodo p, #dlgMetodo li { color: var(--ink-2); margin: 4px 0; }
+  #dlgMetodo ol, #dlgMetodo ul { padding-left: 20px; margin: 4px 0; }
+  #dlgMetodo table { border-collapse: collapse; width: 100%; font-size: 12px; margin: 6px 0; }
+  #dlgMetodo th, #dlgMetodo td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+  #dlgMetodo th { background: #f0efec; font-weight: 600; }
+  #dlgMetodo .regla { background: #fff7cc; border-radius: 6px; padding: 8px 10px; color: var(--ink); }
+  #dlgMetodo .ref { font-size: 11.5px; }
 </style>
 </head>
 <body>
@@ -363,6 +391,8 @@
       <div class="paso actual" aria-current="step"><span class="n">2</span>
         <span><b>Factibilidad</b><small>Este visor</small></span></div>
     </nav>
+    <button type="button" class="btnMetodo" id="abrirMetodo" title="Cómo se identifican y priorizan los actores clave">
+      <span class="n">4</span><span><b>Actores clave y conflictos</b></span><small>Metodología</small></button>
 
     <div id="vistaRed">
     <p class="sub" id="subtitulo"></p>
@@ -1316,10 +1346,11 @@ document.getElementById("vistas").innerHTML = `<button data-v="red" role="tab">R
     d.partes ? "S. " + esc(d.nombre.replace(/^Sistemas\s+/i, "").replace(/^./, c => c.toUpperCase())) : "S. " + esc(d.nombre)}</button>`).join("");
 document.querySelectorAll("#vistas button").forEach(b => b.onclick = () => {
   vista = b.dataset.v; factSel = null;
-  history.replaceState(null, "", vista === "red" ? location.pathname + location.search : "#" + vista);
+  history.replaceState(null, "", "#" + vista);   // "#red" deja la red al recargar
   aplicarVista(true);
 });
 if (DETALLE.some(d => d.cod === location.hash.slice(1))) vista = location.hash.slice(1);
+else if (location.hash !== "#red" && DETALLE.some(d => d.cod === "NSVM")) vista = "NSVM";   // al abrir: sistemas consolidados
 
 const CAPAS_RED = ["ex-act", "ex-act-casing", "br", "sis-otros", ...CAPAS_SIS];
 const CAPAS_DET = ["det-hover", "det-casing", "det-tramos", "det-conf", "det-conf-n", "det-perf", "det-perf-n"];
@@ -2130,5 +2161,80 @@ function bbox(fc) {
 </script>
 <!-- edición de capas: sólo se activa con el servidor local (abrir_visor.bat -> servidor.py) -->
 <script src="editor.js"></script>
+<dialog id="dlgMetodo" aria-labelledby="tituloMetodo">
+  <div class="cabM"><h2 id="tituloMetodo">Metodología: identificación de actores clave y conflictos</h2>
+    <button type="button" id="cerrarMetodo" aria-label="Cerrar">Cerrar</button></div>
+  <div class="cuerpoM">
+    <p>Esta metodología orienta el levantamiento del contexto territorial de cada sistema priorizado para diseño.
+      Combina el <b>Mapeo de Actores Clave (MAC)</b>, la <b>matriz poder–interés</b> y el <b>modelo de prominencia</b>.
+      Los registros se llevan en la ficha de actores y conflictos (hojas Actores, Conflictos, Relaciones y Prensa).</p>
+    <p class="regla">Regla de datos: se registran solo organizaciones e instituciones, con canales institucionales.
+      No se guardan nombres, teléfonos ni correos de personas.</p>
+
+    <h3>1. Identificar</h3>
+    <p>Por cada eje y tramo del sistema se listan las organizaciones que deciden, aprueban, financian, operan,
+      se ven afectadas o usan el corredor. Fuentes:</p>
+    <ul>
+      <li>Conocimiento del equipo, visitas a terreno y reuniones.</li>
+      <li>Capas del visor: ferias libres, paraderos, siniestros y equipamientos cercanos.</li>
+      <li>Municipios: organizaciones comunitarias, concejo municipal y planes comunales.</li>
+      <li>Revisión de prensa: notas sobre el eje, la comuna o proyectos viales cercanos, registradas en la hoja Prensa con su enlace.</li>
+    </ul>
+
+    <h3>2. Caracterizar</h3>
+    <p>Cada actor se describe con: tipo de actor, ámbito (regional, comunal, corredor, barrial), rol frente al
+      proyecto, postura (a favor, condicionada, neutral, en contra, desconocida) y temas de interés o preocupación.</p>
+
+    <h3>3. Priorizar</h3>
+    <p><b>Matriz poder–interés</b> (Mendelow, 1991; Eden y Ackermann, 1998). Influencia = capacidad de aprobar,
+      frenar o cambiar el proyecto. Interés = cuánto le afecta o le importa.</p>
+    <table>
+      <tr><th></th><th>Interés medio o alto</th><th>Interés bajo</th></tr>
+      <tr><th>Influencia alta</th><td>Gestionar de cerca</td><td>Mantener satisfecho</td></tr>
+      <tr><th>Influencia media o baja</th><td>Mantener informado</td><td>Monitorear</td></tr>
+    </table>
+    <p><b>Modelo de prominencia</b> (Mitchell, Agle y Wood, 1997). Suma dos atributos a la influencia (poder):
+      <b>legitimidad</b> (mandato legal, representación territorial o afectación directa reconocida) y
+      <b>urgencia</b> (reclamo activo, plazo o movilización que exige respuesta pronta).</p>
+    <table>
+      <tr><th>Atributos presentes</th><th>Tipo de actor</th></tr>
+      <tr><td>Poder + legitimidad + urgencia</td><td>Definitivo: prioridad máxima</td></tr>
+      <tr><td>Poder + legitimidad</td><td>Dominante</td></tr>
+      <tr><td>Poder + urgencia</td><td>Peligroso</td></tr>
+      <tr><td>Legitimidad + urgencia</td><td>Dependiente: requiere aliados para incidir</td></tr>
+      <tr><td>Solo uno</td><td>Latente: dormido (poder), discrecional (legitimidad) o demandante (urgencia)</td></tr>
+    </table>
+    <p>En la ficha, poder se considera presente cuando la influencia es Alta. Cuadrante y prominencia se calculan solos.</p>
+
+    <h3>4. Relacionar</h3>
+    <p>Se registran los vínculos entre actores: alianza, coordinación formal, dependencia (financia, aprueba,
+      opera) o tensión. Esto permite ver coaliciones de apoyo u oposición en cada tramo.</p>
+
+    <h3>5. Vincular con conflictos</h3>
+    <p>Cada conflicto territorial se ubica en el mapa, se clasifica por categoría, gravedad, estado y etapa
+      afectada, y se asocia a los actores involucrados y a una medida o gestión propuesta.</p>
+
+    <h3>6. Actualizar</h3>
+    <p>La ficha se revisa en cada hito de diseño y después de reuniones o notas de prensa relevantes,
+      indicando siempre la fuente y la fecha del registro.</p>
+
+    <h3>Referencias</h3>
+    <ul class="ref">
+      <li>Tapella, E. (2007). <i>El mapeo de actores claves</i>. Universidad Nacional de Córdoba / Universidad de Bonn.</li>
+      <li>Mendelow, A. (1991). Stakeholder mapping. <i>Proceedings of the 2nd International Conference on Information Systems</i>.</li>
+      <li>Eden, C. y Ackermann, F. (1998). <i>Making Strategy: The Journey of Strategic Management</i>. Sage.</li>
+      <li>Mitchell, R., Agle, B. y Wood, D. (1997). Toward a theory of stakeholder identification and salience.
+        <i>Academy of Management Review</i>, 22(4), 853–886.</li>
+    </ul>
+  </div>
+</dialog>
+<script>
+{ const dlg = document.getElementById("dlgMetodo");
+  document.getElementById("abrirMetodo").onclick = () => dlg.showModal();
+  document.getElementById("cerrarMetodo").onclick = () => dlg.close();
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  if (location.hash === "#metodologia") dlg.showModal(); }
+</script>
+<script src="candado/candado.js"></script><!-- pide la clave y carga actores/actores.js y participacion/participacion.js -->
 </body>
 </html>

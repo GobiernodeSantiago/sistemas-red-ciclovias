@@ -1,4 +1,67 @@
-# Red de ciclovías por Sistema
+# Red de ciclovías por Sistema · contexto territorial
+
+Visor único del equipo de la Red Metropolitana de Ciclovías del GORE, organizado por etapas:
+
+1. **Priorización de ejes**: enlace al evaluador de ciclovías.
+2. **Factibilidad**: el visor de sistemas (abierto). Al abrir el enlace parte en la pestaña *S. Consolidados*.
+3. **Planificación comunal** (PIIMEP y PLADECO), 4. **Actores clave y conflictos** y 5. **Participación**: piden la
+   clave del equipo. Sus datos sólo se publican **cifrados** (ver «Publicación con clave (etapas 3 a 5)»).
+   Nunca subir `data/actores.js`, `data/participacion.js`, `data/planificacion.js` ni las planillas.
+
+Para usarlo en el computador (y registrar talleres o editar capas): `abrir_visor.bat`.
+
+## Actualizar actores y conflictos
+
+1. Completar la ficha `ficha_actores_conflictos.xlsx` (hojas Actores, Conflictos, Relaciones y Prensa) y guardarla en
+   `C:\Plan_Maestro\Visor_capas\actores\` (o cambiar `FICHA` en el script).
+2. Ejecutar en PowerShell:
+
+   ```
+   python procesamiento\procesar_actores.py
+   ```
+
+   Genera `data/actores.js`. Si la ficha no existe, usa `actores/ejemplo_ficha_NS.xlsx` si está en tu
+   computador (datos **ficticios** de ejemplo; no se sube a GitHub). El script avisa si encuentra algo con forma de correo o teléfono: la ficha no debe tener datos de personas.
+3. Cifrar con `cifrar_datos.bat` y subir sólo `data/cifrado.js` (ver «Publicación con clave»).
+
+## Modo participación (botón 5)
+
+Para registrar en el mapa, durante un taller, mesa técnica o reunión, lo que plantean municipios, organizaciones y
+otros actores. Lo usa el equipo (no los participantes) con el visor abierto desde `abrir_visor.bat`.
+
+1. Botón **5 Participación** → **Nueva instancia**: nombre, fecha, tipo, sistema, comunas y organizaciones participantes
+   (sólo organizaciones, sin nombres de personas).
+2. Elegir **Punto**, **Línea** (tramo de calle) o **Zona** y dibujar en el mapa (doble clic o Enter para terminar, Esc cancela).
+3. Completar el aporte: tipo (conflicto, oportunidad, propuesta, información del territorio), categoría, qué se dijo,
+   organización que lo plantea, gravedad percibida y acuerdo. El tramo más cercano del sistema se asigna solo.
+
+Cada aporte se guarda al momento en `Visor_capas\participacion\<instancia>.geojson` (con respaldo en `respaldos`) y se
+regenera `data/participacion.js`, que permite ver lo registrado sin servidor. Subir ese archivo al repositorio para
+compartirlo con el equipo. Los archivos GeoJSON se pueden abrir en QGIS.
+
+## Etapas
+
+El visor separa las etapas del análisis: **2 Factibilidad** (vista original) y **3 Actores clave y conflictos**.
+Al activar la etapa 4 (botón 4) el mapa cambia de tono, los tramos quedan en gris y sólo se ven actores, conflictos y
+relaciones, con su propia simbología. «Metodología» (dentro del botón 4) abre la metodología. Para volver, clic en el
+paso 2. El modo participación (botón 4) es otra etapa y apaga la 3.
+
+## Qué muestra la etapa 4 (pestañas de sistema)
+
+| Dónde | Qué |
+|---|---|
+| Mapa | Actores con ubicación (color = postura, tamaño = prominencia, letra = tipo de actor); puntos de conflicto coloreados por gravedad; relaciones entre actores (se prenden en la leyenda). |
+| Panel izquierdo, «Actores y conflictos» | Indicadores, filtro por postura, matriz influencia–interés y lista de actores por prominencia. Clic en un actor lo muestra en el mapa. |
+| Clic en un tramo | Ficha del tramo: actores, conflictos de la ficha, notas de prensa, siniestros a ≤ 50 m y ferias a ≤ 100 m. |
+| Botón 4 «Metodología» | Metodología de identificación y priorización de actores. |
+
+Código: `actores/actores.js` (se carga después del visor y no cambia nada si `data/actores.js` no existe).
+Los conflictos de la ficha se unen a los puntos de conflicto del visor si están a ≤ 40 m y son del mismo sistema;
+los que no coinciden se dibujan como puntos nuevos con «+».
+
+---
+
+## Visor de sistemas (etapa 2)
 
 Visor web (MapLibre GL JS) que muestra cómo cada Sistema de ciclovías activa la red
 de ciclovías existentes: tributarias directas, red alcanzable por km o por saltos,
@@ -124,3 +187,37 @@ restricción de sitio, y no subirla a GitHub.
 - Km por la red: distancia recorrida por ciclovías existentes desde el sistema hasta el inicio de cada tramo.
 - Fragmentos unidos: componentes conexas de la red existente que quedan conectadas a través del sistema.
 - Brechas: extremos sueltos a entre 15 y 300 m de otro tramo (a ≤ 3 km de algún sistema).
+
+## Etapa 3 · Planificación comunal (PIIMEP y PLADECO)
+
+El botón **3 Planificación comunal** (va antes de actores clave: es la revisión de escritorio que prepara el mapeo) muestra, para el sistema abierto, el estado del PIIMEP y del PLADECO de cada
+comuna que cruza (color de la comuna) y las iniciativas de esos instrumentos que tocan sus tramos, con su relación
+con la ciclovía: coincide, complementa o compite.
+
+1. Llenar `C:\Plan_Maestro\Visor_capas\planificacion\planificacion_comunal.xlsx` (no se sube a GitHub; si se pone una copia en `planificacion/`, el script la usa como respaldo).
+2. Ejecutar `python procesamiento\procesar_planificacion.py`, que genera `data/planificacion.js`.
+
+Cada iniciativa se ubica con «Eje del sistema (visor)» (todos los tramos de ese eje) o con «Desde/Hasta tramo»
+(mismo formato que la ficha de actores). Sin ubicación, aparece solo en la lista del panel.
+
+## Publicación con clave (etapas 3 a 5)
+
+El visor se puede publicar en GitHub Pages. La factibilidad queda abierta. Las etapas 3 (planificación comunal), 4 (actores clave y
+conflictos) y 5 (participación) piden la clave del equipo.
+
+- Lo único que se publica de esas etapas es `data/cifrado.js`: los datos cifrados con AES-GCM de 256 bits
+  (llave derivada de la clave con PBKDF2-SHA256, 600.000 iteraciones). El navegador los descifra con la clave.
+- `data/planificacion.js`, `planificacion/planificacion_comunal.xlsx`, `data/actores.js` y `data/participacion.js` (sin cifrar) **no se suben** (están en `.gitignore`). Sólo existen en el
+  computador de quien procesa la ficha o registra talleres. Si existen, el visor local abre las etapas sin pedir clave.
+- Es una clave compartida: si se filtra, hay que elegir otra y volver a cifrar. Quien guardó una copia antigua de
+  `data/cifrado.js` podría seguir intentando adivinar la clave anterior, así que usa una clave larga (4 palabras o más).
+- Más adelante, para acceso por persona (correo) y registro de entradas: Cloudflare Pages + Cloudflare Access.
+
+### Flujo para actualizar los datos publicados
+
+1. Planificación: actualizar `C:\Plan_Maestro\Visor_capas\planificacion\planificacion_comunal.xlsx` y ejecutar
+   `python procesamiento/procesar_planificacion.py`. Actores: actualizar la ficha (`C:\Plan_Maestro\Visor_capas\actores\...`) y ejecutar `python procesamiento/procesar_actores.py`.
+   Los aportes de talleres se guardan solos en `data/participacion.js` al usar `abrir_visor.bat`.
+2. Doble clic en `cifrar_datos.bat` (o `python procesamiento/cifrar_datos.py`) e ingresar la clave del equipo.
+   La primera vez: `pip install cryptography`.
+3. En GitHub Desktop, revisar que el cambio sea sólo `data/cifrado.js` (nunca `data/actores.js`), Commit y Push.

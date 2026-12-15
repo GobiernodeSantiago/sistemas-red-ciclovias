@@ -7,3 +7,11 @@ __pycache__/
 _t.html
 _test*.html
 ~$*
+
+# Datos sin cifrar de las etapas 3, 4 y 5: sólo en el computador del equipo.
+# Lo que se publica es data/cifrado.js (procesamiento/cifrar_datos.py).
+data/actores.js
+data/participacion.js
+data/planificacion.js
+planificacion/planificacion_comunal.xlsx
+actores/*.xlsx
