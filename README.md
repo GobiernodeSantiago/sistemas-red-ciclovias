@@ -132,7 +132,7 @@ restricción de sitio, y no subirla a GitHub.
 ## Método
 
 - Base de ciclovías existentes: OpenStreetMap (`Visor_capas/ciclovias_OSM.geojson`), sin pistas compartidas con
-  autos, cruces ni obras en construcción. El catastro PMC (`ciclovias_existentes_nov26_PMC.geojson`) queda como
+  autos, cruces, obras en construcción ni Mapocho Expreso (va por el lecho del río, sin conexión directa). El catastro PMC (`ciclovias_existentes_nov26_PMC.geojson`) queda como
   capa de referencia en el panel derecho.
 - OSM dibuja a veces una línea por costado o sentido: donde dos trazos corren paralelos a < 25 m, cada uno cuenta
   la mitad (los km son por eje). Las distancias por la red usan el largo real del trazo.

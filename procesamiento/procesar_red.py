@@ -37,6 +37,8 @@ EXISTENTES_CATASTRO = ENTRADA / "ciclovias_existentes_nov26_PMC.geojson"
 COMUNAS = ENTRADA / "comunas.geojson"
 # tipos de OSM que no cuentan como ciclovía existente (ver tipo_infra en derivar_osm)
 OSM_EXCLUIR = ["Pista compartida con vehículos", "En construcción", "Cruce"]
+# ciclovías de OSM que no se cuentan como red conectada (Mapocho Expreso va por el lecho del río, sin conexión directa)
+OSM_EXCLUIR_NOMBRES = ["Mapocho Expreso"]
 PARALELO_M = 25          # trazos paralelos de OSM a menos de esta distancia = un solo eje (se cuentan una vez)
 CAMPO_SISTEMA = "Sistema"
 CAMPO_TIPO = "tipo"
@@ -541,8 +543,8 @@ def leer_existentes(crs):
     g = gpd.read_file(EXISTENTES, on_invalid="ignore")
     g = g[g.geometry.notna() & ~g.geometry.is_empty]
     g = derivar_osm(g)
-    excl = g["tipo_infra"].isin(OSM_EXCLUIR)
-    print(f"Existentes (OSM): se excluyen {excl.sum()} tramos ({', '.join(OSM_EXCLUIR)})")
+    excl = g["tipo_infra"].isin(OSM_EXCLUIR) | g["name"].isin(OSM_EXCLUIR_NOMBRES)
+    print(f"Existentes (OSM): se excluyen {excl.sum()} tramos ({', '.join(OSM_EXCLUIR + OSM_EXCLUIR_NOMBRES)})")
     g = g[~excl].to_crs(crs).explode(index_parts=False).reset_index(drop=True)
     g = g[g.geometry.length > 0].reset_index(drop=True)
     com = gpd.read_file(COMUNAS).to_crs(crs)[["COMUNA", "geometry"]]
