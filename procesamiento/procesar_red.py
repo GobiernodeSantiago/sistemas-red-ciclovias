@@ -52,6 +52,8 @@ ALAMEDA_T3 = {
     "osm_corredores": ["Pajaritos"],
     "tol_eje_m": 40,      # el eje va por un costado de la Alameda: una ciclovía del otro costado queda a ~30 m
     "inicio": "Exposición",
+    # largos oficiales del eje (ficha del proyecto); si se dejan en None se usa el largo medido en las capas
+    "km_oficial": {"eje12": 4.52, "eje3": 3.76},
 }
 
 SALIDA = Path(__file__).resolve().parent.parent / "data" / "datos.js"
@@ -376,8 +378,11 @@ def analisis_alameda_t3(crs):
         nombres = list(dict.fromkeys(red.loc[ids].sort_values("fuente").EJE_VIA.fillna("")))
         filas.append({"nombre": ", ".join(nombres), "comuna": comuna, "km": round(red.loc[ids, "km"].sum(), 2),
                       "tipo": "indirecta", "conexion": f"vía {red.at[via, 'EJE_VIA']}" if via is not None else ""})
-    k12, k3 = ej12.length.sum() / 1000, t3.length.sum() / 1000
-    km_sin, km_con = red.loc[list(sin), "km"].sum(), red.loc[list(con), "km"].sum()
+    of = cfg.get("km_oficial") or {}
+    k12 = of.get("eje12") or ej12.length.sum() / 1000
+    k3 = of.get("eje3") or t3.length.sum() / 1000
+    # se redondea antes de sumar, para que las cifras publicadas cuadren entre sí (eje + red = total)
+    km_sin, km_con = round(red.loc[list(sin), "km"].sum(), 1), round(red.loc[list(con), "km"].sum(), 1)
     resumen = {
         "km_eje12": round(k12, 2), "km_eje3": round(k3, 2), "km_bajo_estandar": round(bajo.length.sum() / 1000, 2),
         "km_red_sin_t3": round(km_sin, 1), "km_red_con_t3": round(km_con, 1),

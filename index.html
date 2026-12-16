@@ -6,8 +6,8 @@
 <title>Análisis de factibilidad de ejes priorizados</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="data/datos.js?v=202612161451"></script>
-<script src="data/capas.js?v=202612161451"></script>
+<script src="data/datos.js?v=202612161509"></script>
+<script src="data/capas.js?v=202612161509"></script>
 <script src="config.js"></script>
 <script src="config.local.js"></script><!-- claves privadas: sólo existe en el computador local, no se publica -->
 <style>
@@ -235,6 +235,22 @@
   #vistaAT3 .kpi { margin-bottom: 8px; }
   #vistaAT3 .kpi b { font-size: 22px; }
   #vistaAT3 .kpi.total { background: #f3eef6; border-color: #c9b6d4; }
+  .at3Card { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff; margin-bottom: 8px;
+    transition: opacity .15s; }
+  .at3Card > b { display: block; font-size: 22px; font-weight: 600; margin-top: 2px; }
+  .at3Card > span { font-size: 11px; color: var(--ink-2); display: block; }
+  .at3Card[aria-pressed="false"] { background: #f6f5f2; }
+  .at3Card[aria-pressed="false"] > b, .at3Card[aria-pressed="false"] > span, .at3Card[aria-pressed="false"] > .suma { opacity: .45; }
+  .at3Tog { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .at3Tog input { margin: 0; accent-color: #111; width: 15px; height: 15px; }
+  .at3Tog i { width: 20px; height: 6px; border-radius: 3px; flex: none; }
+  .at3Tog small { font-weight: 400; color: var(--muted); }
+  .at3Card details { margin-top: 6px; border-top: 1px solid var(--line); padding-top: 4px; }
+  .at3Card summary { font-size: 11.5px; color: var(--ink-2); cursor: pointer; }
+  .at3Det { margin-top: 4px; }
+  .at3Det .knFila { display: flex; gap: 7px; font-size: 12px; padding: 1.5px 0; }
+  .at3Det .knFila span { flex: 1; }
+  .at3Det .knFila em { font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
   #vistaAT3 .suma { font-size: 11px; color: var(--ink-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
   .tablaAT3 { width: 100%; border-collapse: collapse; font-size: 11.5px; margin: 4px 0 6px; }
   .tablaAT3 th { text-align: left; font-weight: 600; color: var(--ink-2); border-bottom: 1px solid var(--line); padding: 4px 3px; }
@@ -1341,6 +1357,15 @@ function htmlAT3(p) {
       p.fuente ? "Catastro de ciclovías existentes" : null],
     ["Largo", fmt(p.km_geom, 2) + " km"]])}`;
 }
+// cada tarjeta prende / apaga su tramo del eje con la red que consolida
+const at3On = { t12: true, t3: true };
+const AT3_CAPAS_DE = { t12: ["at3-eje12", "at3-red-sin"], t3: ["at3-eje3", "at3-red-nueva", "at3-red-osm", "at3-bajo"] };
+function capasAT3() {
+  if (!map.getLayer("at3-eje3")) return;
+  for (const k in AT3_CAPAS_DE) AT3_CAPAS_DE[k].forEach(id => vis(id, at3On[k]));
+  const ejes = [at3On.t12 && "eje12", at3On.t3 && "eje3"].filter(Boolean);
+  map.setFilter("at3-eje-casing", ["in", ["get", "grupo"], ["literal", ejes]]);
+}
 function mostrarAT3(encuadrar) {
   const r = AT3;
   apagarAnalisisRed();
@@ -1363,22 +1388,38 @@ function mostrarAT3(encuadrar) {
     <td>${f.tipo === "directa" ? `Alameda con ${esc(calleAT3(f.nombre))}<small>a ${fmt(f.pos_km, 1)} km de Exposición</small>` :
       esc(f.conexion.replace(/^vía (.*)$/, (m, v) => "vía " + calleAT3(v)))}</td>
     <td class="n">${fmt(f.km, 2)}</td></tr>`).join("");
+  const filaDet = (nom, v) => `<div class="knFila"><span>${esc(nom)}</span><em>${fmt(v, 2)} km</em></div>`;
+  const porComuna = {};
+  REF.alameda_t3.features.filter(f => f.properties.grupo === "red_sin")
+    .forEach(f => { const c = f.properties.COMUNA || "Sin comuna"; porComuna[c] = (porComuna[c] || 0) + (f.properties.km_geom || 0); });
+  const detalle12 = filaDet("Eje Alameda, tramos 1 y 2 (Santiago)", r.km_eje12) +
+    Object.entries(porComuna).sort((a, b) => b[1] - a[1]).map(([c, v]) => filaDet(c === "Sin comuna" ? "Red sin comuna en el catastro" : "Red en " + c, v)).join("");
+  const detalle3 = filaDet("Eje Alameda, tramo 3", r.km_eje3) + r.filas.map(f => filaDet(nomAT3(f), f.km)).join("");
   document.getElementById("vistaAT3").innerHTML = `
     <h2>Ciclovía Alameda: aporte del tramo 3</h2>
     <p class="ayuda" style="margin:-4px 0 10px">Kilómetros de red ciclista continua a los que se accede desde el eje,
       antes y después del tramo 3.</p>
-    <div class="kpi"><b>${km(r.consolida_eje12)}</b><span>se consolidan hoy como red con los tramos 1 y 2</span>
-      <div class="suma">eje ${km(r.km_eje12, 2)} + red conectada ${km(r.km_red_sin_t3)}</div></div>
-    <div class="kpi"><b>+ ${km(r.consolida_t3)}</b><span>se suman con el tramo 3</span>
-      <div class="suma">eje ${km(r.km_eje3, 2)} + red que se une ${km(r.km_red_con_t3 - r.km_red_sin_t3)}</div></div>
+    <div class="at3Card" data-k="t12" aria-pressed="${at3On.t12}">
+      <label class="at3Tog" title="Mostrar u ocultar en el mapa"><input type="checkbox" ${at3On.t12 ? "checked" : ""}>
+        <i style="background:${AT3_COL.eje12}"></i>Tramos 1 y 2 <small>existentes</small></label>
+      <b>${km(r.consolida_eje12)}</b><span>se consolidan hoy como red</span>
+      <div class="suma">eje ${km(r.km_eje12, 2)} + red conectada ${km(r.km_red_sin_t3)}</div>
+      <details><summary>Detalle por comuna</summary><div class="at3Det">${detalle12}</div></details></div>
+    <div class="at3Card" data-k="t3" aria-pressed="${at3On.t3}">
+      <label class="at3Tog" title="Mostrar u ocultar en el mapa"><input type="checkbox" ${at3On.t3 ? "checked" : ""}>
+        <i style="background:${AT3_COL.eje3}"></i>Tramo 3 <small>proyecto</small></label>
+      <b>+ ${km(r.consolida_t3)}</b><span>se suman con el tramo 3</span>
+      <div class="suma">eje ${km(r.km_eje3, 2)} + red que se une ${km(r.km_red_con_t3 - r.km_red_sin_t3)}</div>
+      <details><summary>Detalle de ciclovías que se unen</summary><div class="at3Det">${detalle3}</div></details></div>
     <div class="kpi total"><b>${km(r.consolida_total)}</b><span>red consolidada con el eje completo (tramos 1, 2 y 3)</span>
       <div class="suma">eje ${km(r.km_eje12 + r.km_eje3, 2)} + red conectada ${km(r.km_red_con_t3)}</div></div>
+    <p class="ayuda" style="margin:-2px 0 0">Marca o desmarca cada tramo para verlo en el mapa con su red.</p>
     <h2 style="margin-top:14px">Conectividad que genera la ciclovía</h2>
     <table class="tablaAT3"><thead><tr><th>Ciclovía o conexión</th><th>Comuna</th><th>Punto de conexión con el eje</th>
       <th class="n">km</th></tr></thead><tbody>
       <tr><td>Ciclovía Alameda, tramos 1 y 2</td><td>Santiago</td><td>Vicuña Mackenna a Exposición</td>
         <td class="n">${fmt(r.km_eje12, 2)}</td></tr>
-      <tr><td>Ciclovía Alameda, tramo 3</td><td>Estación Central y Lo Prado</td><td>Desde Exposición al poniente</td>
+      <tr><td>Ciclovía Alameda, tramo 3</td><td>Estación Central y Lo Prado</td><td>Exposición a Rey Gustavo Adolfo</td>
         <td class="n">${fmt(r.km_eje3, 2)}</td></tr>
       ${filas}
       <tr class="sumaFila"><td colspan="3">Red continua accesible desde el eje, sin tramo 3</td>
@@ -1390,9 +1431,16 @@ function mostrarAT3(encuadrar) {
       sin cortes (tramos a ≤ ${r.tolerancia_m} m se consideran conectados; al eje, a ≤ ${r.tol_eje_m} m, porque el eje va
       por un costado de la Alameda). Los km de red no incluyen el eje. La ciclovía actual de bajo estándar sobre el
       tramo 3 (${km(r.km_bajo_estandar, 2)}) no se cuenta como red. Donde falta en el catastro, Pajaritos se completa con
-      OpenStreetMap (${km(r.km_osm, 2)}). Largos medidos sobre la geometría de las capas.</p>`;
+      OpenStreetMap (${km(r.km_osm, 2)}). Largos del eje según la ficha del proyecto; los de la red, medidos sobre las
+      capas.</p>`;
+  document.querySelectorAll("#vistaAT3 .at3Card input").forEach(inp => inp.onchange = () => {
+    const card = inp.closest(".at3Card");
+    at3On[card.dataset.k] = inp.checked; card.setAttribute("aria-pressed", inp.checked);
+    capasAT3();
+  });
   if (!map.getLayer("at3-eje3")) return;   // el mapa aún no termina de cargar: se aplica en su "load"
   [...CAPAS_RED, ...CAPAS_DET, "det-emplaz", "det-emplaz-casing"].forEach(id => vis(id, false));
+  capasAT3();
   if (encuadrar) map.fitBounds(bbox({ features: REF.alameda_t3.features.filter(f => f.properties.grupo !== "red_sin") }),
     { padding: 60, duration: 700 });
 }
