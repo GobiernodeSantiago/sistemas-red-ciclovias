@@ -54,11 +54,12 @@ de `index.html`. Se puede abrir directo una pestaña con `index.html#NS`.
 Kilómetros de red ciclista continua a los que se accede desde el eje Alameda, antes y después del tramo 3
 (`index.html#AT3`). Lo calcula `analisis_alameda_t3` en `procesar_red.py` (configuración en `ALAMEDA_T3`):
 
-- Red continua = componente conexo de las ciclovías existentes de OSM (tramos a ≤ 50 m conectados, también al
-  eje). Los km de red no incluyen el eje; los largos del eje son los de la ficha (`km_oficial`).
-- Tramos 1 y 2: trazado `Alameda` (Santiago) del catastro; los tramos de OSM que van a ≤ 25 m de él son el eje.
-- La ciclovía actual de bajo estándar sobre el tramo 3 (`Ciclovía Libertador Bernardo O'Higgins` en OSM) no
+- Red continua = componente conexo del catastro de existentes (tramos a ≤ 50 m conectados, también al
+  eje). Los km de red no incluyen el eje.
+- La ciclovía actual de bajo estándar sobre el tramo 3 (`Av Libertador Bernardo O Higgins`, Estación Central) no
   cuenta como red.
+- Pajaritos se completa con OpenStreetMap donde falta en el catastro (hueco entre Pajaritos 1 y 2, Maipú); como OSM
+  dibuja un trazo por costado, sus km se ajustan al largo del hueco.
 
 Se recalcula solo al ejecutar el script (por ejemplo, después de editar `Alameda_tramo3.geojson` o las existentes).
 
@@ -82,7 +83,7 @@ Las categorías se colorean según el texto de `tipo` ("Plan Maestro", "Extra",
    `Visor_capas\respaldos`) y vuelve a ejecutar el análisis de red; el visor se recarga con los datos nuevos.
 
 En la capa de sistemas, `Sistema` y `tipo` son obligatorios. El campo `km` de los sistemas se recalcula
-cuando cambia la geometría; la capa de existentes que se edita es la de OSM (`EXISTENTES`).
+cuando cambia la geometría; el `KM` de las existentes (dato de catastro) sólo se completa en tramos nuevos.
 La edición sólo existe con el servidor local (`servidor.py`); la versión publicada en GitHub Pages no la muestra.
 
 ## Publicar en GitHub Pages (sin instalar nada)
@@ -131,11 +132,6 @@ restricción de sitio, y no subirla a GitHub.
 
 ## Método
 
-- Base de ciclovías existentes: OpenStreetMap (`Visor_capas/ciclovias_OSM.geojson`), sin pistas compartidas con
-  autos, cruces, obras en construcción ni Mapocho Expreso (va por el lecho del río, sin conexión directa). El catastro PMC (`ciclovias_existentes_nov26_PMC.geojson`) queda como
-  capa de referencia en el panel derecho.
-- OSM dibuja a veces una línea por costado o sentido: donde dos trazos corren paralelos a < 25 m, cada uno cuenta
-  la mitad (los km son por eje). Las distancias por la red usan el largo real del trazo.
 - Sin corrección topológica: dos tramos están conectados si están a ≤ 50 m (antes 15 m; se subió para unir cortes de dibujo como los de Av. Matta).
 - Nivel 0: existentes superpuestos al sistema (forman parte de él).
 - Nivel 1: existentes que tocan el sistema (tributarias directas); nivel 2: los que tocan a los de nivel 1, etc.
