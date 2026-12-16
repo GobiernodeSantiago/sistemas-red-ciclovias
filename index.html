@@ -1402,16 +1402,16 @@ function mostrarAT3(encuadrar) {
     <div class="at3Card" data-k="t12" aria-pressed="${at3On.t12}">
       <label class="at3Tog" title="Mostrar u ocultar en el mapa"><input type="checkbox" ${at3On.t12 ? "checked" : ""}>
         <i style="background:${AT3_COL.eje12}"></i>Tramos 1 y 2 <small>existentes</small></label>
-      <b>${km(r.consolida_eje12)}</b><span>se consolidan hoy como red</span>
+      <b>${km(r.consolida_eje12, 0)}</b><span>se consolidan hoy como red</span>
       <div class="suma">eje ${km(r.km_eje12, 2)} + red conectada ${km(r.km_red_sin_t3)}</div>
       <details><summary>Detalle por comuna</summary><div class="at3Det">${detalle12}</div></details></div>
     <div class="at3Card" data-k="t3" aria-pressed="${at3On.t3}">
       <label class="at3Tog" title="Mostrar u ocultar en el mapa"><input type="checkbox" ${at3On.t3 ? "checked" : ""}>
         <i style="background:${AT3_COL.eje3}"></i>Tramo 3 <small>proyecto</small></label>
-      <b>+ ${km(r.consolida_t3)}</b><span>se suman con el tramo 3</span>
+      <b>+ ${km(r.consolida_t3, 0)}</b><span>se suman con el tramo 3</span>
       <div class="suma">eje ${km(r.km_eje3, 2)} + red que se une ${km(r.km_red_con_t3 - r.km_red_sin_t3)}</div>
       <details><summary>Detalle de ciclovías que se unen</summary><div class="at3Det">${detalle3}</div></details></div>
-    <div class="kpi total"><b>${km(r.consolida_total)}</b><span>red consolidada con el eje completo (tramos 1, 2 y 3)</span>
+    <div class="kpi total"><b>${km(r.consolida_total, 0)}</b><span>red consolidada con el eje completo (tramos 1, 2 y 3)</span>
       <div class="suma">eje ${km(r.km_eje12 + r.km_eje3, 2)} + red conectada ${km(r.km_red_con_t3)}</div></div>
     <p class="ayuda" style="margin:-2px 0 0">Marca o desmarca cada tramo para verlo en el mapa con su red.</p>
     <h2 style="margin-top:14px">Conectividad que genera la ciclovía</h2>
