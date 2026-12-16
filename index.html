@@ -6,8 +6,8 @@
 <title>Análisis de factibilidad de ejes priorizados</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="data/datos.js?v=202612161521"></script>
-<script src="data/capas.js?v=202612161521"></script>
+<script src="data/datos.js?v=202612161559"></script>
+<script src="data/capas.js?v=202612161559"></script>
 <script src="config.js"></script>
 <script src="config.local.js"></script><!-- claves privadas: sólo existe en el computador local, no se publica -->
 <style>
@@ -581,12 +581,11 @@ const MORADO_GORE = "#5e3c6e";   // color común de los Ejes GORE (ciruela oscur
 const AZUL_EXISTENTES = "#2a78d6", AZUL_EXISTENTES_OSCURO = "#5c9be6", ANCHO_EXISTENTES = 4;
 // Cada capa: fuente (id en capas.js), grupo del panel, tipo (line|circle|square), color (fijo o por categoría), popup
 const CAPAS_REF = [
-  { id: "osm", fuente: "osm", grupo: "Análisis de red", nombre: "Ciclovías existentes (OSM)",
+  { id: "catastro", fuente: "catastro", grupo: "Análisis de red", nombre: "Ciclovías existentes (catastro PMC)",
     color: "#12a4a0", ancho: 2,
-    popup: p => [p.name || "Ciclovía (OSM)", [["Capa", "Ciclovías existentes (OpenStreetMap)"], ["Tipo", p.tipo_infra],
-      ["Vía", p["vía"]], ["Superficie", p.superficie], ["Sentido", p.sentido], ["Iluminada", p.iluminada],
-      ["Ancho", p.width ? p.width + " m" : null], ["Largo", km2(p.km_geom)],
-      ["ID OSM", p.osm_id]]] },
+    popup: p => [p.EJE_VIA || "Ciclovía (catastro)", [["Capa", "Catastro de ciclovías existentes (referencia)"],
+      ["Comuna", p.COMUNA], ["Tramo", unir(p.INICIO, p.FIN)], ["Tipo", p.TIPO], ["Operación", p.CARAC_FUNC],
+      ["Emplazamiento", p.EMPLAZA_TE], ["Cartera", p.CARTERA], ["Largo", km2(p.km_geom)]]] },
   { id: "pmc-metro", fuente: "pmc_metro", grupo: "Plan Maestro de Ciclovías", nombre: "PMC Metropolitanos",
     color: "#9a3a0c", ancho: 3.5,
     resaltar: "cod",   // al hacer clic se destaca el eje completo (mismo código)
@@ -715,7 +714,7 @@ const grupoHTML = (g, cuerpo) => `<details class="grp" ${GRUPOS_ABIERTOS.include
 document.getElementById("capas").innerHTML = grupoHTML("Análisis de red", `
   <label><input type="checkbox" id="cAct" checked>${muestra(RAMP[1], 3)} Existentes activadas por el sistema</label>
   <div class="subley on"><span>Gris más oscuro = más cerca del sistema (ver deslizador del panel izquierdo)</span></div>
-  <label><input type="checkbox" id="cBase">${muestra(AZUL_EXISTENTES, ANCHO_EXISTENTES)} Ciclovías existentes
+  <label><input type="checkbox" id="cBase">${muestra(AZUL_EXISTENTES, ANCHO_EXISTENTES)} Ciclovías existentes (OSM)
     <small>${fmt(D.red_existente.km, 0)} km</small></label>
   <label><input type="checkbox" id="cOtros">${muestra("#b5b4ae", 2.5)} Otros sistemas (tenue)</label>
   <label><input type="checkbox" id="cBrechas">${muestra("#0b0b0b", 2, [1, 1.5])} Brechas de conexión</label>
@@ -1338,28 +1337,29 @@ function filtrarDet(d) {
 }
 
 // ---------- Pestaña «Alameda T3»: red ciclista continua que consolida el eje Alameda (calculada en procesar_red.py)
-const AT3 = REF.alameda_t3 && REF.alameda_t3_resumen ? REF.alameda_t3_resumen : null;
-const CAPAS_AT3 = ["at3-red-sin", "at3-red-nueva", "at3-red-osm", "at3-bajo", "at3-eje-casing", "at3-eje12", "at3-eje3"];
+const AT3 = REF.an_alameda_t3 && REF.an_alameda_t3_resumen ? REF.an_alameda_t3_resumen : null;
+const CAPAS_AT3 = ["at3-red-sin", "at3-red-nueva", "at3-bajo", "at3-eje-casing", "at3-eje12", "at3-eje3"];
 const AT3_COL = { eje12: "#2a78d6", eje3: "#5e3c6e", bajo: "#8f8e88", red_sin: "#9cc3ee", red_nueva: "#e8590c" };
 const AT3_GRUPO = { eje12: "Ciclovía Alameda, tramos 1 y 2 (existente)", eje3: "Ciclovía Alameda, tramo 3 (proyecto)",
   bajo: "Ciclovía actual de bajo estándar (no cuenta como red)", red_sin: "Red conectada hoy a los tramos 1 y 2",
   red_nueva: "Red que se suma con el tramo 3" };
-// nombres para la tabla (los del catastro, más legibles)
-const AT3_NOMBRE = { "Av Gladys Marin": "Ciclovía Pajaritos (Av. Gladys Marín)", "Concon-Constantino": "Ciclovía Concón",
-  "Los Alerces": "Ciclovía Los Alerces", "5 De Abril": "Ciclovía 5 de Abril" };
-const nomAT3 = f => f.tipo === "indirecta" && f.comuna === "Maipú" ? "Conexión a Maipú, infraestructura existente" :
-  AT3_NOMBRE[f.nombre] || f.nombre;
+// nombres para la tabla (OSM los trae con distinta escritura)
+const AT3_NOMBRE = { "Concón": "Ciclovía Concón", "Los Alerces": "Ciclovía Los Alerces", "Constantino": "Ciclovía Constantino",
+  "Ciclovía sin nombre (OSM)": "Ciclovía sin nombre en OSM" };
+const tituloComuna = c => c ? c.toLowerCase().replace(/(^|\s)\S/g, x => x.toUpperCase()) : "";
+const nomAT3 = f => f.nombre.split(", ").map(n => (AT3_NOMBRE[n] || n).replace(/^Ciclovia\b/, "Ciclovía"))
+  .filter((n, i, a) => a.indexOf(n) === i).join(", ");
 const calleAT3 = n => (AT3_NOMBRE[n] || n).replace(/^Ciclovía\s+/, "").replace(/\s*\(.*\)$/, "");
 function htmlAT3(p) {
   return `<b>${esc(p.nombre || AT3_GRUPO[p.grupo])}</b>${tabla([["Capa", AT3_GRUPO[p.grupo]], ["Comuna", p.COMUNA],
-    ["Tramo", [p.INICIO, p.FIN].filter(x => x && x !== "null").join(" → ")],
-    ["Fuente", p.fuente === "OSM" ? "OpenStreetMap (completa un tramo que falta en el catastro)" :
-      p.fuente ? "Catastro de ciclovías existentes" : null],
-    ["Largo", fmt(p.km_geom, 2) + " km"]])}`;
+    ["Tipo", p.TIPO],
+    ["Fuente", /^(eje|bajo)/.test(p.grupo) && p.grupo !== "bajo" ? null : "OpenStreetMap"],
+    ["Largo", fmt(p.km_geom, 2) + " km"],
+    ["Cuenta en la red", p.km != null && Math.abs(p.km - p.km_geom) > 0.005 ? fmt(p.km, 2) + " km (va paralela a otra línea de OSM)" : null]])}`;
 }
 // cada tarjeta prende / apaga su tramo del eje con la red que consolida
 const at3On = { t12: true, t3: true };
-const AT3_CAPAS_DE = { t12: ["at3-eje12", "at3-red-sin"], t3: ["at3-eje3", "at3-red-nueva", "at3-red-osm", "at3-bajo"] };
+const AT3_CAPAS_DE = { t12: ["at3-eje12", "at3-red-sin"], t3: ["at3-eje3", "at3-red-nueva", "at3-bajo"] };
 function capasAT3() {
   if (!map.getLayer("at3-eje3")) return;
   for (const k in AT3_CAPAS_DE) AT3_CAPAS_DE[k].forEach(id => vis(id, at3On[k]));
@@ -1381,19 +1381,18 @@ function mostrarAT3(encuadrar) {
     item(lin(AT3_COL.eje3), "Alameda tramo 3", "Proyecto (desde Exposición al poniente)") +
     item(lin(AT3_COL.bajo, "3 3.5"), "Ciclovía actual de bajo estándar", "Sobre el tramo 3; no se cuenta como red") +
     item(lin(AT3_COL.red_sin), "Red conectada hoy", "Ciclovías existentes unidas sin cortes a los tramos 1 y 2") +
-    item(lin(AT3_COL.red_nueva), "Red que se suma con el tramo 3", "Ciclovías existentes que quedan unidas al eje") +
-    item(lin(AT3_COL.red_nueva, "4 3"), "Tramo completado con OpenStreetMap", "Falta en el catastro (Pajaritos, Maipú)");
+    item(lin(AT3_COL.red_nueva), "Red que se suma con el tramo 3", "Ciclovías existentes que quedan unidas al eje");
   const km = (x, d = 1) => fmt(x, d) + " km";
-  const filas = r.filas.map(f => `<tr><td>${esc(nomAT3(f))}</td><td>${esc(f.comuna || "")}</td>
-    <td>${f.tipo === "directa" ? `Alameda con ${esc(calleAT3(f.nombre))}<small>a ${fmt(f.pos_km, 1)} km de Exposición</small>` :
+  const filas = r.filas.map(f => `<tr><td>${esc(nomAT3(f))}</td><td>${esc(tituloComuna(f.comuna))}</td>
+    <td>${f.tipo === "directa" ? (/sin nombre/.test(f.nombre) ? "Alameda (ciclovía sin nombre)" : `Alameda con ${esc(calleAT3(f.nombre))}`) + `<small>a ${fmt(f.pos_km, 1)} km de Exposición</small>` :
       esc(f.conexion.replace(/^vía (.*)$/, (m, v) => "vía " + calleAT3(v)))}</td>
     <td class="n">${fmt(f.km, 2)}</td></tr>`).join("");
   const filaDet = (nom, v) => `<div class="knFila"><span>${esc(nom)}</span><em>${fmt(v, 2)} km</em></div>`;
   const porComuna = {};
-  REF.alameda_t3.features.filter(f => f.properties.grupo === "red_sin")
-    .forEach(f => { const c = f.properties.COMUNA || "Sin comuna"; porComuna[c] = (porComuna[c] || 0) + (f.properties.km_geom || 0); });
+  REF.an_alameda_t3.features.filter(f => f.properties.grupo === "red_sin")
+    .forEach(f => { const c = f.properties.COMUNA || "Sin comuna"; porComuna[c] = (porComuna[c] || 0) + (f.properties.km || 0); });
   const detalle12 = filaDet("Eje Alameda, tramos 1 y 2 (Santiago)", r.km_eje12) +
-    Object.entries(porComuna).sort((a, b) => b[1] - a[1]).map(([c, v]) => filaDet(c === "Sin comuna" ? "Red sin comuna en el catastro" : "Red en " + c, v)).join("");
+    Object.entries(porComuna).sort((a, b) => b[1] - a[1]).map(([c, v]) => filaDet(c === "Sin comuna" ? "Red sin comuna" : "Red en " + tituloComuna(c), v)).join("");
   const detalle3 = filaDet("Eje Alameda, tramo 3", r.km_eje3) + r.filas.map(f => filaDet(nomAT3(f), f.km)).join("");
   document.getElementById("vistaAT3").innerHTML = `
     <h2>Ciclovía Alameda: aporte del tramo 3</h2>
@@ -1427,12 +1426,13 @@ function mostrarAT3(encuadrar) {
       <tr class="sumaFila"><td colspan="3">Red continua accesible desde el eje, con tramo 3</td>
         <td class="n">${fmt(r.km_red_con_t3, 1)}</td></tr>
     </tbody></table>
-    <p class="nota" style="margin-top:8px"><b>Método.</b> Red continua: ciclovías del catastro de existentes unidas entre sí
+    <p class="nota" style="margin-top:8px"><b>Método.</b> Red continua: ciclovías existentes de OpenStreetMap (sin pistas
+      compartidas con autos) unidas entre sí
       sin cortes (tramos a ≤ ${r.tolerancia_m} m se consideran conectados${r.tol_eje_m > r.tolerancia_m ? `; al eje, a ≤
       ${r.tol_eje_m} m, porque el eje va por un costado de la Alameda` : ", también al eje"}). Los km de red no incluyen el eje. La ciclovía actual de bajo estándar sobre el
-      tramo 3 (${km(r.km_bajo_estandar, 2)}) no se cuenta como red. Donde falta en el catastro, Pajaritos se completa con
-      OpenStreetMap (${km(r.km_osm, 2)}). Largos del eje según la ficha del proyecto; los de la red, medidos sobre las
-      capas.</p>`;
+      tramo 3 (${km(r.km_bajo_estandar, 2)}) no se cuenta como red. Donde OSM dibuja una línea por costado, los trazos
+      paralelos a menos de ${r.paralelo_m} m se cuentan una sola vez. Largos del eje según la ficha del proyecto; los de la
+      red, medidos sobre OSM.</p>`;
   document.querySelectorAll("#vistaAT3 .at3Card input").forEach(inp => inp.onchange = () => {
     const card = inp.closest(".at3Card");
     at3On[card.dataset.k] = inp.checked; card.setAttribute("aria-pressed", inp.checked);
@@ -1441,7 +1441,7 @@ function mostrarAT3(encuadrar) {
   if (!map.getLayer("at3-eje3")) return;   // el mapa aún no termina de cargar: se aplica en su "load"
   [...CAPAS_RED, ...CAPAS_DET, "det-emplaz", "det-emplaz-casing"].forEach(id => vis(id, false));
   capasAT3();
-  if (encuadrar) map.fitBounds(bbox({ features: REF.alameda_t3.features.filter(f => f.properties.grupo !== "red_sin") }),
+  if (encuadrar) map.fitBounds(bbox({ features: REF.an_alameda_t3.features.filter(f => f.properties.grupo !== "red_sin") }),
     { padding: 60, duration: 700 });
 }
 
@@ -1754,14 +1754,12 @@ map.on("load", () => {
     map.on("mouseleave", id, () => { if (!window.EDICION?.capa) map.getCanvas().style.cursor = ""; });
   }
   if (AT3) {
-    map.addSource("at3", { type: "geojson", data: REF.alameda_t3 });
+    map.addSource("at3", { type: "geojson", data: REF.an_alameda_t3 });
     const g = k => ["==", ["get", "grupo"], k];
     capa({ id: "at3-red-sin", type: "line", source: "at3", filter: g("red_sin"), layout: linea,
       paint: { "line-color": AT3_COL.red_sin, "line-width": 3 } });
-    capa({ id: "at3-red-nueva", type: "line", source: "at3", filter: ["all", g("red_nueva"), ["!=", ["get", "fuente"], "OSM"]],
+    capa({ id: "at3-red-nueva", type: "line", source: "at3", filter: g("red_nueva"),
       layout: linea, paint: { "line-color": AT3_COL.red_nueva, "line-width": 4.5 } });
-    capa({ id: "at3-red-osm", type: "line", source: "at3", filter: ["all", g("red_nueva"), ["==", ["get", "fuente"], "OSM"]],
-      paint: { "line-color": AT3_COL.red_nueva, "line-width": 3, "line-dasharray": [1.5, 1] } });
     capa({ id: "at3-bajo", type: "line", source: "at3", filter: g("bajo"),
       paint: { "line-color": AT3_COL.bajo, "line-width": 3, "line-dasharray": [1, 1.2] } });
     capa({ id: "at3-eje-casing", type: "line", source: "at3", filter: ["in", ["get", "grupo"], ["literal", ["eje12", "eje3"]]],
@@ -1854,7 +1852,7 @@ function popup(e) {
     const h = minProp(p, "h"), d = minProp(p, "d");
     html = `<b>${p.EJE_VIA || "Ciclovía existente"}</b>${tabla([
       ["Comuna", p.COMUNA], ["Tramo", [p.INICIO, p.FIN].filter(Boolean).join(" → ")], ["Tipo", p.TIPO],
-      ["Operación", p.CARAC_FUNC], ["Emplazamiento", p.EMPLAZA_TE], ["Cartera", p.CARTERA], ["Largo", fmt(p.km, 2) + " km"],
+      ["Sentido", p.CARAC_FUNC], ["Vía", p.EMPLAZA_TE], ["Fuente", "OpenStreetMap"], ["Largo", fmt(p.km, 2) + " km"],
       ["Activación", h == null || h === "null" ? "no conectada al sistema" : h == 0 ? "parte del sistema" :
         `${h} ${h == 1 ? "conexión (tributaria directa)" : "conexiones"} · ${fmt(d, 2)} km por la red`]])}`;
   }
