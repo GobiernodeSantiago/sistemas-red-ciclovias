@@ -6,8 +6,8 @@
 <title>Análisis de factibilidad de ejes priorizados</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="data/datos.js?v=202612161509"></script>
-<script src="data/capas.js?v=202612161509"></script>
+<script src="data/datos.js?v=202612161521"></script>
+<script src="data/capas.js?v=202612161521"></script>
 <script src="config.js"></script>
 <script src="config.local.js"></script><!-- claves privadas: sólo existe en el computador local, no se publica -->
 <style>
@@ -1428,8 +1428,8 @@ function mostrarAT3(encuadrar) {
         <td class="n">${fmt(r.km_red_con_t3, 1)}</td></tr>
     </tbody></table>
     <p class="nota" style="margin-top:8px"><b>Método.</b> Red continua: ciclovías del catastro de existentes unidas entre sí
-      sin cortes (tramos a ≤ ${r.tolerancia_m} m se consideran conectados; al eje, a ≤ ${r.tol_eje_m} m, porque el eje va
-      por un costado de la Alameda). Los km de red no incluyen el eje. La ciclovía actual de bajo estándar sobre el
+      sin cortes (tramos a ≤ ${r.tolerancia_m} m se consideran conectados${r.tol_eje_m > r.tolerancia_m ? `; al eje, a ≤
+      ${r.tol_eje_m} m, porque el eje va por un costado de la Alameda` : ", también al eje"}). Los km de red no incluyen el eje. La ciclovía actual de bajo estándar sobre el
       tramo 3 (${km(r.km_bajo_estandar, 2)}) no se cuenta como red. Donde falta en el catastro, Pajaritos se completa con
       OpenStreetMap (${km(r.km_osm, 2)}). Largos del eje según la ficha del proyecto; los de la red, medidos sobre las
       capas.</p>`;

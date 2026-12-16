@@ -54,8 +54,8 @@ de `index.html`. Se puede abrir directo una pestaña con `index.html#NS`.
 Kilómetros de red ciclista continua a los que se accede desde el eje Alameda, antes y después del tramo 3
 (`index.html#AT3`). Lo calcula `analisis_alameda_t3` en `procesar_red.py` (configuración en `ALAMEDA_T3`):
 
-- Red continua = componente conexo del catastro de existentes (tramos a ≤ 15 m conectados; al eje, ≤ 40 m porque
-  el eje va por un costado de la Alameda). Los km de red no incluyen el eje.
+- Red continua = componente conexo del catastro de existentes (tramos a ≤ 50 m conectados, también al
+  eje). Los km de red no incluyen el eje.
 - La ciclovía actual de bajo estándar sobre el tramo 3 (`Av Libertador Bernardo O Higgins`, Estación Central) no
   cuenta como red.
 - Pajaritos se completa con OpenStreetMap donde falta en el catastro (hueco entre Pajaritos 1 y 2, Maipú); como OSM
@@ -132,9 +132,9 @@ restricción de sitio, y no subirla a GitHub.
 
 ## Método
 
-- Sin corrección topológica: dos tramos están conectados si están a ≤ 15 m.
+- Sin corrección topológica: dos tramos están conectados si están a ≤ 50 m (antes 15 m; se subió para unir cortes de dibujo como los de Av. Matta).
 - Nivel 0: existentes superpuestos al sistema (forman parte de él).
 - Nivel 1: existentes que tocan el sistema (tributarias directas); nivel 2: los que tocan a los de nivel 1, etc.
 - Km por la red: distancia recorrida por ciclovías existentes desde el sistema hasta el inicio de cada tramo.
 - Fragmentos unidos: componentes conexas de la red existente que quedan conectadas a través del sistema.
-- Brechas: extremos sueltos a entre 15 y 300 m de otro tramo (a ≤ 3 km de algún sistema).
+- Brechas: extremos sueltos a entre 50 y 300 m de otro tramo (a ≤ 3 km de algún sistema).

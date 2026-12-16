@@ -36,7 +36,8 @@ CAMPO_SISTEMA = "Sistema"
 CAMPO_TIPO = "tipo"
 CAMPO_NOMBRE = "name"
 
-TOLERANCIA_M = 15        # distancia para considerar dos tramos conectados
+TOLERANCIA_M = 50        # distancia para considerar dos tramos conectados (antes 15; 50 une cortes como los de Av. Matta)
+SUPERPOSICION_M = 15     # ancho para decidir si un tramo va "encima" de otro (nivel 0, tramos ya cubiertos)
 BRECHA_MAX_M = 300       # brechas más largas no se consideran
 SOLAPE_SISTEMA = 0.5     # fracción de un existente dentro del sistema para ser "nivel 0"
 RADIO_BRECHAS_M = 3000   # sólo se exportan brechas a esta distancia de algún sistema
@@ -50,7 +51,7 @@ ALAMEDA_T3 = {
     "bajo_estandar": {"EJE_VIA": "Av Libertador Bernardo O Higgins", "COMUNA": "Estación Central"},
     # OSM sólo completa lo que falta en el catastro en estos corredores (OSM dibuja un trazo por costado)
     "osm_corredores": ["Pajaritos"],
-    "tol_eje_m": 40,      # el eje va por un costado de la Alameda: una ciclovía del otro costado queda a ~30 m
+    "tol_eje_m": 50,      # el eje va por un costado de la Alameda (nunca menos que TOLERANCIA_M)
     "inicio": "Exposición",
     # largos oficiales del eje (ficha del proyecto); si se dejan en None se usa el largo medido en las capas
     "km_oficial": {"eje12": 4.52, "eje3": 3.76},
@@ -316,7 +317,7 @@ def analisis_alameda_t3(crs):
     # OSM: tramos del corredor (completos, para la conectividad); sólo suma km lo que falta en el catastro
     osm = gpd.read_file(cfg["osm"]).to_crs(crs)
     osm = osm[osm["name"].fillna("").str.contains("|".join(cfg["osm_corredores"]))]
-    cubierto = ex.buffer(TOLERANCIA_M).union_all()
+    cubierto = ex.buffer(SUPERPOSICION_M).union_all()
     fuera = osm.geometry.difference(cubierto)
     osm = gpd.GeoDataFrame({"EJE_VIA": osm["name"].values, "COMUNA": None, "INICIO": None, "FIN": None,
                             "fuente": "OSM", "km": (fuera.length / 1000).values, "geometry": osm.geometry.values}, crs=crs)
@@ -538,7 +539,7 @@ def activar(sel, ex, g_ex):
     if sel.empty:
         return {}, {}, vacio()
     union = sel.geometry.union_all()
-    zona = union.buffer(TOLERANCIA_M)
+    zona = union.buffer(SUPERPOSICION_M)
 
     toca = set(j for _, j in pares_cercanos(sel.geometry, ex, TOLERANCIA_M))
     hop, dist = {}, {}
