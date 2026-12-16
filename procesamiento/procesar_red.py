@@ -336,6 +336,7 @@ def analisis_alameda_t3(crs):
     con = alcanzados(unary_union([e12u, t3u]))
     nuevos = con - sin
     red["nombre"] = red["EJE_VIA"].fillna("Ciclovía sin nombre (OSM)")
+    red["fila"] = -1   # fila de la tabla de conectividad a la que pertenece cada tramo (para destacarlo en el visor)
     # posición en el eje (desde Exposición) de las ciclovías que lo tocan
     linea = linemerge(t3u)
     if linea.geom_type == "MultiLineString":
@@ -356,6 +357,7 @@ def analisis_alameda_t3(crs):
         km = red.loc[list(ids), "km"].sum()
         if km < 0.05:
             continue
+        red.loc[list(ids), "fila"] = len(filas)
         filas.append({"nombre": nom, "comuna": red.loc[list(ids), "COMUNA"].mode().iat[0] if red.loc[list(ids), "COMUNA"].notna().any() else None,
                       "km": round(km, 2), "tipo": "directa", "conexion": f"Alameda con {nom}",
                       "pos_km": round(min(pos(red.geometry[i]) for i in ids if i in toca), 2)})
@@ -372,6 +374,7 @@ def analisis_alameda_t3(crs):
         if km < 0.05:
             continue
         nombres = [n for n in red.loc[ids].groupby("nombre").km.sum().sort_values(ascending=False).index]
+        red.loc[ids, "fila"] = len(filas)
         filas.append({"nombre": ", ".join(nombres[:4]) + (" y otras" if len(nombres) > 4 else ""), "comuna": comuna,
                       "km": round(km, 2), "tipo": "indirecta", "conexion": f"vía {via}" if via else ""})
     of = cfg.get("km_oficial") or {}
@@ -397,7 +400,8 @@ def analisis_alameda_t3(crs):
     ], ignore_index=True)
     capa["km_geom"] = (capa.length / 1000).round(3)
     capa["km"] = capa["km"].round(3)
-    capa = gpd.GeoDataFrame(capa[["grupo", "nombre", "COMUNA", "TIPO", "km", "km_geom", "geometry"]], crs=crs)
+    capa["fila"] = capa["fila"].fillna(-1).astype(int)
+    capa = gpd.GeoDataFrame(capa[["grupo", "nombre", "COMUNA", "TIPO", "km", "km_geom", "fila", "geometry"]], crs=crs)
     print(f"Alameda T3: red sin T3 {km_sin:.1f} km, con T3 {km_con:.1f} km; consolida eje 1-2 {resumen['consolida_eje12']} "
           f"+ T3 {resumen['consolida_t3']} = {resumen['consolida_total']} km")
     return a_geojson(capa), resumen

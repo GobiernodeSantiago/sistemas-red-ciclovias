@@ -6,8 +6,8 @@
 <title>Análisis de factibilidad de ejes priorizados</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="data/datos.js?v=202612161559"></script>
-<script src="data/capas.js?v=202612161559"></script>
+<script src="data/datos.js?v=202612161629"></script>
+<script src="data/capas.js?v=202612161629"></script>
 <script src="config.js"></script>
 <script src="config.local.js"></script><!-- claves privadas: sólo existe en el computador local, no se publica -->
 <style>
@@ -258,6 +258,8 @@
   .tablaAT3 td.n, .tablaAT3 th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .tablaAT3 tr.sumaFila td { font-weight: 600; background: #f6f5f2; }
   .tablaAT3 small { display: block; color: var(--muted); }
+  .tablaAT3 tr[data-hl] { cursor: default; }
+  .tablaAT3 tr[data-hl]:hover td { background: #fff4c2; }
   /* Vista de detalle de un sistema */
   .filaFact { display: flex; align-items: center; gap: 7px; width: 100%; border: 0; background: none; font: inherit;
     font-size: 12px; padding: 3px 4px; margin: 0 -4px; border-radius: 5px; cursor: pointer; text-align: left; color: var(--ink); }
@@ -1338,7 +1340,7 @@ function filtrarDet(d) {
 
 // ---------- Pestaña «Alameda T3»: red ciclista continua que consolida el eje Alameda (calculada en procesar_red.py)
 const AT3 = REF.an_alameda_t3 && REF.an_alameda_t3_resumen ? REF.an_alameda_t3_resumen : null;
-const CAPAS_AT3 = ["at3-red-sin", "at3-red-nueva", "at3-bajo", "at3-eje-casing", "at3-eje12", "at3-eje3"];
+const CAPAS_AT3 = ["at3-red-sin", "at3-red-nueva", "at3-bajo", "at3-eje-casing", "at3-eje12", "at3-eje3", "at3-hl-casing", "at3-hl"];
 const AT3_COL = { eje12: "#2a78d6", eje3: "#5e3c6e", bajo: "#8f8e88", red_sin: "#9cc3ee", red_nueva: "#e8590c" };
 const AT3_GRUPO = { eje12: "Ciclovía Alameda, tramos 1 y 2 (existente)", eje3: "Ciclovía Alameda, tramo 3 (proyecto)",
   bajo: "Ciclovía actual de bajo estándar (no cuenta como red)", red_sin: "Red conectada hoy a los tramos 1 y 2",
@@ -1365,6 +1367,7 @@ function capasAT3() {
   for (const k in AT3_CAPAS_DE) AT3_CAPAS_DE[k].forEach(id => vis(id, at3On[k]));
   const ejes = [at3On.t12 && "eje12", at3On.t3 && "eje3"].filter(Boolean);
   map.setFilter("at3-eje-casing", ["in", ["get", "grupo"], ["literal", ejes]]);
+  ["at3-hl-casing", "at3-hl"].forEach(id => vis(id, true));
 }
 function mostrarAT3(encuadrar) {
   const r = AT3;
@@ -1383,7 +1386,7 @@ function mostrarAT3(encuadrar) {
     item(lin(AT3_COL.red_sin), "Red conectada hoy", "Ciclovías existentes unidas sin cortes a los tramos 1 y 2") +
     item(lin(AT3_COL.red_nueva), "Red que se suma con el tramo 3", "Ciclovías existentes que quedan unidas al eje");
   const km = (x, d = 1) => fmt(x, d) + " km";
-  const filas = r.filas.map(f => `<tr><td>${esc(nomAT3(f))}</td><td>${esc(tituloComuna(f.comuna))}</td>
+  const filas = r.filas.map((f, i) => `<tr data-hl="fila:${i}"><td>${esc(nomAT3(f))}</td><td>${esc(tituloComuna(f.comuna))}</td>
     <td>${f.tipo === "directa" ? (/sin nombre/.test(f.nombre) ? "Alameda (ciclovía sin nombre)" : `Alameda con ${esc(calleAT3(f.nombre))}`) + `<small>a ${fmt(f.pos_km, 1)} km de Exposición</small>` :
       esc(f.conexion.replace(/^vía (.*)$/, (m, v) => "vía " + calleAT3(v)))}</td>
     <td class="n">${fmt(f.km, 2)}</td></tr>`).join("");
@@ -1416,9 +1419,9 @@ function mostrarAT3(encuadrar) {
     <h2 style="margin-top:14px">Conectividad que genera la ciclovía</h2>
     <table class="tablaAT3"><thead><tr><th>Ciclovía o conexión</th><th>Comuna</th><th>Punto de conexión con el eje</th>
       <th class="n">km</th></tr></thead><tbody>
-      <tr><td>Ciclovía Alameda, tramos 1 y 2</td><td>Santiago</td><td>Vicuña Mackenna a Exposición</td>
+      <tr data-hl="grupo:eje12"><td>Ciclovía Alameda, tramos 1 y 2</td><td>Santiago</td><td>Vicuña Mackenna a Exposición</td>
         <td class="n">${fmt(r.km_eje12, 2)}</td></tr>
-      <tr><td>Ciclovía Alameda, tramo 3</td><td>Estación Central y Lo Prado</td><td>Exposición a Rey Gustavo Adolfo</td>
+      <tr data-hl="grupo:eje3"><td>Ciclovía Alameda, tramo 3</td><td>Estación Central y Lo Prado</td><td>Exposición a Rey Gustavo Adolfo</td>
         <td class="n">${fmt(r.km_eje3, 2)}</td></tr>
       ${filas}
       <tr class="sumaFila"><td colspan="3">Red continua accesible desde el eje, sin tramo 3</td>
@@ -1437,6 +1440,14 @@ function mostrarAT3(encuadrar) {
     const card = inp.closest(".at3Card");
     at3On[card.dataset.k] = inp.checked; card.setAttribute("aria-pressed", inp.checked);
     capasAT3();
+  });
+  // al pasar el cursor por una fila de la tabla se destaca esa ciclovía en el mapa
+  const NADA = ["==", ["get", "fila"], -99];
+  document.querySelectorAll("#vistaAT3 tr[data-hl]").forEach(tr => {
+    const [campo, v] = tr.dataset.hl.split(":");
+    const filtro = campo === "fila" ? ["==", ["get", "fila"], +v] : ["==", ["get", "grupo"], v];
+    tr.onmouseenter = () => { if (map.getLayer("at3-hl")) ["at3-hl-casing", "at3-hl"].forEach(id => map.setFilter(id, filtro)); };
+    tr.onmouseleave = () => { if (map.getLayer("at3-hl")) ["at3-hl-casing", "at3-hl"].forEach(id => map.setFilter(id, NADA)); };
   });
   if (!map.getLayer("at3-eje3")) return;   // el mapa aún no termina de cargar: se aplica en su "load"
   [...CAPAS_RED, ...CAPAS_DET, "det-emplaz", "det-emplaz-casing"].forEach(id => vis(id, false));
@@ -1768,6 +1779,11 @@ map.on("load", () => {
       paint: { "line-color": AT3_COL.eje12, "line-width": 6.5 } });
     capa({ id: "at3-eje3", type: "line", source: "at3", filter: g("eje3"), layout: linea,
       paint: { "line-color": AT3_COL.eje3, "line-width": 6.5 } });
+    // destacado de la fila de la tabla bajo el cursor
+    capa({ id: "at3-hl-casing", type: "line", source: "at3", filter: ["==", ["get", "fila"], -99], layout: linea,
+      paint: { "line-color": "#3a2c00", "line-width": 11 } });
+    capa({ id: "at3-hl", type: "line", source: "at3", filter: ["==", ["get", "fila"], -99], layout: linea,
+      paint: { "line-color": "#ffd21f", "line-width": 7 } });
     for (const id of CAPAS_AT3) {
       map.on("mouseenter", id, () => { if (!window.EDICION?.capa) map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", id, () => { if (!window.EDICION?.capa) map.getCanvas().style.cursor = ""; });
