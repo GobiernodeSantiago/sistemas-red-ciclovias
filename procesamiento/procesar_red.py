@@ -41,6 +41,19 @@ BRECHA_MAX_M = 300       # brechas más largas no se consideran
 SOLAPE_SISTEMA = 0.5     # fracción de un existente dentro del sistema para ser "nivel 0"
 RADIO_BRECHAS_M = 3000   # sólo se exportan brechas a esta distancia de algún sistema
 
+# Pestaña «Alameda T3»: red ciclista continua que consolida el eje Alameda antes y después del tramo 3
+ALAMEDA_T3 = {
+    "tramo3": ENTRADA / "Alameda_tramo3.geojson",
+    "osm": ENTRADA / "ciclovias_OSM.geojson",
+    # tramos 1 y 2 (existentes) y ciclovía actual de bajo estándar sobre el tramo 3 (no cuenta como red)
+    "eje12": {"EJE_VIA": "Alameda", "COMUNA": "Santiago"},
+    "bajo_estandar": {"EJE_VIA": "Av Libertador Bernardo O Higgins", "COMUNA": "Estación Central"},
+    # OSM sólo completa lo que falta en el catastro en estos corredores (OSM dibuja un trazo por costado)
+    "osm_corredores": ["Pajaritos"],
+    "tol_eje_m": 40,      # el eje va por un costado de la Alameda: una ciclovía del otro costado queda a ~30 m
+    "inicio": "Exposición",
+}
+
 SALIDA = Path(__file__).resolve().parent.parent / "data" / "datos.js"
 SALIDA_CAPAS = SALIDA.parent / "capas.js"
 
@@ -273,10 +286,119 @@ def exportar_referencia(crs):
             g["km_geom"] = (g.geometry.length / 1000).round(3)   # largo medido (para totales)
         capas[c["id"]] = a_geojson(g, decimales=c.get("decimales", 6), simplificar=c.get("simplificar", 1.0))
         print(f"Capa de referencia {c['id']}: {len(g)} elementos")
+    try:
+        capas["alameda_t3"], capas["alameda_t3_resumen"] = analisis_alameda_t3(crs)
+    except Exception as e:   # el análisis es un agregado: si falla, el resto del visor se genera igual
+        print(f"AVISO: no se pudo calcular el análisis Alameda T3: {e}")
     SALIDA_CAPAS.write_text("window.CAPAS = " + json.dumps(capas, ensure_ascii=False, separators=(",", ":")) + ";\n",
                             encoding="utf-8")
     print(f"OK -> {SALIDA_CAPAS} ({SALIDA_CAPAS.stat().st_size / 1e6:.1f} MB)")
     marcar_version()
+
+
+def analisis_alameda_t3(crs):
+    """Red ciclista continua (componente conexo, tolerancia TOLERANCIA_M) a la que se accede desde el eje Alameda,
+    sin y con el tramo 3. La ciclovía actual de bajo estándar sobre el tramo 3 no cuenta como red.
+    Devuelve (GeoJSON con el campo 'grupo', resumen)."""
+    from shapely.ops import linemerge, unary_union, nearest_points
+    cfg = ALAMEDA_T3
+    t3 = gpd.read_file(cfg["tramo3"]).to_crs(crs)
+    ex = gpd.read_file(EXISTENTES, on_invalid="ignore").to_crs(crs)
+    ex = ex[ex.geometry.notna() & ~ex.geometry.is_empty].copy()
+    es = lambda filtro: np.logical_and.reduce([ex[k].fillna("").eq(v) for k, v in filtro.items()])
+    ej12, bajo = ex[es(cfg["eje12"])], ex[es(cfg["bajo_estandar"])]
+    if ej12.empty or bajo.empty:
+        raise ValueError("no se encontraron los tramos 1-2 o la ciclovía de bajo estándar en la capa de existentes")
+    red = ex.drop(ej12.index).drop(bajo.index)[["EJE_VIA", "COMUNA", "INICIO", "FIN", "geometry"]]
+    red = red.assign(fuente="catastro", km=red.length / 1000)
+    # OSM: tramos del corredor (completos, para la conectividad); sólo suma km lo que falta en el catastro
+    osm = gpd.read_file(cfg["osm"]).to_crs(crs)
+    osm = osm[osm["name"].fillna("").str.contains("|".join(cfg["osm_corredores"]))]
+    cubierto = ex.buffer(TOLERANCIA_M).union_all()
+    fuera = osm.geometry.difference(cubierto)
+    osm = gpd.GeoDataFrame({"EJE_VIA": osm["name"].values, "COMUNA": None, "INICIO": None, "FIN": None,
+                            "fuente": "OSM", "km": (fuera.length / 1000).values, "geometry": osm.geometry.values}, crs=crs)
+    if len(osm):   # comuna de OSM: la del tramo del catastro más cercano
+        cerca = gpd.sjoin_nearest(osm[["geometry"]], red[["COMUNA", "geometry"]], how="left")
+        osm["COMUNA"] = cerca.groupby(level=0)["COMUNA"].first()
+    red = pd.concat([red, osm], ignore_index=True)
+    b = red.buffer(TOLERANCIA_M / 2)
+    g = nx.Graph(); g.add_nodes_from(red.index)
+    ia, ib = b.sindex.query(b, predicate="intersects"); g.add_edges_from(zip(ia.tolist(), ib.tolist()))
+
+    def alcanzados(ejes):
+        semillas = red.index[red.distance(unary_union(list(ejes))) <= cfg["tol_eje_m"]]
+        return set().union(*[nx.node_connected_component(g, s) for s in semillas]) if len(semillas) else set()
+
+    sin = alcanzados(ej12.geometry)
+    con = alcanzados(list(ej12.geometry) + list(t3.geometry))
+    nuevos = con - sin
+    # tramos OSM alcanzados: como OSM dibuja un trazo por costado, se ajusta su total al largo del hueco que cubren
+    o_nuevos = [i for i in nuevos if red.at[i, "fuente"] == "OSM" and red.at[i, "km"] > 0]
+    if o_nuevos:
+        km_osm = red.loc[o_nuevos, "km"].sum()
+        hueco = unary_union(list(red.loc[o_nuevos].geometry.difference(cubierto)))
+        # largo del hueco ≈ largo del trazo más largo después de unir los dos costados con un buffer
+        largo = max((p.exterior.length / 2 for p in getattr(hueco.buffer(20), "geoms", [hueco.buffer(20)])), default=0) / 1000
+        largo = min(km_osm, largo) if largo else km_osm / 2
+        red.loc[o_nuevos, "km"] *= largo / km_osm
+    for i in red.index:
+        if red.at[i, "fuente"] == "OSM" and i not in o_nuevos:
+            red.at[i, "km"] = 0.0
+    # posición en el eje (desde Exposición) de las ciclovías que lo tocan
+    linea = linemerge(unary_union(list(t3.geometry)))
+    if linea.geom_type == "MultiLineString":
+        linea = max(linea.geoms, key=lambda x: x.length)
+    if linea.coords[0][0] < linea.coords[-1][0]:   # Exposición es el extremo oriente
+        linea = linea.reverse()
+    t3u = unary_union(list(t3.geometry))
+    directos = [i for i in nuevos if red.at[i, "fuente"] == "catastro" and red.geometry[i].distance(t3u) <= cfg["tol_eje_m"]]
+    filas = []
+    for i in sorted(directos, key=lambda i: linea.project(nearest_points(linea, red.geometry[i])[0])):
+        r = red.loc[i]
+        filas.append({"nombre": r.EJE_VIA, "comuna": r.COMUNA, "km": round(r.km, 2), "tipo": "directa",
+                      "conexion": f"Alameda con {r.EJE_VIA}",
+                      "pos_km": round(linea.project(nearest_points(linea, r.geometry)[0]) / 1000, 2)})
+    # el resto de lo que se suma, agrupado por la ciclovía directa por la que se llega
+    resto = nuevos - set(directos)
+    sub = g.subgraph(nuevos)
+    grupos = {}
+    for i in resto:
+        if red.at[i, "km"] <= 0:
+            continue
+        via = min(directos, key=lambda d: nx.shortest_path_length(sub, i, d) if nx.has_path(sub, i, d) else 1e9) \
+            if directos else None
+        k = (red.at[i, "COMUNA"] or (red.at[via, "COMUNA"] if via is not None else None), via)
+        grupos.setdefault(k, []).append(i)
+    for (comuna, via), ids in grupos.items():
+        if red.loc[ids, "km"].sum() < 0.05:   # restos de OSM junto al catastro (cuentan en el total, sin fila propia)
+            continue
+        nombres = list(dict.fromkeys(red.loc[ids].sort_values("fuente").EJE_VIA.fillna("")))
+        filas.append({"nombre": ", ".join(nombres), "comuna": comuna, "km": round(red.loc[ids, "km"].sum(), 2),
+                      "tipo": "indirecta", "conexion": f"vía {red.at[via, 'EJE_VIA']}" if via is not None else ""})
+    k12, k3 = ej12.length.sum() / 1000, t3.length.sum() / 1000
+    km_sin, km_con = red.loc[list(sin), "km"].sum(), red.loc[list(con), "km"].sum()
+    resumen = {
+        "km_eje12": round(k12, 2), "km_eje3": round(k3, 2), "km_bajo_estandar": round(bajo.length.sum() / 1000, 2),
+        "km_red_sin_t3": round(km_sin, 1), "km_red_con_t3": round(km_con, 1),
+        "consolida_eje12": round(k12 + km_sin, 1), "consolida_t3": round(k3 + km_con - km_sin, 1),
+        "consolida_total": round(k12 + k3 + km_con, 1),
+        "km_osm": round(red.loc[o_nuevos, "km"].sum(), 2) if o_nuevos else 0,
+        "tolerancia_m": TOLERANCIA_M, "tol_eje_m": cfg["tol_eje_m"], "filas": filas,
+    }
+    capa = pd.concat([
+        gpd.GeoDataFrame({"grupo": "eje12", "nombre": "Ciclovía Alameda, tramos 1 y 2", "geometry": ej12.geometry}, crs=crs),
+        gpd.GeoDataFrame({"grupo": "eje3", "nombre": "Ciclovía Alameda, tramo 3", "geometry": t3.geometry}, crs=crs),
+        gpd.GeoDataFrame({"grupo": "bajo", "nombre": "Ciclovía actual de bajo estándar", "geometry": bajo.geometry}, crs=crs),
+        red.loc[[i for i in sin if red.at[i, "km"] > 0]].assign(grupo="red_sin").rename(columns={"EJE_VIA": "nombre"}),
+        red.loc[[i for i in nuevos if red.at[i, "fuente"] == "catastro" or red.at[i, "km"] > 0]]
+            .assign(grupo="red_nueva").rename(columns={"EJE_VIA": "nombre"}),
+    ], ignore_index=True)
+    capa["km_geom"] = (capa.length / 1000).round(3)
+    capa = gpd.GeoDataFrame(capa[["grupo", "nombre", "COMUNA", "INICIO", "FIN", "fuente", "km_geom", "geometry"]], crs=crs)
+    print(f"Alameda T3: red sin T3 {km_sin:.1f} km, con T3 {km_con:.1f} km; consolida eje 1-2 {resumen['consolida_eje12']} "
+          f"+ T3 {resumen['consolida_t3']} = {resumen['consolida_total']} km")
+    return a_geojson(capa), resumen
 
 
 def marcar_version():

@@ -49,6 +49,20 @@ conflicto y los pines de perfiles (enlaces a Streetmix). Los datos están en
 Después de editarlos en QGIS, ejecutar `procesar_red.py`. Las pestañas y los colores se definen en `DETALLE` y `FACT`
 de `index.html`. Se puede abrir directo una pestaña con `index.html#NS`.
 
+## Pestaña «Alameda T3» (aporte del tramo 3)
+
+Kilómetros de red ciclista continua a los que se accede desde el eje Alameda, antes y después del tramo 3
+(`index.html#AT3`). Lo calcula `analisis_alameda_t3` en `procesar_red.py` (configuración en `ALAMEDA_T3`):
+
+- Red continua = componente conexo del catastro de existentes (tramos a ≤ 15 m conectados; al eje, ≤ 40 m porque
+  el eje va por un costado de la Alameda). Los km de red no incluyen el eje.
+- La ciclovía actual de bajo estándar sobre el tramo 3 (`Av Libertador Bernardo O Higgins`, Estación Central) no
+  cuenta como red.
+- Pajaritos se completa con OpenStreetMap donde falta en el catastro (hueco entre Pajaritos 1 y 2, Maipú); como OSM
+  dibuja un trazo por costado, sus km se ajustan al largo del hueco.
+
+Se recalcula solo al ejecutar el script (por ejemplo, después de editar `Alameda_tramo3.geojson` o las existentes).
+
 Campos requeridos en la capa de sistemas: `Sistema`, `tipo`, `name`.
 Las categorías se colorean según el texto de `tipo` ("Plan Maestro", "Extra",
 "Existente", "Alternativa", "Planificado"); los tramos cuyo tipo contiene
