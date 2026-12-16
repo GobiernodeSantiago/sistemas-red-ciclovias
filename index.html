@@ -234,7 +234,9 @@
   #vistaRed[hidden], #vistaSis[hidden], #vistaAT3[hidden] { display: none; }
   #vistaAT3 .kpi { margin-bottom: 8px; }
   #vistaAT3 .kpi b { font-size: 22px; }
-  #vistaAT3 .kpi.total { background: #f3eef6; border-color: #c9b6d4; }
+  #vistaAT3 .kpi.total, .at3Card.total { background: #f3eef6; border-color: #c9b6d4; }
+  .at3Card.total[aria-pressed="false"] { background: #f3eef6; }
+  .at3Card.total[aria-pressed="false"] > b, .at3Card.total[aria-pressed="false"] > span, .at3Card.total[aria-pressed="false"] > .suma { opacity: 1; }
   .at3Card { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff; margin-bottom: 8px;
     transition: opacity .15s; }
   .at3Card > b { display: block; font-size: 22px; font-weight: 600; margin-top: 2px; }
@@ -1342,7 +1344,7 @@ function filtrarDet(d) {
 // ---------- Pestaña «Alameda T3»: red ciclista continua que consolida el eje Alameda (calculada en procesar_red.py)
 const AT3 = REF.an_alameda_t3 && REF.an_alameda_t3_resumen ? REF.an_alameda_t3_resumen : null;
 const CAPAS_AT3 = ["at3-red-sin", "at3-red-nueva", "at3-red-osm", "at3-bajo", "at3-eje-casing", "at3-eje12", "at3-eje3", "at3-hl-casing", "at3-hl"];
-const AT3_COL = { eje12: "#2a78d6", eje3: "#5e3c6e", bajo: "#8f8e88", red_sin: "#9cc3ee", red_nueva: "#e8590c" };
+const AT3_COL = { eje12: "#2a78d6", eje3: "#5e3c6e", bajo: "#8f8e88", red_sin: "#9cc3ee", red_nueva: "#e8590c", red_tot: "#a678bf" };
 const AT3_GRUPO = { eje12: "Ciclovía Alameda, tramos 1 y 2 (existente)", eje3: "Ciclovía Alameda, tramo 3 (proyecto)",
   bajo: "Ciclovía actual de bajo estándar (no cuenta como red)", red_sin: "Red conectada hoy a los tramos 1 y 2",
   red_nueva: "Red que se suma con el tramo 3" };
@@ -1360,12 +1362,15 @@ function htmlAT3(p) {
     ["Largo", fmt(p.km_geom, 2) + " km"]])}`;
 }
 // cada tarjeta prende / apaga su tramo del eje con la red que consolida
-const at3On = { t12: true, t3: true };
+const at3On = { t12: true, t3: true, tot: false };   // tot: toda la red del eje completo en un solo color
 const AT3_CAPAS_DE = { t12: ["at3-eje12", "at3-red-sin"], t3: ["at3-eje3", "at3-red-nueva", "at3-red-osm", "at3-bajo"] };
 function capasAT3() {
   if (!map.getLayer("at3-eje3")) return;
-  for (const k in AT3_CAPAS_DE) AT3_CAPAS_DE[k].forEach(id => vis(id, at3On[k]));
-  const ejes = [at3On.t12 && "eje12", at3On.t3 && "eje3"].filter(Boolean);
+  for (const k in AT3_CAPAS_DE) AT3_CAPAS_DE[k].forEach(id => vis(id, at3On.tot || at3On[k]));
+  map.setPaintProperty("at3-red-sin", "line-color", at3On.tot ? AT3_COL.red_tot : AT3_COL.red_sin);
+  ["at3-red-nueva", "at3-red-osm"].forEach(id => map.setPaintProperty(id, "line-color", at3On.tot ? AT3_COL.red_tot : AT3_COL.red_nueva));
+  map.setPaintProperty("at3-red-nueva", "line-width", at3On.tot ? 3 : 4.5);
+  const ejes = [(at3On.tot || at3On.t12) && "eje12", (at3On.tot || at3On.t3) && "eje3"].filter(Boolean);
   map.setFilter("at3-eje-casing", ["in", ["get", "grupo"], ["literal", ejes]]);
   ["at3-hl-casing", "at3-hl"].forEach(id => vis(id, true));
 }
@@ -1385,7 +1390,8 @@ function mostrarAT3(encuadrar) {
     item(lin(AT3_COL.bajo, "3 3.5"), "Ciclovía actual de bajo estándar", "Sobre el tramo 3; no se cuenta como red") +
     item(lin(AT3_COL.red_sin), "Red conectada hoy", "Ciclovías existentes unidas sin cortes a los tramos 1 y 2") +
     item(lin(AT3_COL.red_nueva), "Red que se suma con el tramo 3", "Ciclovías existentes que quedan unidas al eje") +
-    item(lin(AT3_COL.red_nueva, "4 3"), "Tramo completado con OpenStreetMap", "Falta en el catastro (Pajaritos, Maipú)");
+    item(lin(AT3_COL.red_nueva, "4 3"), "Tramo completado con OpenStreetMap", "Falta en el catastro (Pajaritos, Maipú)") +
+    item(lin(AT3_COL.red_tot), "Red con el eje completo", "Al marcar «Eje completo»: toda la red conectada en un color");
   const km = (x, d = 1) => fmt(x, d) + " km";
   const filas = r.filas.map((f, i) => `<tr data-hl="fila:${i}"><td>${esc(nomAT3(f))}</td><td>${esc(f.comuna || "")}</td>
     <td>${f.tipo === "directa" ? `Alameda con ${esc(calleAT3(f.nombre))}<small>a ${fmt(f.pos_km, 1)} km de Exposición</small>` :
@@ -1414,9 +1420,13 @@ function mostrarAT3(encuadrar) {
       <b>+ ${km(r.consolida_t3)}</b><span>se suman con el tramo 3</span>
       <div class="suma">eje ${km(r.km_eje3, 2)} + red que se une ${km(r.km_red_con_t3 - r.km_red_sin_t3)}</div>
       <details><summary>Detalle de ciclovías que se unen</summary><div class="at3Det">${detalle3}</div></details></div>
-    <div class="kpi total"><b>${km(r.consolida_total)}</b><span>red consolidada con el eje completo (tramos 1, 2 y 3)</span>
+    <div class="at3Card total" data-k="tot" aria-pressed="${at3On.tot}">
+      <label class="at3Tog" title="Ver en el mapa toda la red con el eje completo, en un solo color"><input type="checkbox" ${at3On.tot ? "checked" : ""}>
+        <i style="background:${AT3_COL.red_tot}"></i>Eje completo <small>tramos 1, 2 y 3</small></label>
+      <b>${km(r.consolida_total)}</b><span>red consolidada con el eje completo</span>
       <div class="suma">eje ${km(r.km_eje12 + r.km_eje3, 2)} + red conectada ${km(r.km_red_con_t3)}</div></div>
-    <p class="ayuda" style="margin:-2px 0 0">Marca o desmarca cada tramo para verlo en el mapa con su red.</p>
+    <p class="ayuda" style="margin:-2px 0 0">Marca o desmarca cada tarjeta para verla en el mapa con su red. «Eje completo» pinta
+      toda la red conectada en un solo color.</p>
     <h2 style="margin-top:14px">Conectividad que genera la ciclovía</h2>
     <table class="tablaAT3"><thead><tr><th>Ciclovía o conexión</th><th>Comuna</th><th>Punto de conexión con el eje</th>
       <th class="n">km</th></tr></thead><tbody>
