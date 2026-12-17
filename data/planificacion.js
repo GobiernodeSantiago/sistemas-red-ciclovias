@@ -200,9 +200,9 @@ window.PLANIFICACION = {
    "piimep": "No encontrado",
    "piimep_cartera": "—",
    "pladeco": "En elaboración 2026-2031 (talleres participativos terminados; encuesta de validación abierta)",
+   "pladeco_enlace": "https://pladecocerrillos.participayplanifica.cl/",
    "proximo": "Seguir el PLADECO 2026-2031 y aportar en la etapa de plan de acción e inversiones; pedir PIIMEP a SECPLA",
-   "revisado": "2026-12-17",
-   "pladeco_enlace": "https://pladecocerrillos.participayplanifica.cl/"
+   "revisado": "2026-12-17"
   },
   {
    "comuna": "Estación Central",
@@ -1910,7 +1910,7 @@ window.PLANIFICACION = {
    "lectura": "PLADECO 2026-2031 en elaboración (participación y validación ciudadana); aún sin documento publicado. Sin PIIMEP encontrado. El puntaje bajo refleja falta de documentos, no desalineamiento.",
    "gestion": "Aportar en la etapa 3 del PLADECO (plan de acción e inversiones) para que incluya Camino a Melipilla y la red de ciclovías; pedir PIIMEP a SECPLA.",
    "lectura_piimep": "No encontrado.",
-   "lectura_pladeco": "En elaboración 2026-2031. El sitio del proceso (pladecocerrillos.participayplanifica.cl) muestra talleres participativos terminados y una encuesta de validación; no publica diagnóstico, lineamientos ni cartera, y no menciona ciclovías ni Camino a Melipilla."
+   "lectura_pladeco": "En elaboración 2026-2031. El sitio del proceso muestra talleres participativos terminados y una encuesta de validación; no publica diagnóstico, lineamientos ni cartera, y no menciona ciclovías ni Camino a Melipilla."
   },
   {
    "comuna": "Estación Central",
