@@ -53,7 +53,11 @@
   #dash td { border-bottom: 1px solid #f0efea; padding: 6px; vertical-align: top; }
   #dash tr.clic { cursor: pointer; } #dash tr.clic:hover td { background: #faf9f5; } #dash tr.sel td { background: #f3f0e6; }
   #dash td small { display: block; color: var(--ink-2); font-size: 11px; }
-  #dash .caja { overflow-x: auto; }
+  #dash .caja { overflow: auto; resize: vertical; }
+  #dash .caja.alto { max-height: none; }
+  #dash .ambito { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 0 0 12px; }
+  #dash .ambito button { font: inherit; font-size: 12px; padding: 6px 12px; border: 0; background: #fff; cursor: pointer; color: var(--ink-2); }
+  #dash .ambito button[aria-pressed="true"] { background: var(--c, #8a5a00); color: #fff; font-weight: 600; }
   #dash .mtz { min-width: 760px; }
   #dash .mtz th.grupo { text-align: center; color: var(--ink); font-size: 12px; border-bottom: 2px solid var(--c, #8a5a00); }
   #dash .mtz td.lect { width: 34%; font-size: 12px; }
@@ -90,9 +94,10 @@
   // ---------- Bordes arrastrables: ancho del mapa (borde izquierdo del mapa) y del panel de resumen (borde derecho)
   const css2 = document.createElement("style");
   css2.textContent = `
-  .tirador { position: absolute; top: 0; bottom: 0; width: 8px; cursor: col-resize; z-index: 20; display: none; }
-  .tirador::after { content: ""; position: absolute; top: 50%; left: 2px; width: 4px; height: 40px; margin-top: -20px;
-    border-radius: 2px; background: #c9c7c0; }
+  .tirador { position: absolute; top: 0; bottom: 0; width: 10px; cursor: col-resize; z-index: 20; display: none;
+    background: linear-gradient(to right, transparent 4px, #d8d5cc 4px, #d8d5cc 6px, transparent 6px); }
+  .tirador::after { content: "⋮"; position: absolute; top: 50%; left: -3px; width: 16px; height: 44px; margin-top: -22px;
+    border-radius: 8px; background: #8a8577; color: #fff; font: bold 14px/44px sans-serif; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
   .tirador:hover::after, .tirador.activo::after { background: var(--c, #8a5a00); }
   #app.dash .tirador { display: block; }
   #app.dash #mapWrap { position: relative; }
@@ -138,6 +143,7 @@
   // ---------- Estado
   const etapa = () => (ETAPAS.find(([id]) => $(id)?.getAttribute("aria-pressed") === "true") || [])[1] || null;
   const filtro = { comuna: "", instr: "", rel: "", postura: "", sel: null };
+  let ambito = localStorage.getItem("planAmbito") || "region";   // "region": todas las comunas · "sistema": solo las del sistema
   let ultima = null;
   const sisCods = () => { const d = detActual(); return d ? subsDe(d).map(s => s.cod) : []; };
   const nomSis = () => { const d = detActual(); return d ? (d.partes ? d.nombre : "Sistema " + d.nombre) : ""; };
@@ -178,10 +184,10 @@
 
   // ---------- Etapa 3: planificación comunal
   function renderPlan() {
-    const cods = sisCods();
-    const mat = (P.matriz || []).filter(m => deSis(m, cods));
-    const instr = (P.instrumentos || []).filter(m => deSis(m, cods));
-    const inis = (P.iniciativas || []).filter(i => cods.includes(i.sistema));
+    const cods = sisCods(), reg = ambito === "region";
+    const mat = (P.matriz || []).filter(m => reg || deSis(m, cods));
+    const instr = (P.instrumentos || []).filter(m => reg || deSis(m, cods));
+    const inis = (P.iniciativas || []).filter(i => reg || cods.includes(i.sistema));
     const comunas = mat.map(m => m.comuna);
     const matF = mat.filter(m => !filtro.comuna || m.comuna === filtro.comuna)
       .sort((a, b) => (ORDEN_NIV[a.alineamiento] ?? 9) - (ORDEN_NIV[b.alineamiento] ?? 9) || (b.puntaje || 0) - (a.puntaje || 0));
@@ -192,11 +198,15 @@
     const sinInfo = mat.filter(m => m.alineamiento === "Sin información suficiente").length;
     const m0 = filtro.sel && mat.find(m => m.comuna === filtro.sel);
     const i0 = m0 && instr.find(c => c.comuna === m0.comuna);
-    dash.innerHTML = `<h1>Planificación comunal · ${e(nomSis())}</h1>
-      <p class="sub">Qué dicen los PIIMEP y PLADECO de las comunas que cruza el sistema, y cuánto se alinean con la ciclovía.</p>
+    dash.innerHTML = `<div class="ambito" role="group" aria-label="Ámbito del análisis">
+        <button data-amb="region" aria-pressed="${reg}">Región Metropolitana</button>
+        <button data-amb="sistema" aria-pressed="${!reg}">${e(nomSis())}</button></div>
+      <h1>Planificación comunal · ${reg ? "Región Metropolitana" : e(nomSis())}</h1>
+      <p class="sub">${reg ? "Análisis transversal: todas las comunas revisadas, independiente del sistema. La columna Sistemas indica qué sistemas cruzan cada comuna."
+        : "Qué dicen los PIIMEP y PLADECO de las comunas que cruza el sistema, y cuánto se alinean con la ciclovía."}</p>
       <div class="barra">${selComunas(comunas)}${sel("instr", "Instrumento", ["PIIMEP", "PLADECO"])}${sel("rel", "Relación", Object.keys(REL))}</div>
       <div class="tarjetas">
-        <div class="tj"><b>${mat.length}</b><span>comunas que cruza el sistema</span></div>
+        <div class="tj"><b>${mat.length}</b><span>${reg ? "comunas revisadas" : "comunas que cruza el sistema"}</span></div>
         <div class="tj"><b>${vigP} de ${instr.length}</b><span>con PIIMEP vigente</span></div>
         <div class="tj"><b>${vigL} de ${mat.length}</b><span>con PLADECO vigente revisado</span></div>
         <div class="tj"><b>${inis.filter(i => i.relacion === "Coincide").length}</b><span>iniciativas que coinciden con la ciclovía</span></div>
@@ -204,11 +214,11 @@
       </div>
       <div class="caja"><h2>Matriz de alineamiento</h2>
         <table class="mtz"><thead>
-          <tr><th></th><th colspan="4" class="grupo">PIIMEP</th><th colspan="4" class="grupo">PLADECO</th><th></th></tr>
-          <tr><th>Comuna</th>${CRIT.slice(0, 3).map(c => `<th title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Qué dice el PIIMEP</th>
+          <tr><th></th>${reg ? "<th></th>" : ""}<th colspan="4" class="grupo">PIIMEP</th><th colspan="4" class="grupo">PLADECO</th><th></th></tr>
+          <tr><th>Comuna</th>${reg ? "<th>Sistemas</th>" : ""}${CRIT.slice(0, 3).map(c => `<th title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Qué dice el PIIMEP</th>
           ${CRIT.slice(3).map(c => `<th class="sep0" title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Qué dice el PLADECO</th><th>Nivel</th></tr></thead><tbody>
         ${matF.map(m => { const chips = cs => cs.map((c, k) => `<td${k === 0 && cs === CRIT.slice(3) ? "" : ""}><span class="chip" title="${e(c[2])}: ${e(m[c[0]])}" style="background:${VAL[m[c[0]]] || "#e2e2e2"}"></span></td>`).join("");
-          return `<tr class="clic${filtro.sel === m.comuna ? " sel" : ""}" data-c="${e(m.comuna)}"><td><b>${e(m.comuna)}</b></td>
+          return `<tr class="clic${filtro.sel === m.comuna ? " sel" : ""}" data-c="${e(m.comuna)}"><td><b>${e(m.comuna)}</b></td>${reg ? `<td>${e(m.sistemas || "—")}</td>` : ""}
           ${chips(CRIT.slice(0, 3))}<td class="lect">${e(m.lectura_piimep || "—")}</td>
           ${chips(CRIT.slice(3))}<td class="lect">${e(m.lectura_pladeco || (m.lectura_piimep ? "—" : m.lectura))}</td>
           <td><span class="niv" style="background:${NIVEL[m.alineamiento] || "#9e9e9e"}">${e(m.alineamiento)}${m.alineamiento !== "Sin información suficiente" && m.puntaje != null ? " " + m.puntaje + "%" : ""}</span></td></tr>`; }).join("")}</tbody></table>
@@ -223,14 +233,16 @@
         <div class="caja"><h2>Iniciativas por comuna</h2>${barras(contar(iniF, i => i.comuna).sort((a, b) => b[1] - a[1]), {}, iniF.length)}</div>
       </div>
       <div class="caja"><h2>Iniciativas (${iniF.length})</h2>
-        ${iniF.length ? `<table><thead><tr><th>Comuna</th><th>Iniciativa</th><th>Instrumento</th><th>Relación</th><th>Estado y prioridad</th><th>Qué dice el documento</th><th>Observación para la ciclovía</th></tr></thead><tbody>
-        ${iniF.map(i => `<tr><td>${e(i.comuna)}</td><td><b>${e(i.nombre)}</b><small>${e([i.tipo, i.calle].filter(Boolean).join(" · "))}</small></td>
+        ${iniF.length ? `<table><thead><tr><th>Comuna</th>${reg ? "<th>Sistema</th>" : ""}<th>Iniciativa</th><th>Instrumento</th><th>Relación</th><th>Estado y prioridad</th><th>Qué dice el documento</th><th>Observación para la ciclovía</th></tr></thead><tbody>
+        ${iniF.map(i => `<tr><td>${e(i.comuna)}</td>${reg ? `<td>${e(i.sistema || "Regional")}</td>` : ""}<td><b>${e(i.nombre)}</b><small>${e([i.tipo, i.calle].filter(Boolean).join(" · "))}</small></td>
           <td>${e(i.instrumento)}<small>${e(i.codigo || "")}</small></td>
           <td><span class="pt" style="background:${REL[i.relacion] || "#c9c4b5"}"></span>${e(i.relacion)}</td>
           <td>${e(i.estado)}<small>${e(i.prioridad && i.prioridad !== "—" ? i.prioridad : "")}</small></td>
           <td>${e(i.segun_documento || "—")}<small>${e(i.fuente || "")}${docDe(i)}</small></td><td>${e(i.comentario || "—")}</td></tr>`).join("")}</tbody></table>`
           : `<p class="vacio">No hay iniciativas con estos filtros.</p>`}</div>`;
     enlazarFiltros();
+    dash.querySelectorAll("button[data-amb]").forEach(b => b.onclick = () => {
+      ambito = b.dataset.amb; localStorage.setItem("planAmbito", ambito); filtro.comuna = ""; filtro.sel = null; actualizar(); });
     dash.querySelectorAll("tr[data-c]").forEach(tr => tr.onclick = () => {
       filtro.sel = filtro.sel === tr.dataset.c ? null : tr.dataset.c; actualizar();
       const f = map.getSource("plan-com")?._data?.features?.filter(x => x.properties.comuna === filtro.sel);

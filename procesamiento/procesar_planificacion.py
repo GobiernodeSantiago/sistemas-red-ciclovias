@@ -72,7 +72,7 @@ def main():
     wb = load_workbook(ruta, data_only=True)
     datos = {"fuente": ruta.name, "generado": date.today().isoformat(),
              "instrumentos": hoja(wb, "Instrumentos"), "iniciativas": hoja(wb, "Iniciativas"),
-             "matriz": [m for m in hoja(wb, "Matriz") if m.get("sistemas")]}
+             "matriz": [m for m in hoja(wb, "Matriz") if m.get("comuna") and m.get("alineamiento")]}
     for i in datos["iniciativas"]:
         if not i.get("relacion"):
             i["relacion"] = "Por definir"
