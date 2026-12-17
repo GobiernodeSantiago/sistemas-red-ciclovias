@@ -223,12 +223,12 @@
         <div class="caja"><h2>Iniciativas por comuna</h2>${barras(contar(iniF, i => i.comuna).sort((a, b) => b[1] - a[1]), {}, iniF.length)}</div>
       </div>
       <div class="caja"><h2>Iniciativas (${iniF.length})</h2>
-        ${iniF.length ? `<table><thead><tr><th>Comuna</th><th>Iniciativa</th><th>Instrumento</th><th>Relación</th><th>Estado y prioridad</th><th>Comentario del equipo</th></tr></thead><tbody>
+        ${iniF.length ? `<table><thead><tr><th>Comuna</th><th>Iniciativa</th><th>Instrumento</th><th>Relación</th><th>Estado y prioridad</th><th>Qué dice el documento</th><th>Observación para la ciclovía</th></tr></thead><tbody>
         ${iniF.map(i => `<tr><td>${e(i.comuna)}</td><td><b>${e(i.nombre)}</b><small>${e([i.tipo, i.calle].filter(Boolean).join(" · "))}</small></td>
           <td>${e(i.instrumento)}<small>${e(i.codigo || "")}</small></td>
           <td><span class="pt" style="background:${REL[i.relacion] || "#c9c4b5"}"></span>${e(i.relacion)}</td>
           <td>${e(i.estado)}<small>${e(i.prioridad && i.prioridad !== "—" ? i.prioridad : "")}</small></td>
-          <td>${e(i.comentario)}<small>${e(i.fuente || "")}${docDe(i)}</small></td></tr>`).join("")}</tbody></table>`
+          <td>${e(i.segun_documento || "—")}<small>${e(i.fuente || "")}${docDe(i)}</small></td><td>${e(i.comentario || "—")}</td></tr>`).join("")}</tbody></table>`
           : `<p class="vacio">No hay iniciativas con estos filtros.</p>`}</div>`;
     enlazarFiltros();
     dash.querySelectorAll("tr[data-c]").forEach(tr => tr.onclick = () => {

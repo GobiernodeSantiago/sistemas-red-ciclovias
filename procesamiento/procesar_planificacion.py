@@ -32,7 +32,7 @@ COLS = {
                     "Código en el instrumento": "codigo", "Iniciativa": "nombre", "Tipo": "tipo", "Calle / tramo": "calle",
                     "Eje del sistema (visor)": "eje", "Desde tramo (visor)": "desde", "Hasta tramo (visor)": "hasta",
                     "Estado en el instrumento": "estado", "Prioridad / plazo": "prioridad",
-                    "Relación con la ciclovía": "relacion", "Comentario del equipo": "comentario",
+                    "Relación con la ciclovía": "relacion", "Qué dice el documento": "segun_documento", "Observación para la ciclovía (borrador GORE)": "comentario",
                     "Fuente (documento)": "fuente", "Enlace": "enlace", "Verificación": "verificacion"},
     "Matriz": {"Comuna": "comuna", "Sistema(s)": "sistemas", "PIIMEP vigente": "piimep_vigente",
                "PIIMEP contempla ciclovías": "piimep_ciclovias",

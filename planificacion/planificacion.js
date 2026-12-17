@@ -256,7 +256,7 @@
   const htmlIni = i => `<table>${fila("Calle / tramo", esc_(i.calle))}${fila("Tipo", esc_(i.tipo))}
     ${fila("Instrumento", esc_([i.instrumento, i.codigo].filter(Boolean).join(" ")))}${fila("Estado", esc_(i.estado))}
     ${fila("Prioridad", esc_(i.prioridad))}${fila("Relación", `<span style="color:${colRel(i.relacion)};font-weight:600">${esc_(i.relacion)}</span>`)}
-    ${fila("Comentario", esc_(i.comentario))}${fila("Fuente", esc_(i.fuente) + " " + enlace(i.enlace))}${fila("Verificación", esc_(i.verificacion))}</table>`;
+    ${fila("Qué dice el documento", esc_(i.segun_documento))}${fila("Observación", esc_(i.comentario))}${fila("Fuente", esc_(i.fuente) + " " + enlace(i.enlace))}${fila("Verificación", esc_(i.verificacion))}</table>`;
 
   // ---------- Leyenda (panel derecho)
   function leyenda() {
