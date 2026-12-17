@@ -22,10 +22,9 @@
 
   const instr = P.instrumentos || [], inis = P.iniciativas || [], matriz = P.matriz || [];
   // Matriz de alineamiento: criterios (columnas) y colores de cada valor y nivel
+  // (las menciones del eje del sistema no puntúan: los sistemas rara vez aparecen nombrados en los instrumentos)
   const CRIT = [["piimep_vigente", "PV", "PIIMEP vigente"], ["piimep_ciclovias", "PC", "PIIMEP contempla ciclovías"],
-    ["piimep_eje", "PE", "PIIMEP con iniciativa en el eje del sistema (pesa doble)"], ["pladeco_vigente", "LV", "PLADECO vigente"],
-    ["pladeco_lineamiento", "LC", "PLADECO con lineamiento de ciclovías o movilidad activa"],
-    ["pladeco_eje", "LE", "PLADECO menciona el eje del sistema (pesa doble)"]];
+    ["pladeco_vigente", "LV", "PLADECO vigente"], ["pladeco_lineamiento", "LC", "PLADECO con lineamiento de ciclovías o movilidad activa"]];
   const VAL = { "Sí": "#4d9078", "Parcial": "#e0a526", "No": "#d1495b", "No encontrado": "#d1495b", "Sin información": "#e2e2e2" };
   const NIVEL = { "Alto": "#4d9078", "Medio": "#e0a526", "Bajo": "#d1495b", "Sin información suficiente": "#9e9e9e" };
   const ORDEN_NIV = { "Alto": 0, "Medio": 1, "Bajo": 2, "Sin información suficiente": 3 };
@@ -104,7 +103,7 @@
   #vistaPlan .ini small { display: block; color: var(--muted); font-size: 11px; }
   #vistaPlan .ini.sinUbic { cursor: default; }
   #vistaPlan .iniDet { font-size: 11.5px; color: var(--ink-2); margin: 0 4px 6px 27px; line-height: 1.4; }
-  #vistaPlan .mtz { display: grid; grid-template-columns: minmax(0, 1fr) repeat(6, 18px) 76px; gap: 3px 4px; align-items: center;
+  #vistaPlan .mtz { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 18px) 76px; gap: 3px 4px; align-items: center;
     font-size: 11.5px; margin: 4px 0 2px; }
   #vistaPlan .mtz .cab { font-size: 9.5px; color: var(--muted); text-align: center; font-weight: 600; }
   #vistaPlan .mtz .cel { width: 18px; height: 14px; border-radius: 3px; }
@@ -249,10 +248,9 @@
           esc_(m.alineamiento === "Sin información suficiente" ? "Sin info" : m.alineamiento)}${m.puntaje != null ? " " + m.puntaje + "%" : ""}</span>
         <div class="mtzDet" data-c="${esc_(m.comuna)}" hidden>${esc_(m.lectura)}${m.gestion ? `<br><b>Gestión sugerida:</b> ${esc_(m.gestion)}` : ""}</div>`).join("")}
       </div>
-      <div class="mtzLey">${CRIT.map(([, a, t]) => `<span><b>${a}</b> ${esc_(t.replace(" (pesa doble)", "*"))}</span>`).join("")}</div>
+      <div class="mtzLey">${CRIT.map(([, a, t]) => `<span><b>${a}</b> ${esc_(t)}</span>`).join("")}</div>
       <div class="mtzLey"><span><i style="background:${VAL["Sí"]}"></i>Sí</span><span><i style="background:${VAL["Parcial"]}"></i>Parcial</span>
-        <span><i style="background:${VAL["No"]}"></i>No o no encontrado</span><span><i style="background:${VAL["Sin información"]}"></i>Sin información</span>
-        <span>* pesa doble</span></div>`;
+        <span><i style="background:${VAL["No"]}"></i>No o no encontrado</span><span><i style="background:${VAL["Sin información"]}"></i>Sin información</span></div>`;
   }
   const fila = (k, v) => v ? `<tr><td>${k}</td><td>${v}</td></tr>` : "";
   const htmlIni = i => `<table>${fila("Calle / tramo", esc_(i.calle))}${fila("Tipo", esc_(i.tipo))}

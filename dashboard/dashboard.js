@@ -15,10 +15,10 @@
   const POST = { "A favor": "#1a9850", "Condicionada": "#f2a541", "Neutral": "#8c8c8c", "En contra": "#d73027", "Desconocida": "#c9c9c9" };
   const GRAV = { "Alta": "#7f2704", "Media": "#d94801", "Baja": "#fdae6b" };
   const TIPO_AP = { "Conflicto": "#b45309", "Oportunidad": "#0f766e", "Propuesta": "#7c3aed", "Información del territorio": "#475569" };
+  // Criterios del alineamiento (las menciones del eje del sistema se registran en la planilla pero no puntúan:
+  // los sistemas rara vez aparecen nombrados en los instrumentos comunales)
   const CRIT = [["piimep_vigente", "PV", "PIIMEP vigente"], ["piimep_ciclovias", "PC", "PIIMEP contempla ciclovías"],
-    ["piimep_eje", "PE", "PIIMEP con iniciativa en el eje (pesa doble)"], ["pladeco_vigente", "LV", "PLADECO vigente"],
-    ["pladeco_lineamiento", "LC", "PLADECO con lineamiento de ciclovías o movilidad activa"],
-    ["pladeco_eje", "LE", "PLADECO menciona el eje (pesa doble)"]];
+    ["pladeco_vigente", "LV", "PLADECO vigente"], ["pladeco_lineamiento", "LC", "PLADECO con lineamiento de ciclovías o movilidad activa"]];
 
   // ---------- Estructura: panel central + mapa chico
   const css = document.createElement("style");
@@ -254,13 +254,13 @@
       </div>
       <div class="caja"><h2>Matriz de alineamiento</h2>
         <table class="mtz"><thead>
-          <tr><th></th><th></th><th colspan="4" class="grupo">PIIMEP</th><th colspan="4" class="grupo">PLADECO</th><th></th></tr>
-          <tr><th>Comuna</th><th title="Calculado con las capas del visor: km aproximados del sistema dentro de la comuna">Sistemas que la cruzan</th>${CRIT.slice(0, 3).map(c => `<th title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Qué dice el PIIMEP</th>
-          ${CRIT.slice(3).map(c => `<th class="sep0" title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Qué dice el PLADECO</th><th>Nivel</th></tr></thead><tbody>
-        ${matF.map(m => { const chips = cs => cs.map((c, k) => `<td${k === 0 && cs === CRIT.slice(3) ? "" : ""}><span class="chip" title="${e(c[2])}: ${e(m[c[0]])}" style="background:${VAL[m[c[0]]] || "#e2e2e2"}"></span></td>`).join("");
+          <tr><th></th><th></th><th colspan="3" class="grupo">PIIMEP</th><th colspan="3" class="grupo">PLADECO</th><th></th></tr>
+          <tr><th>Comuna</th><th title="Calculado con las capas del visor: km aproximados del sistema dentro de la comuna">Sistemas que la cruzan</th>${CRIT.slice(0, 2).map(c => `<th title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Qué dice el PIIMEP</th>
+          ${CRIT.slice(2).map(c => `<th class="sep0" title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Qué dice el PLADECO</th><th>Nivel</th></tr></thead><tbody>
+        ${matF.map(m => { const chips = cs => cs.map((c, k) => `<td${k === 0 && cs === CRIT.slice(2) ? "" : ""}><span class="chip" title="${e(c[2])}: ${e(m[c[0]])}" style="background:${VAL[m[c[0]]] || "#e2e2e2"}"></span></td>`).join("");
           return `<tr class="clic${filtro.sel === m.comuna ? " sel" : ""}" data-c="${e(m.comuna)}"><td><b>${e(m.comuna)}</b></td><td class="cruza">${cruzaHtml(m.comuna)}</td>
-          ${chips(CRIT.slice(0, 3))}<td class="lect">${e(m.lectura_piimep || "—")}${pagLink(m.comuna, "piimep", m.pagina_piimep)}</td>
-          ${chips(CRIT.slice(3))}<td class="lect">${e(m.lectura_pladeco || (m.lectura_piimep ? "—" : m.lectura))}${pagLink(m.comuna, "pladeco", m.pagina_pladeco)}</td>
+          ${chips(CRIT.slice(0, 2))}<td class="lect">${e(m.lectura_piimep || "—")}${pagLink(m.comuna, "piimep", m.pagina_piimep)}</td>
+          ${chips(CRIT.slice(2))}<td class="lect">${e(m.lectura_pladeco || (m.lectura_piimep ? "—" : m.lectura))}${pagLink(m.comuna, "pladeco", m.pagina_pladeco)}</td>
           <td><span class="niv" style="background:${NIVEL[m.alineamiento] || "#9e9e9e"}">${e(m.alineamiento)}${m.alineamiento !== "Sin información suficiente" && m.puntaje != null ? " " + m.puntaje + "%" : ""}</span></td></tr>`; }).join("")}</tbody></table>
         <div class="ley">${CRIT.map(c => `<span><b>${c[1]}</b> ${e(c[2])}</span>`).join("")}</div>
         <div class="ley">${Object.entries(VAL).filter(([k]) => k !== "No encontrado").map(([k, c]) => `<span><i class="chip" style="width:12px;height:10px;background:${c}"></i> ${k}</span>`).join("")}</div>
