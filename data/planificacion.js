@@ -401,8 +401,9 @@ window.PLANIFICACION = {
    "ejes": "No lo cruza ningún sistema del visor",
    "piimep": "No encontrado",
    "piimep_cartera": "—",
-   "pladeco": "No encontrado",
-   "proximo": "Revisión rápida: completar con SECPLA",
+   "pladeco": "Vigente 2023-2030",
+   "pladeco_enlace": "https://www.cerronavia.cl/wp-content/uploads/2023/04/PLADECO-2023-2030.pdf",
+   "proximo": "Proponer a SECPLA que el plan de inversión del eje J.J. Pérez incluya ciclovía (eje intercomunal del PMC) y pedir PIIMEP",
    "revisado": "2026-12-17"
   },
   {
@@ -2193,15 +2194,16 @@ window.PLANIFICACION = {
    "piimep_vigente": "No encontrado",
    "piimep_ciclovias": "No encontrado",
    "piimep_eje": "Sin información",
-   "pladeco_vigente": "No encontrado",
-   "pladeco_lineamiento": "Sin información",
+   "pladeco_vigente": "Sí",
+   "pladeco_lineamiento": "Parcial",
    "pladeco_eje": "Sin información",
-   "puntaje": 0,
-   "alineamiento": "Bajo",
-   "lectura": "Revisión rápida (por verificar). No se encontró PIIMEP ni PLADECO en línea. El puntaje bajo refleja falta de documentos, no desalineamiento.",
-   "gestion": "Pedir PIIMEP y PLADECO a SECPLA.",
-   "lectura_piimep": "No encontrado.",
-   "lectura_pladeco": "No encontrado."
+   "puntaje": 38,
+   "alineamiento": "Medio",
+   "lectura": "PLADECO 2023-2030 vigente: la imagen objetivo incluye «una red de ciclovías consolidada» y la comunidad pide más ciclovías, pero el plan de acción no trae iniciativas de ciclovías. Plantea un plan de inversión en el eje J.J. Pérez (eje intercomunal del PMC) con calle, veredas y estacionamientos. Sin PIIMEP encontrado. Ningún sistema del visor cruza la comuna.",
+   "gestion": "Pedir a SECPLA que el plan de inversión de J.J. Pérez incluya la ciclovía del PMC en vez de estacionamientos, y consultar por el PIIMEP.",
+   "lectura_piimep": "No encontrado (el PLADECO no lo menciona).",
+   "lectura_pladeco": "Vigente 2023-2030 (174 pp.). Imagen objetivo: comuna conectada por metro, transporte público y «una red de ciclovías consolidada» (p. 128). Participación: faltan ciclovías y ampliar las existentes (p. 94); la de Salvador Gutiérrez va por la vereda y causa accidentes (p. 90). Plan de acción: «Plan de inversión eje J.J. Pérez que incluya calle, veredas y estacionamientos» (ODS 11.2, p. 151), sin iniciativas de ciclovías.",
+   "pagina_pladeco": "128, 94, 90, 151"
   },
   {
    "comuna": "Lo Barnechea",
