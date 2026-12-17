@@ -240,8 +240,7 @@
     const comunas = mat.map(m => m.comuna);
     const matF = mat.filter(m => !filtro.comuna || m.comuna === filtro.comuna)
       .sort((a, b) => a.comuna.localeCompare(b.comuna, "es"));
-    const iniF = inis.filter(i => (!filtro.comuna || i.comuna === filtro.comuna) && (!filtro.instr || i.instrumento === filtro.instr)
-      && (!filtro.rel || i.relacion === filtro.rel));
+    const iniF = inis.filter(i => (!filtro.comuna || i.comuna === filtro.comuna) && (!filtro.rel || i.relacion === filtro.rel));
     const vigP = instr.filter(c => /vigente/i.test(c.piimep || "")).length;
     const vigL = mat.filter(m => m.pladeco_vigente === "Sí").length;
     const sinInfo = mat.filter(m => m.alineamiento === "Sin información suficiente").length;
@@ -253,7 +252,7 @@
       <h1>Análisis Planificación Comunal · ${reg ? "Región Metropolitana" : e(nomSis())}</h1>
       <p class="sub">${reg ? "Análisis transversal: todas las comunas revisadas, independiente del sistema. La columna «Ejes PMC que la cruzan» se calcula con las capas del Plan Maestro de Ciclovías del visor (metropolitanos, intercomunales y comunales)."
         : "Qué dicen los PIIMEP y PLADECO de las comunas que cruza el sistema, y cuánto se alinean con la ciclovía."}</p>
-      <div class="barra">${selComunas(comunas)}${sel("instr", "Instrumento", ["PIIMEP", "PLADECO"])}${sel("rel", "Relación", Object.keys(REL))}</div>
+      <div class="barra">${selComunas(comunas)}</div>
       <div class="tarjetas">
         <div class="tj"><b>${mat.length}</b><span>${reg ? "comunas revisadas" : "comunas que cruza el sistema"}</span></div>
         <div class="tj"><b>${vigP} de ${instr.length}</b><span>con PIIMEP vigente</span></div>
@@ -287,6 +286,7 @@
         <div class="caja"><h2>Iniciativas por comuna</h2>${barras(contar(iniF, i => i.comuna).sort((a, b) => b[1] - a[1]), {}, iniF.length)}</div>
       </div>
       <div class="caja"><h2>Iniciativas (${iniF.length})</h2>
+        <div class="barra">${sel("rel", "Relación con la ciclovía", Object.keys(REL))}</div>
         ${iniF.length ? `<table><thead><tr><th>Comuna</th>${reg ? "<th>Sistema</th>" : ""}<th>Iniciativa</th><th>Instrumento</th><th>Relación</th><th>Estado y prioridad</th><th>Qué dice el documento</th><th>Observación para la ciclovía</th></tr></thead><tbody>
         ${iniF.map(i => `<tr><td>${e(i.comuna)}</td>${reg ? `<td>${e(i.sistema || "Regional")}</td>` : ""}<td><b>${e(i.nombre)}</b><small>${e([i.tipo, i.calle].filter(Boolean).join(" · "))}</small></td>
           <td>${e(i.instrumento)}<small>${e(i.codigo || "")}</small></td>
