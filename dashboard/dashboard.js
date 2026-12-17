@@ -186,7 +186,7 @@
     if (!antes) setTimeout(() => map.resize(), 50);
   }
   const selComunas = lista => `<label>Comuna <select data-f="comuna"><option value="">Todas</option>${
-    [...new Set(lista)].sort().map(c => `<option${c === filtro.comuna ? " selected" : ""}>${e(c)}</option>`).join("")}</select></label>`;
+    [...new Set(lista)].sort((a, b) => a.localeCompare(b, "es")).map(c => `<option${c === filtro.comuna ? " selected" : ""}>${e(c)}</option>`).join("")}</select></label>`;
   const sel = (f, titulo, opciones) => `<label>${titulo} <select data-f="${f}"><option value="">Todas</option>${
     opciones.map(o => `<option${o === filtro[f] ? " selected" : ""}>${e(o)}</option>`).join("")}</select></label>`;
   function enlazarFiltros() {
@@ -239,7 +239,7 @@
     const inis = (P.iniciativas || []).filter(i => reg || cods.includes(i.sistema));
     const comunas = mat.map(m => m.comuna);
     const matF = mat.filter(m => !filtro.comuna || m.comuna === filtro.comuna)
-      .sort((a, b) => (ORDEN_NIV[a.alineamiento] ?? 9) - (ORDEN_NIV[b.alineamiento] ?? 9) || (b.puntaje || 0) - (a.puntaje || 0));
+      .sort((a, b) => a.comuna.localeCompare(b.comuna, "es"));
     const iniF = inis.filter(i => (!filtro.comuna || i.comuna === filtro.comuna) && (!filtro.instr || i.instrumento === filtro.instr)
       && (!filtro.rel || i.relacion === filtro.rel));
     const vigP = instr.filter(c => /vigente/i.test(c.piimep || "")).length;

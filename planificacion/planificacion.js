@@ -235,7 +235,7 @@
   // Matriz de alineamiento de las comunas del sistema (sin mapa): un cuadro por criterio y el nivel resultante
   function htmlMatriz(cods) {
     const filas = matriz.filter(m => cods.some(k => deSis(m, k)))
-      .sort((a, b) => (ORDEN_NIV[a.alineamiento] ?? 9) - (ORDEN_NIV[b.alineamiento] ?? 9) || (b.puntaje ?? -1) - (a.puntaje ?? -1));
+      .sort((a, b) => a.comuna.localeCompare(b.comuna, "es"));
     if (!filas.length) return "";
     const cuenta = n => filas.filter(m => m.alineamiento === n).length;
     return `<h3>Alineamiento de los instrumentos comunales</h3>
