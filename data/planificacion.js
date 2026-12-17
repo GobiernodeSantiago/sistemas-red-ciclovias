@@ -2665,5 +2665,1520 @@ window.PLANIFICACION = {
   "ISLA DE MAIPO": [],
   "PADRE HURTADO": [],
   "PENAFLOR": []
+ },
+ "ejes_pmc": {
+  "SANTIAGO": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Norte - Sur",
+    "km": 5.5
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Central",
+    "km": 5.5
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Rinconada - Santuario",
+    "km": 5.1
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Norte - Sur",
+    "km": 4.9,
+    "estado": "Se modifica/elimina"
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Mapocho",
+    "km": 4.1
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Martinez De Rozas",
+    "km": 3.5
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Santa Rosa",
+    "km": 1.9
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Matucana",
+    "km": 1.9
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Ñuble",
+    "km": 2.2
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Maule",
+    "km": 2.0
+   },
+   {
+    "escala": "Comunal",
+    "eje": "San Alfonso",
+    "km": 1.4
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Pedro Leon Ugalde",
+    "km": 1.2
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Madrid",
+    "km": 1.2
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Santo Domingo",
+    "km": 0.6
+   }
+  ],
+  "CERRILLOS": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Radial",
+    "km": 3.9
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Del Ferrocarril",
+    "km": 5.2
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Lo Ovalle",
+    "km": 4.5
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Las Rejas - Suiza - Departamental",
+    "km": 1.5
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Carlos Valdovinos",
+    "km": 0.5
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Los Cerrillos",
+    "km": 2.1
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Las Americas",
+    "km": 1.4
+   }
+  ],
+  "CERRO NAVIA": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Radial",
+    "km": 5.6
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Mapocho",
+    "km": 5.0
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Jose Joaquin Perez",
+    "km": 2.5
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Petersen - Vicuña Mackenna",
+    "km": 1.7
+   },
+   {
+    "escala": "Comunal",
+    "eje": "La Estrella",
+    "km": 1.7
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Salvador Gutierrez",
+    "km": 0.9
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Los Maitenes",
+    "km": 0.6
+   }
+  ],
+  "CONCHALI": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Radial",
+    "km": 3.8
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Diagonal Jose Maria Caro",
+    "km": 4.7
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Matta-Vespucio Norte",
+    "km": 4.5
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Barón De Juras Reales",
+    "km": 4.2
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Pedro Fontova",
+    "km": 3.0
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "El Guanaco",
+    "km": 0.8
+   }
+  ],
+  "EL BOSQUE": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal San Bdo - La Dehesa",
+    "km": 4.9
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Rinconada Maipú - Cajon del Maipo",
+    "km": 4.0
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Gran Avenida",
+    "km": 3.9
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Lo Espejo-Riquelme",
+    "km": 2.6
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "San Francisco",
+    "km": 2.4
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Pac - Lo Espejo - El Bosque",
+    "km": 2.0
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Observatorio",
+    "km": 2.2
+   },
+   {
+    "escala": "Comunal",
+    "eje": "El Pino - Uno Sur",
+    "km": 1.7
+   }
+  ],
+  "ESTACION CENTRAL": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Rinconada - Santuario",
+    "km": 6.4
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Central",
+    "km": 6.1
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Las Rejas - Suiza - Departamental",
+    "km": 3.0
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Radal",
+    "km": 0.6
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Matucana",
+    "km": 0.4
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Obispo Manuel Umaña",
+    "km": 2.3
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Padre Vicente Irarrazabal - Manuel Chacon",
+    "km": 2.0
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Temuco - Toro Mazotte",
+    "km": 1.7
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Antonio Ebner-Barros Arana",
+    "km": 1.3
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Vista Hermosa",
+    "km": 1.1
+   },
+   {
+    "escala": "Comunal",
+    "eje": "San Alfonso",
+    "km": 0.4
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Isla Decepcion",
+    "km": 0.1
+   }
+  ],
+  "HUECHURABA": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Norte - Sur",
+    "km": 2.5
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Pedro Fontova",
+    "km": 3.2
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Los Libertadores",
+    "km": 1.6
+   }
+  ],
+  "INDEPENDENCIA": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Norte - Sur",
+    "km": 3.3,
+    "estado": "Se modifica/elimina"
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "La Chimba",
+    "km": 7.6
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Barón De Juras Reales",
+    "km": 3.5
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "El Guanaco",
+    "km": 1.6
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Einstein",
+    "km": 0.6
+   }
+  ],
+  "LA CISTERNA": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Radial",
+    "km": 2.9
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Norte - Sur",
+    "km": 1.4
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Gran Avenida",
+    "km": 3.3
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Pac - Lo Espejo - El Bosque",
+    "km": 1.8
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Fernandez Albano",
+    "km": 1.4
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Lo Ovalle",
+    "km": 0.8
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Lo Espejo-Riquelme",
+    "km": 0.7
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "San Francisco",
+    "km": 0.3
+   }
+  ],
+  "LA FLORIDA": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal San Bdo - La Dehesa",
+    "km": 8.4
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Norte - Sur",
+    "km": 3.2,
+    "estado": "Se modifica/elimina"
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Radial",
+    "km": 1.3
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Walker - Hualle - Aguirre",
+    "km": 6.8
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Santa Raquel",
+    "km": 2.2
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Santa Cecilia - Nonato Coo",
+    "km": 2.1
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Las Rejas - Suiza - Departamental",
+    "km": 0.6
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Rojas Magallanes",
+    "km": 4.2
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Maria Elena",
+    "km": 2.7
+   }
+  ],
+  "LA GRANJA": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Norte - Sur",
+    "km": 4.2
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Norte - Sur",
+    "km": 3.8,
+    "estado": "Se modifica/elimina"
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Radial",
+    "km": 3.7
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal San Bdo - La Dehesa",
+    "km": 2.6
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Walker - Hualle - Aguirre",
+    "km": 1.5
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Santa Raquel",
+    "km": 0.7
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Lo Ovalle",
+    "km": 0.3
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Cardenal Raul Silva Henriquez",
+    "km": 3.0
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Vicuña Mackenna - San Martin",
+    "km": 1.8
+   }
+  ],
+  "LA PINTANA": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Norte - Sur",
+    "km": 9.6
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Rinconada Maipú - Cajon del Maipo",
+    "km": 5.3
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal San Bdo - La Dehesa",
+    "km": 2.5
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "San Francisco",
+    "km": 1.4
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Lautaro",
+    "km": 3.7
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Violeta Parra",
+    "km": 2.6
+   },
+   {
+    "escala": "Comunal",
+    "eje": "La Primavera",
+    "km": 2.0
+   },
+   {
+    "escala": "Comunal",
+    "eje": "General Arriagada",
+    "km": 1.6
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Los Duraznos",
+    "km": 1.2
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Porto Alegre",
+    "km": 1.1
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Juanita",
+    "km": 1.1
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Maria Elena",
+    "km": 0.1
+   }
+  ],
+  "LA REINA": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Mapocho",
+    "km": 5.8
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Padre Hurtado - Vitacura",
+    "km": 3.8
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal San Bdo - La Dehesa",
+    "km": 2.9
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Diagonal Oriente",
+    "km": 1.3
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Principe De Gales",
+    "km": 2.0
+   }
+  ],
+  "LAS CONDES": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal San Bdo - La Dehesa",
+    "km": 8.7
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Rinconada - Santuario",
+    "km": 7.7
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Padre Hurtado - Vitacura",
+    "km": 4.4
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Mapocho",
+    "km": 0.2
+   }
+  ],
+  "LO BARNECHEA": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Rinconada - Santuario",
+    "km": 7.1
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal San Bdo - La Dehesa",
+    "km": 6.6
+   }
+  ],
+  "LO ESPEJO": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Padre Hurtado - Vitacura",
+    "km": 3.9
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Radial",
+    "km": 2.6
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Pac-Lo Espejo-Sn Bdo",
+    "km": 3.5
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "General Velasquez",
+    "km": 3.4
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Lo Ovalle",
+    "km": 2.1
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Pac - Lo Espejo - El Bosque",
+    "km": 1.3
+   }
+  ],
+  "LO PRADO": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Radial",
+    "km": 1.2
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Rinconada - Santuario",
+    "km": 0.9
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "General Oscar Bonilla",
+    "km": 3.4
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "San Pablo",
+    "km": 3.4
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Nueva Imperial",
+    "km": 1.6
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Martinez De Rozas",
+    "km": 0.3
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Las Rejas - Suiza - Departamental",
+    "km": 0.2
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Avenida Dorsal",
+    "km": 3.3
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Los Arrayanes - Los Copihues",
+    "km": 2.7
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Waldo Taff",
+    "km": 1.7
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Neptuno",
+    "km": 1.6
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Talcahuano - Santa Ines - Los Ediles",
+    "km": 0.8
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Los Maitenes",
+    "km": 0.8
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Isla Decepcion",
+    "km": 0.8
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Ricardo Vial",
+    "km": 0.6
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Tupungato",
+    "km": 0.6
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Necochea",
+    "km": 0.5
+   }
+  ],
+  "MACUL": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal San Bdo - La Dehesa",
+    "km": 4.8
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Central",
+    "km": 3.7
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Radial",
+    "km": 3.5
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Padre Hurtado - Vitacura",
+    "km": 3.2
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Pedro De Valdivia",
+    "km": 2.2
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Los Olmos",
+    "km": 1.8
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Capitan Ignacio Carrera Pinto",
+    "km": 1.4
+   }
+  ],
+  "MAIPU": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Rinconada - Santuario",
+    "km": 8.8
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Padre Hurtado - Vitacura",
+    "km": 8.3
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Rinconada Maipú - Cajon del Maipo",
+    "km": 7.1
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Radial",
+    "km": 4.0
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Central",
+    "km": 0.3
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Del Ferrocarril",
+    "km": 1.3
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Lo Ovalle",
+    "km": 0.5
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Cuatro Poniente",
+    "km": 6.6
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Silva Carvallo - Santa Elena",
+    "km": 5.5
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Nueva San Martin",
+    "km": 1.9
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Longitudinal",
+    "km": 1.8
+   },
+   {
+    "escala": "Comunal",
+    "eje": "El Rosal - Santa Elena",
+    "km": 1.8
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Esq Blanca - Alberto Llona",
+    "km": 0.5
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Prodivencia",
+    "km": 0.3
+   }
+  ],
+  "NUNOA": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal San Bdo - La Dehesa",
+    "km": 3.7
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Radial",
+    "km": 3.0
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Central",
+    "km": 2.2
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Mapocho",
+    "km": 1.0
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Diagonal Oriente",
+    "km": 4.4
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Pedro De Valdivia",
+    "km": 2.1
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Eduardo Castillo Velasco",
+    "km": 4.4
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Jose Domingo Cañas",
+    "km": 2.8
+   },
+   {
+    "escala": "Comunal",
+    "eje": "San Eugenio",
+    "km": 1.1
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Capitan Ignacio Carrera Pinto",
+    "km": 0.2
+   }
+  ],
+  "PEDRO AGUIRRE CERDA": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Padre Hurtado - Vitacura",
+    "km": 3.5
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Pac - Lo Espejo - El Bosque",
+    "km": 3.2
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Carlos Valdovinos",
+    "km": 3.0
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Pac-Lo Espejo-Sn Bdo",
+    "km": 2.8
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Las Rejas - Suiza - Departamental",
+    "km": 2.7
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "General Velasquez",
+    "km": 2.6
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Lo Ovalle",
+    "km": 0.2
+   }
+  ],
+  "PENALOLEN": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Padre Hurtado - Vitacura",
+    "km": 7.9
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Central",
+    "km": 6.9
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Diagonal Oriente",
+    "km": 2.3
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Las Rejas - Suiza - Departamental",
+    "km": 1.2
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Consistorial",
+    "km": 5.2
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Oriental-Las Parcelas",
+    "km": 4.2
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Los Presidentes",
+    "km": 2.7
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Coronel Alejandro Sepulveda",
+    "km": 1.5
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Llanura  - El Desierto",
+    "km": 1.1
+   }
+  ],
+  "PROVIDENCIA": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Mapocho",
+    "km": 5.7
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Radial",
+    "km": 5.4
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Rinconada - Santuario",
+    "km": 3.7
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Diagonal Oriente",
+    "km": 3.3
+   }
+  ],
+  "PUDAHUEL": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Central",
+    "km": 10.1
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Mapocho",
+    "km": 5.4
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Radial",
+    "km": 2.1
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Rinconada - Santuario",
+    "km": 0.5
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "San Pablo",
+    "km": 3.3
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "General Oscar Bonilla",
+    "km": 2.9
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Jose Joaquin Perez",
+    "km": 2.1
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Federico Errázuriz (Ex Serrano)",
+    "km": 3.1
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Corona Sueca",
+    "km": 3.0
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Jose Manuel Guzman",
+    "km": 1.8
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Mar De Drake",
+    "km": 1.7
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Rio Refugio - Salar Surire",
+    "km": 0.5
+   }
+  ],
+  "QUILICURA": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Norte - Sur",
+    "km": 6.9,
+    "estado": "Se modifica/elimina"
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Matta-Vespucio Norte",
+    "km": 6.0
+   },
+   {
+    "escala": "Comunal",
+    "eje": "La Parinacota",
+    "km": 4.9
+   }
+  ],
+  "QUINTA NORMAL": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Mapocho",
+    "km": 5.2
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Radial",
+    "km": 1.8
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Rinconada - Santuario",
+    "km": 0.4
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Radal",
+    "km": 4.0
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Carrascal",
+    "km": 3.1
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Martinez De Rozas",
+    "km": 3.1
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Jose Joaquin Perez",
+    "km": 2.8
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "San Pablo",
+    "km": 2.8
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Nueva Imperial",
+    "km": 1.5
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Matucana",
+    "km": 0.8
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Mendoza (Ex-Coronel Robles)",
+    "km": 3.1
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Antonio Ebner-Barros Arana",
+    "km": 1.8
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Santo Domingo",
+    "km": 1.0
+   }
+  ],
+  "RECOLETA": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Radial",
+    "km": 6.9
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Norte - Sur",
+    "km": 5.1
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Norte - Sur",
+    "km": 2.0,
+    "estado": "Se modifica/elimina"
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Einstein",
+    "km": 3.4
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "La Chimba",
+    "km": 2.0
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Diagonal Jose Maria Caro",
+    "km": 1.8
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "El Guanaco",
+    "km": 1.6
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Heroes De La Concepcion",
+    "km": 0.9
+   }
+  ],
+  "RENCA": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Norte - Sur",
+    "km": 9.3,
+    "estado": "Se modifica/elimina"
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Radial",
+    "km": 3.5
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "La Chimba",
+    "km": 2.6
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Petersen - Vicuña Mackenna",
+    "km": 1.7
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Carrascal",
+    "km": 1.3
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Jose Miguel Infante - Domingo Sta Maria",
+    "km": 2.5
+   },
+   {
+    "escala": "Comunal",
+    "eje": "El Cerro",
+    "km": 2.1
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Caupolican",
+    "km": 1.1
+   }
+  ],
+  "SAN JOAQUIN": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Norte - Sur",
+    "km": 4.6,
+    "estado": "Se modifica/elimina"
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Padre Hurtado - Vitacura",
+    "km": 2.3
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Carlos Valdovinos",
+    "km": 2.4
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Santa Rosa",
+    "km": 2.3
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Lo Ovalle",
+    "km": 2.1
+   },
+   {
+    "escala": "Comunal",
+    "eje": "El Pinar",
+    "km": 2.3
+   },
+   {
+    "escala": "Comunal",
+    "eje": "San Gregorio - Diego Meza",
+    "km": 2.3
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Ureta Cox",
+    "km": 1.7
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Latinoamerica - Pintor Murillo - Francisco Toledo",
+    "km": 1.3
+   }
+  ],
+  "SAN MIGUEL": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Norte - Sur",
+    "km": 4.5
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Padre Hurtado - Vitacura",
+    "km": 2.2
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Las Rejas - Suiza - Departamental",
+    "km": 2.8
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Lo Ovalle",
+    "km": 2.8
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Santa Rosa",
+    "km": 2.2
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Carlos Valdovinos",
+    "km": 1.4
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Pac - Lo Espejo - El Bosque",
+    "km": 0.6
+   }
+  ],
+  "SAN RAMON": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal San Bdo - La Dehesa",
+    "km": 1.5
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Radial",
+    "km": 1.3
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Norte - Sur",
+    "km": 0.8
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "San Francisco",
+    "km": 5.3
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Lo Espejo-Riquelme",
+    "km": 2.2
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Fernandez Albano",
+    "km": 1.2
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Lo Ovalle",
+    "km": 0.7
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Paraguay",
+    "km": 2.2
+   }
+  ],
+  "VITACURA": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Rinconada - Santuario",
+    "km": 4.6
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Padre Hurtado - Vitacura",
+    "km": 1.6
+   }
+  ],
+  "PUENTE ALTO": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Norte - Sur",
+    "km": 11.5,
+    "estado": "Se modifica/elimina"
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Rinconada Maipú - Cajon del Maipo",
+    "km": 8.7
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Santa Cecilia - Nonato Coo",
+    "km": 4.0
+   },
+   {
+    "escala": "Comunal",
+    "eje": "San Carlos",
+    "km": 6.3
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Domingo Tocornal",
+    "km": 4.7
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Concha Y Toro",
+    "km": 2.2
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Gabriela Oriente",
+    "km": 1.4
+   }
+  ],
+  "PIRQUE": [],
+  "SAN JOSE DE MAIPO": [],
+  "COLINA": [],
+  "LAMPA": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Norte - Sur",
+    "km": 0.6,
+    "estado": "Se modifica/elimina"
+   }
+  ],
+  "TILTIL": [],
+  "SAN BERNARDO": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Rinconada Maipú - Cajon del Maipo",
+    "km": 6.6
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal San Bdo - La Dehesa",
+    "km": 4.9
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Norte - Sur",
+    "km": 2.8
+   },
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Padre Hurtado - Vitacura",
+    "km": 2.6
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Pac-Lo Espejo-Sn Bdo",
+    "km": 6.2
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Gran Avenida",
+    "km": 4.1
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Lo Espejo-Riquelme",
+    "km": 1.8
+   },
+   {
+    "escala": "Intercomunal",
+    "eje": "Pac - Lo Espejo - El Bosque",
+    "km": 0.6
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Los Morros",
+    "km": 3.6
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Condell",
+    "km": 3.0
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Eyzaguirre",
+    "km": 2.8
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Baquedano - Postales Oriente",
+    "km": 2.4
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Victoria",
+    "km": 2.3
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Eucaliptos",
+    "km": 2.2
+   },
+   {
+    "escala": "Comunal",
+    "eje": "J J Perez",
+    "km": 1.8
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Barros Arana",
+    "km": 1.6
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Covadonga",
+    "km": 1.5
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Las Hijuelas Sur - Libertador Bernardo Ohiggins",
+    "km": 1.5
+   },
+   {
+    "escala": "Comunal",
+    "eje": "Arturo Prat",
+    "km": 1.1
+   }
+  ],
+  "BUIN": [],
+  "CALERA DE TANGO": [],
+  "PAINE": [],
+  "MELIPILLA": [],
+  "ALHUE": [],
+  "CURACAVI": [],
+  "MARIA PINTO": [],
+  "SAN PEDRO": [],
+  "TALAGANTE": [],
+  "EL MONTE": [],
+  "ISLA DE MAIPO": [],
+  "PADRE HURTADO": [
+   {
+    "escala": "Metropolitano",
+    "eje": "Diagonal Padre Hurtado - Vitacura",
+    "km": 3.5
+   }
+  ],
+  "PENAFLOR": []
  }
 };

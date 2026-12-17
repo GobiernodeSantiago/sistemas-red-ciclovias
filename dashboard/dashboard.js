@@ -63,7 +63,9 @@
   #dash tr.clic { cursor: pointer; } #dash tr.clic:hover td { background: #faf9f5; } #dash tr.sel td { background: #f3f0e6; }
   #dash td small { display: block; color: var(--ink-2); font-size: 11px; }
   #dash .caja { overflow: auto; resize: vertical; }
-  #dash td.cruza { min-width: 120px; }
+  #dash td.cruza { min-width: 170px; max-width: 260px; }
+  #dash .pmcesc { margin-bottom: 4px; } #dash .pmcesc > small { display: block; line-height: 1.3; }
+  #dash .pmcesc .sisch { background: #fff; border: 1px solid; font-weight: 600; }
   #dash .sisch { display: inline-block; background: #efeadf; border-radius: 10px; padding: 1px 7px; margin: 0 3px 3px 0; font-size: 11px; white-space: nowrap; }
   #dash .sisch small { display: inline; color: var(--ink-2); }
   #dash .caja.alto { max-height: none; }
@@ -207,13 +209,20 @@
 
   // ---------- Etapa 3: planificación comunal
   const normC = c => String(c || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim();
-  // Sistemas que cruzan la comuna (calculado con las capas del visor) y ejes anotados en la planilla
+  // Ejes del PMC que cruzan la comuna, por escala (calculado con las capas del visor) y ejes anotados en la planilla
+  const ESC_PMC = [["Metropolitano", "#6a1b9a"], ["Intercomunal", "#1565c0"], ["Comunal", "#00897b"]];
   function cruzaHtml(comuna) {
-    const cr = (P.cruces || {})[normC(comuna)] || [];
+    const ej = (P.ejes_pmc || {})[normC(comuna)] || [];
     const ejes = ((P.instrumentos || []).find(c => c.comuna === comuna) || {}).ejes;
-    if (!cr.length && !ejes) return "—";
-    return cr.map(x => `<span class="sisch">${e(x.sistema)} <small>${String(x.km).replace(".", ",")} km</small></span>`).join("")
-      + (ejes ? `<small>Ejes: ${e(ejes)}</small>` : "");
+    if (!ej.length && !ejes) return "—";
+    const km = v => String(v).replace(".", ",");
+    return ESC_PMC.map(([esc, col]) => {
+      const xs = ej.filter(x => x.escala === esc);
+      if (!xs.length) return "";
+      const tot = xs.reduce((a, x) => a + x.km, 0);
+      return `<div class="pmcesc"><span class="sisch" style="border-color:${col};color:${col}">${esc} <small>${xs.length} · ${km(tot.toFixed(1))} km</small></span>
+        <small>${xs.map(x => `${e(x.eje)} (${km(x.km)})${x.estado ? " <i>" + e(x.estado.toLowerCase()) + "</i>" : ""}`).join(", ")}</small></div>`;
+    }).join("") + (ejes ? `<small>Ejes anotados: ${e(ejes)}</small>` : "");
   }
   // Enlace al documento del instrumento, abierto en la página donde está lo citado (página del PDF, no la impresa)
   function pagLink(comuna, tipo, pags) {
@@ -242,7 +251,7 @@
         <button data-amb="region" aria-pressed="${reg}">Región Metropolitana</button>
         <button data-amb="sistema" aria-pressed="${!reg}">${e(nomSis())}</button></div>
       <h1>Análisis Planificación Comunal · ${reg ? "Región Metropolitana" : e(nomSis())}</h1>
-      <p class="sub">${reg ? "Análisis transversal: todas las comunas revisadas, independiente del sistema. La columna «Sistemas que la cruzan» se calcula con las capas del visor, así que sirve para ampliar el análisis a cualquier comuna."
+      <p class="sub">${reg ? "Análisis transversal: todas las comunas revisadas, independiente del sistema. La columna «Ejes PMC que la cruzan» se calcula con las capas del Plan Maestro de Ciclovías del visor (metropolitanos, intercomunales y comunales)."
         : "Qué dicen los PIIMEP y PLADECO de las comunas que cruza el sistema, y cuánto se alinean con la ciclovía."}</p>
       <div class="barra">${selComunas(comunas)}${sel("instr", "Instrumento", ["PIIMEP", "PLADECO"])}${sel("rel", "Relación", Object.keys(REL))}</div>
       <div class="tarjetas">
@@ -255,7 +264,7 @@
       <div class="caja"><h2>Matriz de alineamiento</h2>
         <table class="mtz"><thead>
           <tr><th></th><th></th><th colspan="3" class="grupo">PIIMEP</th><th colspan="3" class="grupo">PLADECO</th><th></th></tr>
-          <tr><th>Comuna</th><th title="Calculado con las capas del visor: km aproximados del sistema dentro de la comuna">Sistemas que la cruzan</th>${CRIT.slice(0, 2).map(c => `<th title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Qué dice el PIIMEP</th>
+          <tr><th>Comuna</th><th title="Calculado con las capas PMC del visor: ejes metropolitanos, intercomunales y comunales, con km aproximados dentro de la comuna">Ejes PMC que la cruzan</th>${CRIT.slice(0, 2).map(c => `<th title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Qué dice el PIIMEP</th>
           ${CRIT.slice(2).map(c => `<th class="sep0" title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Qué dice el PLADECO</th><th>Nivel</th></tr></thead><tbody>
         ${matF.map(m => { const chips = cs => cs.map((c, k) => `<td${k === 0 && cs === CRIT.slice(2) ? "" : ""}><span class="chip" title="${e(c[2])}: ${e(m[c[0]])}" style="background:${VAL[m[c[0]]] || "#e2e2e2"}"></span></td>`).join("");
           return `<tr class="clic${filtro.sel === m.comuna ? " sel" : ""}" data-c="${e(m.comuna)}"><td><b>${e(m.comuna)}</b></td><td class="cruza">${cruzaHtml(m.comuna)}</td>

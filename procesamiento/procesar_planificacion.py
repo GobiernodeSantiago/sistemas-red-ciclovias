@@ -113,6 +113,46 @@ def cruces_por_comuna():
     return out
 
 
+def ejes_pmc_por_comuna():
+    """Ejes del Plan Maestro de Ciclovías (PMC) que cruzan cada comuna, por escala
+    (Metropolitano, Intercomunal, Comunal), con km aproximados dentro de la comuna.
+    Capas del visor: pmc_metro (ejes metropolitanos) y pmc_ci (ejes comunales e intercomunales)."""
+    try:
+        from shapely.geometry import shape
+        import unicodedata
+    except ImportError:
+        return {}
+    base = Path(__file__).resolve().parent.parent / "data"
+    capas = cargar_js(base / "capas.js")
+    def titulo(t):
+        t = str(t or "").strip()
+        return t.title() if t.isupper() else t
+    lineas = []   # (escala, nombre, estado, geometría)
+    for f in capas.get("pmc_metro", {}).get("features", []):
+        pr = f["properties"]
+        lineas.append(("Metropolitano", titulo(pr.get("nombre")), pr.get("esttado") or "", shape(f["geometry"])))
+    for f in capas.get("pmc_ci", {}).get("features", []):
+        pr = f["properties"]
+        lineas.append((pr.get("escala") or "Comunal", titulo(pr.get("nombre")), "", shape(f["geometry"])))
+    def nom(c):
+        return unicodedata.normalize("NFD", c).encode("ascii", "ignore").decode().upper().strip()
+    orden = {"Metropolitano": 0, "Intercomunal": 1, "Comunal": 2}
+    out = {}
+    for f in capas["comunas"]["features"]:
+        pol = shape(f["geometry"])
+        km = {}
+        for esc, n, est, g in lineas:
+            if g.intersects(pol):
+                largo = g.intersection(pol).length * 100   # grados -> km aprox. (como en el resto del visor)
+                if largo >= 0.05:
+                    k = (esc, n, est)
+                    km[k] = km.get(k, 0) + largo
+        out[nom(f["properties"]["COMUNA"])] = [
+            {"escala": esc, "eje": n, "km": round(v, 1), **({"estado": est} if est else {})}
+            for (esc, n, est), v in sorted(km.items(), key=lambda x: (orden.get(x[0][0], 9), -x[1]))]
+    return out
+
+
 def main():
     ruta = Path(sys.argv[1]) if len(sys.argv) > 1 else (PLANILLA if PLANILLA.exists() else RESPALDO)
     wb = load_workbook(ruta, data_only=True)
@@ -120,6 +160,7 @@ def main():
              "instrumentos": hoja(wb, "Instrumentos"), "iniciativas": hoja(wb, "Iniciativas"),
              "matriz": [m for m in hoja(wb, "Matriz") if m.get("comuna") and m.get("alineamiento")]}
     datos["cruces"] = cruces_por_comuna()
+    datos["ejes_pmc"] = ejes_pmc_por_comuna()
     for i in datos["iniciativas"]:
         if not i.get("relacion"):
             i["relacion"] = "Por definir"
