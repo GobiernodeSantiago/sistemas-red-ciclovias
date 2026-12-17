@@ -3,11 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Análisis de factibilidad de ejes priorizados</title>
+<title>Visor interno · Actores clave y factibilidad</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="data/datos.js?v=202612161655"></script>
 <script src="data/capas.js?v=202612161655"></script>
+<script src="data/actores.js"></script>
+<script src="data/participacion.js"></script>
+<script src="data/planificacion.js"></script>
+<script src="data/cifrado.js"></script><!-- actores y participación cifrados: lo único que se publica de las etapas 4 y 5 --><!-- PIIMEP y PLADECO comunales (lo genera procesar_planificacion.py) --><!-- aportes de talleres (lo genera servidor.py al guardar) --><!-- actores clave y conflictos (no se publica) -->
 <script src="config.js"></script>
 <script src="config.local.js"></script><!-- claves privadas: sólo existe en el computador local, no se publica -->
 <style>
@@ -346,6 +350,8 @@
   .lEmplaz { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
   .lEmplaz label.ley { cursor: pointer; align-items: flex-start; }
   .lEmplaz input { margin: 2px 2px 0 0; }
+  .lEmplaz summary { cursor: pointer; font-weight: 600; margin: 0 0 2px; }
+  .lEmplaz summary:hover { color: var(--ink, #222); }
   .mSis { margin: 16px 0 2px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 700;
     color: var(--ink); }
   .mEje { display: flex; align-items: center; gap: 8px; padding: 12px 0 4px; font-size: 11px; color: var(--ink-2); }
@@ -377,6 +383,30 @@
     #sv { width: 100%; height: 50%; border-left: 0; border-top: 1px solid var(--line); }
     #panelDer { width: 100%; max-height: 30%; border-left: 0; border-bottom: 1px solid var(--line); }
   }
+  /* Metodología de actores clave (diálogo) */
+  .btnMetodo { display: flex; align-items: center; gap: 8px; width: 100%; margin: -6px 0 14px; padding: 7px 10px;
+    border: 1px dashed #c9dcf3; border-radius: 8px; background: #f6f9fe; font: inherit; font-size: 12px; color: var(--ink);
+    cursor: pointer; text-align: left; }
+  .btnMetodo:hover { background: #ebf2fc; }
+  .btnMetodo .n { flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 10.5px; font-weight: 700; background: #e9e8e3; color: var(--ink-2); }
+  .btnMetodo small { color: var(--accent); margin-left: auto; white-space: nowrap; }
+  #dlgMetodo { width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); border: 0; border-radius: 12px;
+    padding: 0; box-shadow: 0 10px 40px rgba(0,0,0,.25); color: var(--ink); background: var(--surface); }
+  #dlgMetodo::backdrop { background: rgba(20,20,20,.35); }
+  #dlgMetodo .cabM { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  #dlgMetodo .cabM h2 { margin: 0; font-size: 16px; text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 600; }
+  #dlgMetodo .cabM button { border: 1px solid var(--line); background: #fff; border-radius: 6px; cursor: pointer; font: inherit; padding: 3px 10px; }
+  #dlgMetodo .cuerpoM { padding: 6px 20px 20px; font-size: 13px; line-height: 1.5; }
+  #dlgMetodo h3 { font-size: 13.5px; margin: 16px 0 4px; }
+  #dlgMetodo p, #dlgMetodo li { color: var(--ink-2); margin: 4px 0; }
+  #dlgMetodo ol, #dlgMetodo ul { padding-left: 20px; margin: 4px 0; }
+  #dlgMetodo table { border-collapse: collapse; width: 100%; font-size: 12px; margin: 6px 0; }
+  #dlgMetodo th, #dlgMetodo td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+  #dlgMetodo th { background: #f0efec; font-weight: 600; }
+  #dlgMetodo .regla { background: #fff7cc; border-radius: 6px; padding: 8px 10px; color: var(--ink); }
+  #dlgMetodo .ref { font-size: 11.5px; }
 </style>
 </head>
 <body>
@@ -393,6 +423,8 @@
       <div class="paso actual" aria-current="step"><span class="n">2</span>
         <span><b>Factibilidad</b><small>Este visor</small></span></div>
     </nav>
+    <button type="button" class="btnMetodo" id="abrirMetodo" title="Cómo se identifican y priorizan los actores clave">
+      <span class="n">4</span><span><b>Actores clave y conflictos</b></span><small>Metodología</small></button>
 
     <div id="vistaRed">
     <p class="sub" id="subtitulo"></p>
@@ -1328,7 +1360,13 @@ DETALLE.filter(d => d.partes).forEach(d => {
 // Emplazamiento (trazado completo del KMZ) de un sistema: REF.emplaz_<cod>; sólo en la pestaña de ese sistema
 DETALLE.filter(d => !d.partes && REF["emplaz_" + d.cod]).forEach(d =>
   d.emplaz = REF["emplaz_" + d.cod].features.map(f => ({ ...f, properties: { ...f.properties, sistema: d.cod } })));
-let verEmplaz = false, verTramosSis = true, verConf = true, verPerf = true;   // capas del sistema que se prenden/apagan (pestañas con emplazamiento)
+// la vista combinada muestra el emplazamiento de los sistemas que lo tengan (p. ej. el KMZ de Vicuña Mackenna)
+DETALLE.filter(d => d.partes).forEach(d => {
+  const em = DETALLE.filter(x => d.partes.includes(x.cod) && x.emplaz).flatMap(x => x.emplaz);
+  if (em.length) d.emplaz = em;
+});
+const codsEmplaz = d => [...new Set((d.emplaz || []).map(f => f.properties.sistema))].filter(c => subsDe(d).some(s => s.cod === c));
+let abrirCapasSis = false, verEmplaz = false, verTramosSis = true, verConf = true, verPerf = true;   // capas del sistema que se prenden/apagan (pestañas con emplazamiento)
 const detActual = () => DETALLE.find(x => x.cod === vista);
 const sisApagados = new Set();   // vista combinada: sistemas apagados con su interruptor
 const subsDe = d => d.subs ? d.subs.filter(s => !sisApagados.has(s.cod)) : [d];
@@ -1337,8 +1375,12 @@ const filtroSisDe = d => d.partes ? ["in", ["get", "sistema"], ["literal", subsD
 // filtros de las capas del sistema (se vuelven a aplicar al prender / apagar un sistema en la vista combinada)
 function filtrarDet(d) {
   const deSis = filtroSisDe(d);
+  // con «tramos del análisis» apagado se ocultan sólo los tramos de los sistemas que tienen emplazamiento
+  const sinEmplaz = !verTramosSis && d.emplaz ? ["all", deSis, ["!", ["in", ["get", "sistema"], ["literal", codsEmplaz(d)]]]] : deSis;
   CAPAS_DET.forEach(id => map.getLayer(id) &&
-    map.setFilter(id, id === "det-hover" ? ["all", deSis, ["==", ["get", "_i"], -1]] : deSis));
+    map.setFilter(id, id === "det-hover" ? ["all", deSis, ["==", ["get", "_i"], -1]] : ["det-tramos", "det-casing"].includes(id) ? sinEmplaz : deSis));
+  ["det-emplaz", "det-emplaz-casing"].forEach(id => map.getLayer(id) &&
+    map.setFilter(id, ["in", ["get", "sistema"], ["literal", d.emplaz ? codsEmplaz(d) : []]]));
 }
 
 // ---------- Pestaña «Alameda T3»: red ciclista continua que consolida el eje Alameda (calculada en procesar_red.py)
@@ -1466,18 +1508,22 @@ function mostrarAT3(encuadrar) {
     { padding: 60, duration: 700 });
 }
 
-// Pestañas (sobre el mapa)
+// Pestañas (sobre el mapa): red completa, sistemas consolidados (los sistemas sueltos se ven dentro de la vista combinada),
+// Alameda T3 y «Contexto territorial» (etapas 3 a 5, la agrega etapas/pestana_contexto.js)
 document.getElementById("vistas").innerHTML = `<button data-v="red" role="tab">Red Sistemas</button>` +
-  DETALLE.map(d => `<button data-v="${d.cod}" role="tab" title="${d.partes ? "" : "Sistema "}${esc(d.nombre)}">${   // nombre corto: "S. Norte Sur"
+  DETALLE.filter(d => d.partes || !DETALLE.some(x => x.partes?.includes(d.cod))).map(d => `<button data-v="${d.cod}" role="tab" title="${d.partes ? "" : "Sistema "}${esc(d.nombre)}">${   // nombre corto: "S. Norte Sur"
     d.partes ? "S. " + esc(d.nombre.replace(/^Sistemas\s+/i, "").replace(/^./, c => c.toUpperCase())) : "S. " + esc(d.nombre)}</button>`).join("");
 if (AT3) document.getElementById("vistas").insertAdjacentHTML("beforeend",
   `<button data-v="AT3" role="tab" title="Aporte del tramo 3 de la ciclovía Alameda a la red continua">Alameda T3</button>`);
 document.querySelectorAll("#vistas button").forEach(b => b.onclick = () => {
   vista = b.dataset.v; factSel = null;
-  history.replaceState(null, "", vista === "red" ? location.pathname + location.search : "#" + vista);
+  history.replaceState(null, "", "#" + vista);   // "#red" deja la red al recargar
   aplicarVista(true);
 });
-if (DETALLE.some(d => d.cod === location.hash.slice(1)) || (AT3 && location.hash === "#AT3")) vista = location.hash.slice(1);
+const PADRE = c => DETALLE.find(x => x.partes?.includes(c))?.cod;   // enlaces antiguos (#NS, #VM) abren la vista combinada
+if (AT3 && location.hash === "#AT3") vista = "AT3";
+else if (DETALLE.some(d => d.cod === location.hash.slice(1))) vista = PADRE(location.hash.slice(1)) || location.hash.slice(1);
+else if (location.hash !== "#red" && DETALLE.some(d => d.cod === "NSVM")) vista = "NSVM";   // al abrir: sistemas consolidados (#CT abre el contexto territorial)
 
 const CAPAS_RED = ["ex-act", "ex-act-casing", "br", "sis-otros", ...CAPAS_SIS];
 const CAPAS_DET = ["det-hover", "det-casing", "det-tramos", "det-conf", "det-conf-n", "det-perf", "det-perf-n"];
@@ -1529,10 +1575,7 @@ function aplicarVista(encuadrar) {
   if (!verConf) ["det-conf", "det-conf-n"].forEach(id => vis(id, false));
   if (!verPerf) ["det-perf", "det-perf-n"].forEach(id => vis(id, false));
   if (map.getLayer("det-emplaz")) {
-    ["det-emplaz", "det-emplaz-casing"].forEach(id => {
-      map.setFilter(id, ["==", ["get", "sistema"], d.emplaz ? d.cod : ""]); vis(id, !!d.emplaz && verEmplaz);
-    });
-    if (d.emplaz && !verTramosSis) ["det-tramos", "det-casing"].forEach(id => vis(id, false));
+    ["det-emplaz", "det-emplaz-casing"].forEach(id => vis(id, !!d.emplaz && verEmplaz));
   }
   pintarFactSel();
   if (encuadrar) {
@@ -1541,6 +1584,7 @@ function aplicarVista(encuadrar) {
   }
 }
 
+const nomEmplaz = d => codsEmplaz(d).map(c => DETALLE.find(x => x.cod === c)?.nombre || c).join(", ");
 // Leyenda del panel derecho en la vista de sistema: tramos por factibilidad, conflictos y perfiles (igual que en el mapa)
 function leyendaSis(d) {
   const linea = c => `<svg width="34" height="12"><line x1="4" y1="6" x2="30" y2="6" stroke="#fff" stroke-width="8.5"
@@ -1559,12 +1603,11 @@ function leyendaSis(d) {
       <div><b>Punto de conflicto</b></div></label>
     <label class="ley lPunto"><input type="checkbox" id="cPerf" ${verPerf ? "checked" : ""}>${circulo("#111", "01")}
       <div><b>Pin de perfil de calle</b></div></label>` +
-    (d.emplaz ? `<div class="lEmplaz"><p class="ayuda" style="margin:0 0 2px">Capas del sistema (mismos colores de
-      factibilidad, distinta geometría)</p>
+    (d.emplaz ? `<details class="lEmplaz"${abrirCapasSis ? " open" : ""}><summary class="ayuda">Capas del sistema</summary>
       <label class="ley"><input type="checkbox" id="cTramosSis" ${verTramosSis ? "checked" : ""}><div><b>Sistema
-        ${esc(d.nombre)}</b><span class="def">Tramos del análisis de factibilidad</span></div></label>
-      <label class="ley"><input type="checkbox" id="cEmplaz" ${verEmplaz ? "checked" : ""}><div><b>Emplazamiento</b>
-        <span class="def">Trazado completo del sistema (KMZ)</span></div></label></div>` : "") :
+        ${esc(nomEmplaz(d))}</b><span class="def">Tramos del análisis de factibilidad</span></div></label>
+      <label class="ley"><input type="checkbox" id="cEmplaz" ${verEmplaz ? "checked" : ""}><div><b>Emplazamiento ${esc(nomEmplaz(d))}</b>
+        <span class="def">Trazado completo del sistema (KMZ)</span></div></label></details>` : "") :
     `<p class="ayuda">Este sistema aún no tiene análisis de factibilidad.</p>`;
   document.getElementById("cConf")?.addEventListener("change", e => {
     verConf = e.target.checked; ["det-conf", "det-conf-n"].forEach(id => vis(id, verConf));
@@ -1572,11 +1615,12 @@ function leyendaSis(d) {
   document.getElementById("cPerf")?.addEventListener("change", e => {
     verPerf = e.target.checked; ["det-perf", "det-perf-n"].forEach(id => vis(id, verPerf));
   });
+  document.querySelector("#leySis .lEmplaz")?.addEventListener("toggle", e => abrirCapasSis = e.target.open);
   document.getElementById("cEmplaz")?.addEventListener("change", e => {
     verEmplaz = e.target.checked; ["det-emplaz", "det-emplaz-casing"].forEach(id => vis(id, verEmplaz));
   });
   document.getElementById("cTramosSis")?.addEventListener("change", e => {
-    verTramosSis = e.target.checked; ["det-tramos", "det-casing"].forEach(id => vis(id, verTramosSis));
+    verTramosSis = e.target.checked; filtrarDet(d);
   });
 }
 
@@ -1750,7 +1794,7 @@ map.on("load", () => {
   const texto = { "text-size": 10, "text-allow-overlap": true, "text-ignore-placement": true,
     "text-font": ["Montserrat Medium", "Open Sans Bold", "Noto Sans Regular"] };
   map.addSource("ref-emplaz", { type: "geojson",
-    data: { type: "FeatureCollection", features: DETALLE.flatMap(d => d.emplaz || []) } });
+    data: { type: "FeatureCollection", features: DETALLE.filter(d => !d.partes).flatMap(d => d.emplaz || []) } });
   // emplazamiento: mismos colores que los tramos (línea más delgada) de factibilidad (otra geometría del mismo sistema)
   capa({ id: "det-emplaz-casing", type: "line", source: "ref-emplaz", layout: linea,
     paint: { "line-color": "#fff", "line-width": 5.5 } });
@@ -2321,5 +2365,80 @@ function bbox(fc) {
 </script>
 <!-- edición de capas: sólo se activa con el servidor local (abrir_visor.bat -> servidor.py) -->
 <script src="editor.js"></script>
+<dialog id="dlgMetodo" aria-labelledby="tituloMetodo">
+  <div class="cabM"><h2 id="tituloMetodo">Metodología: identificación de actores clave y conflictos</h2>
+    <button type="button" id="cerrarMetodo" aria-label="Cerrar">Cerrar</button></div>
+  <div class="cuerpoM">
+    <p>Esta metodología orienta el levantamiento del contexto territorial de cada sistema priorizado para diseño.
+      Combina el <b>Mapeo de Actores Clave (MAC)</b>, la <b>matriz poder–interés</b> y el <b>modelo de prominencia</b>.
+      Los registros se llevan en la ficha de actores y conflictos (hojas Actores, Conflictos, Relaciones y Prensa).</p>
+    <p class="regla">Regla de datos: se registran solo organizaciones e instituciones, con canales institucionales.
+      No se guardan nombres, teléfonos ni correos de personas.</p>
+
+    <h3>1. Identificar</h3>
+    <p>Por cada eje y tramo del sistema se listan las organizaciones que deciden, aprueban, financian, operan,
+      se ven afectadas o usan el corredor. Fuentes:</p>
+    <ul>
+      <li>Conocimiento del equipo, visitas a terreno y reuniones.</li>
+      <li>Capas del visor: ferias libres, paraderos, siniestros y equipamientos cercanos.</li>
+      <li>Municipios: organizaciones comunitarias, concejo municipal y planes comunales.</li>
+      <li>Revisión de prensa: notas sobre el eje, la comuna o proyectos viales cercanos, registradas en la hoja Prensa con su enlace.</li>
+    </ul>
+
+    <h3>2. Caracterizar</h3>
+    <p>Cada actor se describe con: tipo de actor, ámbito (regional, comunal, corredor, barrial), rol frente al
+      proyecto, postura (a favor, condicionada, neutral, en contra, desconocida) y temas de interés o preocupación.</p>
+
+    <h3>3. Priorizar</h3>
+    <p><b>Matriz poder–interés</b> (Mendelow, 1991; Eden y Ackermann, 1998). Influencia = capacidad de aprobar,
+      frenar o cambiar el proyecto. Interés = cuánto le afecta o le importa.</p>
+    <table>
+      <tr><th></th><th>Interés medio o alto</th><th>Interés bajo</th></tr>
+      <tr><th>Influencia alta</th><td>Gestionar de cerca</td><td>Mantener satisfecho</td></tr>
+      <tr><th>Influencia media o baja</th><td>Mantener informado</td><td>Monitorear</td></tr>
+    </table>
+    <p><b>Modelo de prominencia</b> (Mitchell, Agle y Wood, 1997). Suma dos atributos a la influencia (poder):
+      <b>legitimidad</b> (mandato legal, representación territorial o afectación directa reconocida) y
+      <b>urgencia</b> (reclamo activo, plazo o movilización que exige respuesta pronta).</p>
+    <table>
+      <tr><th>Atributos presentes</th><th>Tipo de actor</th></tr>
+      <tr><td>Poder + legitimidad + urgencia</td><td>Definitivo: prioridad máxima</td></tr>
+      <tr><td>Poder + legitimidad</td><td>Dominante</td></tr>
+      <tr><td>Poder + urgencia</td><td>Peligroso</td></tr>
+      <tr><td>Legitimidad + urgencia</td><td>Dependiente: requiere aliados para incidir</td></tr>
+      <tr><td>Solo uno</td><td>Latente: dormido (poder), discrecional (legitimidad) o demandante (urgencia)</td></tr>
+    </table>
+    <p>En la ficha, poder se considera presente cuando la influencia es Alta. Cuadrante y prominencia se calculan solos.</p>
+
+    <h3>4. Relacionar</h3>
+    <p>Se registran los vínculos entre actores: alianza, coordinación formal, dependencia (financia, aprueba,
+      opera) o tensión. Esto permite ver coaliciones de apoyo u oposición en cada tramo.</p>
+
+    <h3>5. Vincular con conflictos</h3>
+    <p>Cada conflicto territorial se ubica en el mapa, se clasifica por categoría, gravedad, estado y etapa
+      afectada, y se asocia a los actores involucrados y a una medida o gestión propuesta.</p>
+
+    <h3>6. Actualizar</h3>
+    <p>La ficha se revisa en cada hito de diseño y después de reuniones o notas de prensa relevantes,
+      indicando siempre la fuente y la fecha del registro.</p>
+
+    <h3>Referencias</h3>
+    <ul class="ref">
+      <li>Tapella, E. (2007). <i>El mapeo de actores claves</i>. Universidad Nacional de Córdoba / Universidad de Bonn.</li>
+      <li>Mendelow, A. (1991). Stakeholder mapping. <i>Proceedings of the 2nd International Conference on Information Systems</i>.</li>
+      <li>Eden, C. y Ackermann, F. (1998). <i>Making Strategy: The Journey of Strategic Management</i>. Sage.</li>
+      <li>Mitchell, R., Agle, B. y Wood, D. (1997). Toward a theory of stakeholder identification and salience.
+        <i>Academy of Management Review</i>, 22(4), 853–886.</li>
+    </ul>
+  </div>
+</dialog>
+<script>
+{ const dlg = document.getElementById("dlgMetodo");
+  document.getElementById("abrirMetodo").onclick = () => dlg.showModal();
+  document.getElementById("cerrarMetodo").onclick = () => dlg.close();
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  if (location.hash === "#metodologia") dlg.showModal(); }
+</script>
+<script src="candado/candado.js"></script><!-- pide la clave y carga actores/actores.js y participacion/participacion.js -->
 </body>
 </html>
