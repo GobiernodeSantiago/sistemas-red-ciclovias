@@ -531,8 +531,9 @@ window.PLANIFICACION = {
    "ejes": "No lo cruza ningún sistema del visor",
    "piimep": "No encontrado",
    "piimep_cartera": "—",
-   "pladeco": "No encontrado",
-   "proximo": "Revisión rápida: completar con SECPLA",
+   "pladeco": "Vigente 2025-2030 (publicado por el municipio; el documento no indica fecha de aprobación)",
+   "pladeco_enlace": "https://www.municipalidadalhue.cl/wp-content/uploads/2022/12/PLADECO-2025-2030.pdf",
+   "proximo": "Proponer a SECPLA incluir ciclovías y movilidad activa en el estudio de PIIMEP que el PLADECO plantea avanzar",
    "revisado": "2026-12-17"
   },
   {
@@ -2400,15 +2401,16 @@ window.PLANIFICACION = {
    "piimep_vigente": "No encontrado",
    "piimep_ciclovias": "No encontrado",
    "piimep_eje": "Sin información",
-   "pladeco_vigente": "No encontrado",
-   "pladeco_lineamiento": "Sin información",
+   "pladeco_vigente": "Sí",
+   "pladeco_lineamiento": "No",
    "pladeco_eje": "Sin información",
-   "puntaje": 0,
+   "puntaje": 25,
    "alineamiento": "Bajo",
-   "lectura": "Revisión rápida (por verificar). No se encontró PIIMEP ni PLADECO en línea. El puntaje bajo refleja falta de documentos, no desalineamiento.",
-   "gestion": "Pedir PIIMEP y PLADECO a SECPLA.",
-   "lectura_piimep": "No encontrado.",
-   "lectura_pladeco": "No encontrado."
+   "lectura": "PLADECO 2025-2030 vigente, sin lineamientos de ciclovías ni movilidad activa; solo veredas, pavimentación y conectividad vial. Plantea avanzar en un PIIMEP. Ningún sistema del visor cruza la comuna.",
+   "gestion": "Pedir a SECPLA que el futuro PIIMEP incluya ciclovías y movilidad activa.",
+   "lectura_piimep": "No encontrado. El PLADECO señala la necesidad de avanzar en estudios como el PIIMEP (p. 145 del PDF, 144 impresa).",
+   "lectura_pladeco": "Vigente 2025-2030 (157 pp.). No menciona ciclovías ni bicicletas. Lineamiento 1 «Mejorar la habitabilidad»: transporte a centros urbanos cercanos, tercer acceso a Villa Alhué, pavimentación urbano-rural y programa de uso de espacios públicos (p. 134 del PDF). Cartera con reposición y construcción de veredas (FNDR).",
+   "pagina_pladeco": "134, 145"
   },
   {
    "comuna": "María Pinto",
