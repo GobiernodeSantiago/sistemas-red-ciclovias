@@ -1327,6 +1327,12 @@ DETALLE.filter(d => d.partes).forEach(d => {
 // Emplazamiento (trazado completo del KMZ) de un sistema: REF.emplaz_<cod>; sólo en la pestaña de ese sistema
 DETALLE.filter(d => !d.partes && REF["emplaz_" + d.cod]).forEach(d =>
   d.emplaz = REF["emplaz_" + d.cod].features.map(f => ({ ...f, properties: { ...f.properties, sistema: d.cod } })));
+// la vista combinada muestra el emplazamiento de los sistemas que lo tengan (p. ej. el KMZ de Vicuña Mackenna)
+DETALLE.filter(d => d.partes).forEach(d => {
+  const em = DETALLE.filter(x => d.partes.includes(x.cod) && x.emplaz).flatMap(x => x.emplaz);
+  if (em.length) d.emplaz = em;
+});
+const codsEmplaz = d => [...new Set((d.emplaz || []).map(f => f.properties.sistema))].filter(c => subsDe(d).some(s => s.cod === c));
 let verEmplaz = false, verTramosSis = true, verConf = true, verPerf = true;   // capas del sistema que se prenden/apagan (pestañas con emplazamiento)
 const detActual = () => DETALLE.find(x => x.cod === vista);
 const sisApagados = new Set();   // vista combinada: sistemas apagados con su interruptor
@@ -1336,20 +1342,25 @@ const filtroSisDe = d => d.partes ? ["in", ["get", "sistema"], ["literal", subsD
 // filtros de las capas del sistema (se vuelven a aplicar al prender / apagar un sistema en la vista combinada)
 function filtrarDet(d) {
   const deSis = filtroSisDe(d);
+  // con «tramos del análisis» apagado se ocultan sólo los tramos de los sistemas que tienen emplazamiento
+  const sinEmplaz = !verTramosSis && d.emplaz ? ["all", deSis, ["!", ["in", ["get", "sistema"], ["literal", codsEmplaz(d)]]]] : deSis;
   CAPAS_DET.forEach(id => map.getLayer(id) &&
-    map.setFilter(id, id === "det-hover" ? ["all", deSis, ["==", ["get", "_i"], -1]] : deSis));
+    map.setFilter(id, id === "det-hover" ? ["all", deSis, ["==", ["get", "_i"], -1]] : ["det-tramos", "det-casing"].includes(id) ? sinEmplaz : deSis));
+  ["det-emplaz", "det-emplaz-casing"].forEach(id => map.getLayer(id) &&
+    map.setFilter(id, ["in", ["get", "sistema"], ["literal", d.emplaz ? codsEmplaz(d) : []]]));
 }
 
-// Pestañas (sobre el mapa)
+// Pestañas (sobre el mapa): red completa y sistemas consolidados (los sistemas sueltos se ven dentro de la vista combinada)
 document.getElementById("vistas").innerHTML = `<button data-v="red" role="tab">Red Sistemas</button>` +
-  DETALLE.map(d => `<button data-v="${d.cod}" role="tab" title="${d.partes ? "" : "Sistema "}${esc(d.nombre)}">${   // nombre corto: "S. Norte Sur"
+  DETALLE.filter(d => d.partes || !DETALLE.some(x => x.partes?.includes(d.cod))).map(d => `<button data-v="${d.cod}" role="tab" title="${d.partes ? "" : "Sistema "}${esc(d.nombre)}">${   // nombre corto: "S. Norte Sur"
     d.partes ? "S. " + esc(d.nombre.replace(/^Sistemas\s+/i, "").replace(/^./, c => c.toUpperCase())) : "S. " + esc(d.nombre)}</button>`).join("");
 document.querySelectorAll("#vistas button").forEach(b => b.onclick = () => {
   vista = b.dataset.v; factSel = null;
   history.replaceState(null, "", "#" + vista);   // "#red" deja la red al recargar
   aplicarVista(true);
 });
-if (DETALLE.some(d => d.cod === location.hash.slice(1))) vista = location.hash.slice(1);
+const PADRE = c => DETALLE.find(x => x.partes?.includes(c))?.cod;   // enlaces antiguos (#NS, #VM) abren la vista combinada
+if (DETALLE.some(d => d.cod === location.hash.slice(1))) vista = PADRE(location.hash.slice(1)) || location.hash.slice(1);
 else if (location.hash !== "#red" && DETALLE.some(d => d.cod === "NSVM")) vista = "NSVM";   // al abrir: sistemas consolidados
 
 const CAPAS_RED = ["ex-act", "ex-act-casing", "br", "sis-otros", ...CAPAS_SIS];
@@ -1398,10 +1409,7 @@ function aplicarVista(encuadrar) {
   if (!verConf) ["det-conf", "det-conf-n"].forEach(id => vis(id, false));
   if (!verPerf) ["det-perf", "det-perf-n"].forEach(id => vis(id, false));
   if (map.getLayer("det-emplaz")) {
-    ["det-emplaz", "det-emplaz-casing"].forEach(id => {
-      map.setFilter(id, ["==", ["get", "sistema"], d.emplaz ? d.cod : ""]); vis(id, !!d.emplaz && verEmplaz);
-    });
-    if (d.emplaz && !verTramosSis) ["det-tramos", "det-casing"].forEach(id => vis(id, false));
+    ["det-emplaz", "det-emplaz-casing"].forEach(id => vis(id, !!d.emplaz && verEmplaz));
   }
   pintarFactSel();
   if (encuadrar) {
@@ -1410,6 +1418,7 @@ function aplicarVista(encuadrar) {
   }
 }
 
+const nomEmplaz = d => codsEmplaz(d).map(c => DETALLE.find(x => x.cod === c)?.nombre || c).join(", ");
 // Leyenda del panel derecho en la vista de sistema: tramos por factibilidad, conflictos y perfiles (igual que en el mapa)
 function leyendaSis(d) {
   const linea = c => `<svg width="34" height="12"><line x1="4" y1="6" x2="30" y2="6" stroke="#fff" stroke-width="8.5"
@@ -1431,8 +1440,8 @@ function leyendaSis(d) {
     (d.emplaz ? `<div class="lEmplaz"><p class="ayuda" style="margin:0 0 2px">Capas del sistema (mismos colores de
       factibilidad, distinta geometría)</p>
       <label class="ley"><input type="checkbox" id="cTramosSis" ${verTramosSis ? "checked" : ""}><div><b>Sistema
-        ${esc(d.nombre)}</b><span class="def">Tramos del análisis de factibilidad</span></div></label>
-      <label class="ley"><input type="checkbox" id="cEmplaz" ${verEmplaz ? "checked" : ""}><div><b>Emplazamiento</b>
+        ${esc(nomEmplaz(d))}</b><span class="def">Tramos del análisis de factibilidad</span></div></label>
+      <label class="ley"><input type="checkbox" id="cEmplaz" ${verEmplaz ? "checked" : ""}><div><b>Emplazamiento ${esc(nomEmplaz(d))}</b>
         <span class="def">Trazado completo del sistema (KMZ)</span></div></label></div>` : "") :
     `<p class="ayuda">Este sistema aún no tiene análisis de factibilidad.</p>`;
   document.getElementById("cConf")?.addEventListener("change", e => {
@@ -1445,7 +1454,7 @@ function leyendaSis(d) {
     verEmplaz = e.target.checked; ["det-emplaz", "det-emplaz-casing"].forEach(id => vis(id, verEmplaz));
   });
   document.getElementById("cTramosSis")?.addEventListener("change", e => {
-    verTramosSis = e.target.checked; ["det-tramos", "det-casing"].forEach(id => vis(id, verTramosSis));
+    verTramosSis = e.target.checked; filtrarDet(d);
   });
 }
 
@@ -1619,7 +1628,7 @@ map.on("load", () => {
   const texto = { "text-size": 10, "text-allow-overlap": true, "text-ignore-placement": true,
     "text-font": ["Montserrat Medium", "Open Sans Bold", "Noto Sans Regular"] };
   map.addSource("ref-emplaz", { type: "geojson",
-    data: { type: "FeatureCollection", features: DETALLE.flatMap(d => d.emplaz || []) } });
+    data: { type: "FeatureCollection", features: DETALLE.filter(d => !d.partes).flatMap(d => d.emplaz || []) } });
   // emplazamiento: mismos colores que los tramos (línea más delgada) de factibilidad (otra geometría del mismo sistema)
   capa({ id: "det-emplaz-casing", type: "line", source: "ref-emplaz", layout: linea,
     paint: { "line-color": "#fff", "line-width": 5.5 } });
