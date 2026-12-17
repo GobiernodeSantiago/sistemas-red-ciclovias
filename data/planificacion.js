@@ -103,7 +103,7 @@ window.PLANIFICACION = {
    "pladeco": "2022-2028",
    "pladeco_enlace": "https://transparencia.mpuentealto.cl/doctos/1683840749.pdf",
    "proximo": "Confirmar por qué calle entra el sistema VM a Puente Alto y cruzar con la cartera",
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-17"
   },
   {
    "comuna": "Macul",
@@ -876,6 +876,42 @@ window.PLANIFICACION = {
    "enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/12/Resumen-Ejecutivo-PIIMEP.pdf",
    "verificacion": "Por verificar",
    "pagina": "17"
+  },
+  {
+   "id": "PC-VM-025",
+   "comuna": "Puente Alto",
+   "sistema": "VM",
+   "instrumento": "PLADECO",
+   "nombre": "Plan de construcción de red de ciclovías",
+   "tipo": "Plan o programa",
+   "calle": "Toda la comuna",
+   "estado": "Plan de acción, iniciativa 76 (FNDR, PMU), 2023-2028",
+   "prioridad": "2023-2028",
+   "relacion": "Complementa",
+   "segun_documento": "Iniciativa del lineamiento 2 (conectividad y movilidad). El diagnóstico constata la falta de una red de ciclovías articulada al interior de la comuna",
+   "comentario": "Oportunidad de que la red comunal se articule con el sistema Vicuña Mackenna (Concha y Toro)",
+   "fuente": "PLADECO Puente Alto, plan de acción 2023-2028",
+   "enlace": "https://transparencia.mpuentealto.cl/doctos/1683840749.pdf",
+   "verificacion": "Por verificar",
+   "pagina": "297, 234"
+  },
+  {
+   "id": "PC-VM-026",
+   "comuna": "Puente Alto",
+   "sistema": "VM",
+   "instrumento": "PLADECO",
+   "nombre": "Programa de mantención y mejoramiento de ciclovías",
+   "tipo": "Plan o programa",
+   "calle": "Ciclovías existentes (incluye Concha y Toro)",
+   "estado": "Plan de acción, iniciativa 77 (municipal, Circular 33, FNDR), 2023-2028",
+   "prioridad": "2023-2028",
+   "relacion": "Complementa",
+   "segun_documento": "Mantención y mejoramiento de ciclovías a cargo de la Dirección de Tránsito. Registra ciclovía existente en Av. Concha y Toro",
+   "comentario": "Si el sistema usa Concha y Toro, puede normalizar la ciclovía existente",
+   "fuente": "PLADECO Puente Alto, plan de acción 2023-2028",
+   "enlace": "https://transparencia.mpuentealto.cl/doctos/1683840749.pdf",
+   "verificacion": "Por verificar",
+   "pagina": "297, 41"
   }
  ],
  "matriz": [
@@ -1000,14 +1036,15 @@ window.PLANIFICACION = {
    "piimep_ciclovias": "Sí",
    "piimep_eje": "No",
    "pladeco_vigente": "Sí",
-   "pladeco_lineamiento": "Sin información",
-   "pladeco_eje": "Sin información",
-   "puntaje": 50,
+   "pladeco_lineamiento": "Sí",
+   "pladeco_eje": "Parcial",
+   "puntaje": 56,
    "alineamiento": "Medio",
-   "lectura": "PIIMEP en consulta con 16 ciclovías, ninguna en Vicuña Mackenna. Hay obras en Concha y Toro (entornos Metro, semáforos, pista de viraje).",
-   "gestion": "Confirmar por qué calle entra el sistema; aportar a la consulta del PIIMEP.",
+   "lectura": "PIIMEP en consulta con 16 ciclovías, ninguna en Vicuña Mackenna. PLADECO con plan de red de ciclovías y ciclovía existente en Concha y Toro, continuación de Vicuña Mackenna.",
+   "gestion": "Confirmar si el sistema entra por Concha y Toro; proponer que el plan comunal de red de ciclovías lo incorpore y aportar a la consulta del PIIMEP.",
    "lectura_piimep": "En consulta, con 16 ciclovías, ninguna en Vicuña Mackenna. Obras en Concha y Toro (entornos Metro, semáforos, pista de viraje).",
-   "lectura_pladeco": "Sin información."
+   "lectura_pladeco": "PLADECO con plan de acción 2023-2028. Diagnostica la falta de una red de ciclovías articulada en la comuna (p. 234) y propone un plan de construcción de red de ciclovías y un programa de mantención y mejoramiento de ciclovías (p. 297). Registra ciclovía existente en Concha y Toro, continuación de Vicuña Mackenna (p. 41), y la ampliación de Concha y Toro.",
+   "pagina_pladeco": "234, 297, 41"
   },
   {
    "comuna": "Macul",
