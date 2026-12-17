@@ -21,6 +21,14 @@
   const enlace = (u, t = "ver ↗") => /^https:\/\//.test(u || "") ? `<a href="${esc_(u)}" target="_blank" rel="noopener">${t}</a>` : "";
 
   const instr = P.instrumentos || [], inis = P.iniciativas || [], matriz = P.matriz || [];
+  // Comunas urbanas (ámbito del Plan Maestro de Ciclovías): las 32 de la provincia de Santiago, San Bernardo y Puente Alto.
+  // El resto de la región es rural. El filtro «Tipo de comuna» del panel de análisis se guarda en localStorage("planTipo").
+  const URBANAS = new Set(["Cerrillos", "Cerro Navia", "Conchalí", "El Bosque", "Estación Central", "Huechuraba", "Independencia",
+    "La Cisterna", "La Florida", "La Granja", "La Pintana", "La Reina", "Las Condes", "Lo Barnechea", "Lo Espejo", "Lo Prado", "Macul",
+    "Maipú", "Ñuñoa", "Pedro Aguirre Cerda", "Peñalolén", "Providencia", "Pudahuel", "Quilicura", "Quinta Normal", "Recoleta", "Renca",
+    "San Joaquín", "San Miguel", "San Ramón", "Santiago", "Vitacura", "San Bernardo", "Puente Alto"].map(norm));
+  window.tipoComuna = c => URBANAS.has(norm(c)) ? "Urbana" : "Rural";
+  const enTipo = c => { const t = localStorage.getItem("planTipo") || ""; return !t || window.tipoComuna(c) === t; };
   // Matriz de alineamiento: criterios (columnas) y colores de cada valor y nivel
   // (las menciones del eje del sistema no puntúan: los sistemas rara vez aparecen nombrados en los instrumentos)
   const CRIT = [["piimep_vigente", "PV", "PIIMEP vigente"], ["piimep_ciclovias", "PC", "PIIMEP contempla ciclovías"],
@@ -151,7 +159,7 @@
     const d = detActual(), cods = d ? subsDe(d).map(s => s.cod) : [];
     const est = {};
     const region = (localStorage.getItem("planAmbito") || "region") !== "sistema";   // modo Región: todas las comunas revisadas
-    instr.filter(c => region || cods.some(k => deSis(c, k))).forEach(c => est[norm(c.comuna)] = estadoDe(c.piimep));
+    instr.filter(c => (region || cods.some(k => deSis(c, k))) && enTipo(c.comuna)).forEach(c => est[norm(c.comuna)] = estadoDe(c.piimep));
     const com = (REF.comunas?.features || []).filter(f => est[norm(f.properties.COMUNA)])
       .map(f => ({ ...f, properties: { comuna: f.properties.COMUNA, estado: est[norm(f.properties.COMUNA)] } }));
     const lin = inis.filter(i => cods.includes(i.sistema)).flatMap(i => i._tramos.map(t => ({ type: "Feature", geometry: t.geometry,

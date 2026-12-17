@@ -168,6 +168,9 @@
   // ---------- Estado
   const etapa = () => (ETAPAS.find(([id]) => $(id)?.getAttribute("aria-pressed") === "true") || [])[1] || null;
   const filtro = { comuna: "", instr: "", rel: "", postura: "", sel: null };
+  // Tipo de comuna (Urbana / Rural): se mantiene al cambiar de etapa o sistema; también filtra las comunas del mapa
+  let tipo = localStorage.getItem("planTipo") || "";
+  const deTipo = c => !tipo || (window.tipoComuna ? window.tipoComuna(c) : "Urbana") === tipo;
   let ambito = localStorage.getItem("planAmbito") || "region";   // "region": todas las comunas · "sistema": solo las del sistema
   let ultima = null;
   const sisCods = () => { const d = detActual(); return d ? subsDe(d).map(s => s.cod) : []; };
@@ -234,9 +237,9 @@
   }
   function renderPlan() {
     const cods = sisCods(), reg = ambito === "region";
-    const mat = (P.matriz || []).filter(m => reg || deSis(m, cods));
-    const instr = (P.instrumentos || []).filter(m => reg || deSis(m, cods));
-    const inis = (P.iniciativas || []).filter(i => reg || cods.includes(i.sistema));
+    const mat = (P.matriz || []).filter(m => (reg || deSis(m, cods)) && deTipo(m.comuna));
+    const instr = (P.instrumentos || []).filter(m => (reg || deSis(m, cods)) && deTipo(m.comuna));
+    const inis = (P.iniciativas || []).filter(i => (reg || cods.includes(i.sistema)) && deTipo(i.comuna));
     const comunas = mat.map(m => m.comuna);
     const matF = mat.filter(m => !filtro.comuna || m.comuna === filtro.comuna)
       .sort((a, b) => a.comuna.localeCompare(b.comuna, "es"));
@@ -252,7 +255,9 @@
       <h1>Análisis Planificación Comunal · ${reg ? "Región Metropolitana" : e(nomSis())}</h1>
       <p class="sub">${reg ? "Análisis transversal: todas las comunas revisadas, independiente del sistema. La columna «Ejes PMC que la cruzan» se calcula con las capas del Plan Maestro de Ciclovías del visor (metropolitanos, intercomunales y comunales)."
         : "Qué dicen los PIIMEP y PLADECO de las comunas que cruza el sistema, y cuánto se alinean con la ciclovía."}</p>
-      <div class="barra">${selComunas(comunas)}</div>
+      <div class="barra">${selComunas(comunas)}<label title="El Plan Maestro de Ciclovías abarca solo las comunas urbanas: las 32 de la provincia de Santiago, San Bernardo y Puente Alto">Tipo de comuna <select data-tipo>
+        <option value="">Todas</option><option value="Urbana"${tipo === "Urbana" ? " selected" : ""}>Urbanas (Plan Maestro de Ciclovías)</option>
+        <option value="Rural"${tipo === "Rural" ? " selected" : ""}>Rurales</option></select></label></div>
       <div class="tarjetas">
         <div class="tj"><b>${mat.length}</b><span>${reg ? "comunas revisadas" : "comunas que cruza el sistema"}</span></div>
         <div class="tj"><b>${vigP} de ${instr.length}</b><span>con PIIMEP vigente</span></div>
@@ -266,7 +271,7 @@
           <tr><th>Comuna</th><th title="Calculado con las capas PMC del visor: ejes metropolitanos, intercomunales y comunales, con km aproximados dentro de la comuna">Ejes PMC que la cruzan</th>${CRIT.slice(0, 2).map(c => `<th title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Qué dice el PIIMEP</th>
           ${CRIT.slice(2).map(c => `<th class="sep0" title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Qué dice el PLADECO</th><th>Nivel</th></tr></thead><tbody>
         ${matF.map(m => { const chips = cs => cs.map((c, k) => `<td${k === 0 && cs === CRIT.slice(2) ? "" : ""}><span class="chip" title="${e(c[2])}: ${e(m[c[0]])}" style="background:${VAL[m[c[0]]] || "#e2e2e2"}"></span></td>`).join("");
-          return `<tr class="clic${filtro.sel === m.comuna ? " sel" : ""}" data-c="${e(m.comuna)}"><td><b>${e(m.comuna)}</b></td><td class="cruza">${cruzaHtml(m.comuna)}</td>
+          return `<tr class="clic${filtro.sel === m.comuna ? " sel" : ""}" data-c="${e(m.comuna)}"><td><b>${e(m.comuna)}</b>${!tipo && window.tipoComuna?.(m.comuna) === "Rural" ? "<small>rural</small>" : ""}</td><td class="cruza">${cruzaHtml(m.comuna)}</td>
           ${chips(CRIT.slice(0, 2))}<td class="lect">${e(m.lectura_piimep || "—")}${pagLink(m.comuna, "piimep", m.pagina_piimep)}</td>
           ${chips(CRIT.slice(2))}<td class="lect">${e(m.lectura_pladeco || (m.lectura_piimep ? "—" : m.lectura))}${pagLink(m.comuna, "pladeco", m.pagina_pladeco)}</td>
           <td><span class="niv" style="background:${NIVEL[m.alineamiento] || "#9e9e9e"}">${e(m.alineamiento)}${m.alineamiento !== "Sin información suficiente" && m.puntaje != null ? " " + m.puntaje + "%" : ""}</span></td></tr>`; }).join("")}</tbody></table>
@@ -277,7 +282,7 @@
           <br><b>PLADECO:</b> ${e(i0.pladeco)}${enlace(i0.pladeco_enlace)}<br><b>Próximo paso:</b> ${e(i0.proximo)}` : ""}</div>` : ""}
       </div>
       ${reg ? (() => { const hechas = new Set(mat.map(m => normC(m.comuna)));
-        const pend = Object.entries(P.cruces || {}).filter(([c, cr]) => cr.length && !hechas.has(c)).sort((a, b) => a[0].localeCompare(b[0]));
+        const pend = Object.entries(P.cruces || {}).filter(([c, cr]) => cr.length && !hechas.has(c) && deTipo(c)).sort((a, b) => a[0].localeCompare(b[0]));
         return pend.length ? `<div class="caja"><h2>Comunas cruzadas por un sistema y aún sin revisar (${pend.length})</h2>
           <table><thead><tr><th>Comuna</th><th>Sistemas que la cruzan</th></tr></thead><tbody>
           ${pend.map(([c, cr]) => `<tr><td>${e(c.charAt(0) + c.slice(1).toLowerCase())}</td><td>${cr.map(x => `<span class="sisch">${e(x.sistema)} <small>${String(x.km).replace(".", ",")} km</small></span>`).join("")}</td></tr>`).join("")}</tbody></table></div>` : ""; })() : ""}
@@ -295,6 +300,9 @@
           <td>${e(i.segun_documento || "—")}<small>${e(i.fuente || "")}${docDe(i)}</small></td><td>${e(i.comentario || "—")}</td></tr>`).join("")}</tbody></table>`
           : `<p class="vacio">No hay iniciativas con estos filtros.</p>`}</div>`;
     enlazarFiltros();
+    const sTipo = dash.querySelector("select[data-tipo]");
+    if (sTipo) sTipo.onchange = () => { tipo = sTipo.value; localStorage.setItem("planTipo", tipo); filtro.comuna = ""; filtro.sel = null;
+      actualizar(); window.dispatchEvent(new Event("planAmbito")); };
     dash.querySelectorAll("button[data-amb]").forEach(b => b.onclick = () => {
       ambito = b.dataset.amb; localStorage.setItem("planAmbito", ambito); filtro.comuna = ""; filtro.sel = null; actualizar();
       window.dispatchEvent(new Event("planAmbito")); });
