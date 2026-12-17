@@ -221,3 +221,8 @@ conflictos) y 5 (participación) piden la clave del equipo.
 2. Doble clic en `cifrar_datos.bat` (o `python procesamiento/cifrar_datos.py`) e ingresar la clave del equipo.
    La primera vez: `pip install cryptography`.
 3. En GitHub Desktop, revisar que el cambio sea sólo `data/cifrado.js` (nunca `data/actores.js`), Commit y Push.
+
+## Dashboard de las etapas 3 a 5
+
+Al abrir las etapas 3, 4 o 5 el centro de la pantalla muestra un panel de análisis (`dashboard/dashboard.js`) y el mapa
+queda chico al costado (botón «Agrandar mapa»). Cada iniciativa enlaza a su documento fuente (con la página, si es un PDF).

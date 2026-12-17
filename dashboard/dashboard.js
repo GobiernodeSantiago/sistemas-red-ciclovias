@@ -1,0 +1,286 @@
+// Dashboard de las etapas 3 (planificación comunal), 4 (actores clave y conflictos) y 5 (participación).
+// En esas etapas el análisis ocupa el centro de la pantalla y el mapa queda chico al costado (se puede agrandar).
+// Lee window.PLANIFICACION, window.ACTORES y window.PARTICIPACION. Se carga después de los módulos de cada etapa.
+(() => {
+  const $ = id => document.getElementById(id);
+  const e = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const P = window.PLANIFICACION || {}, A = window.ACTORES || {}, PART = () => window.PARTICIPACION || {};
+  const ETAPAS = [["abrirPlan", "plan", "#8a5a00"], ["abrirMetodo", "act", "#3b3486"], ["abrirPart", "part", "#0f766e"]];
+
+  // ---------- Colores (los mismos de cada etapa)
+  const VAL = { "Sí": "#4d9078", "Parcial": "#e0a526", "No": "#d1495b", "No encontrado": "#d1495b", "Sin información": "#e2e2e2" };
+  const NIVEL = { "Alto": "#4d9078", "Medio": "#e0a526", "Bajo": "#d1495b", "Sin información suficiente": "#9e9e9e" };
+  const ORDEN_NIV = { "Alto": 0, "Medio": 1, "Bajo": 2, "Sin información suficiente": 3 };
+  const REL = { "Coincide": "#1f4e9c", "Complementa": "#2a9bb3", "Compite": "#d1495b", "Sin relación directa": "#9aa0a6", "Por definir": "#c9c4b5" };
+  const POST = { "A favor": "#1a9850", "Condicionada": "#f2a541", "Neutral": "#8c8c8c", "En contra": "#d73027", "Desconocida": "#c9c9c9" };
+  const GRAV = { "Alta": "#7f2704", "Media": "#d94801", "Baja": "#fdae6b" };
+  const TIPO_AP = { "Conflicto": "#b45309", "Oportunidad": "#0f766e", "Propuesta": "#7c3aed", "Información del territorio": "#475569" };
+  const CRIT = [["piimep_vigente", "PV", "PIIMEP vigente"], ["piimep_ciclovias", "PC", "PIIMEP contempla ciclovías"],
+    ["piimep_eje", "PE", "PIIMEP con iniciativa en el eje (pesa doble)"], ["pladeco_vigente", "LV", "PLADECO vigente"],
+    ["pladeco_lineamiento", "LC", "PLADECO con lineamiento de ciclovías o movilidad activa"],
+    ["pladeco_eje", "LE", "PLADECO menciona el eje (pesa doble)"]];
+
+  // ---------- Estructura: panel central + mapa chico
+  const css = document.createElement("style");
+  css.textContent = `
+  #dash { display: none; }
+  #app.dash #centro { display: grid; grid-template-columns: minmax(0, 1fr) var(--mapaDash, 380px);
+    grid-template-rows: auto minmax(0, 1fr); }
+  #app.dash #vistas { grid-column: 1 / -1; }
+  #app.dash #dash { display: block; overflow-y: auto; padding: 18px 22px 40px; background: var(--plane); min-height: 0; }
+  #app.dash #mapWrap { border-left: 1px solid var(--line); min-height: 0; flex-direction: column; }
+  #app.dash #mapWrap::before { content: "Mapa"; font: 600 11px/1 system-ui; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--ink-2); padding: 10px 12px 6px; background: var(--surface); }
+  #app.dash #panelDer { display: none; }
+  #app.dash #factLey, #app.dash #cmpPanel { display: none !important; }
+  #app.dash.mapaGrande { --mapaDash: 55%; }
+  #dashMapaBtn { position: absolute; top: 4px; right: 8px; z-index: 5; font: inherit; font-size: 11px; border: 1px solid var(--line);
+    background: #fff; border-radius: 6px; padding: 3px 8px; cursor: pointer; color: var(--ink-2); }
+  #app:not(.dash) #dashMapaBtn { display: none; }
+  #dash h1 { font-size: 20px; margin: 0 0 2px; }
+  #dash .sub { color: var(--ink-2); font-size: 13px; margin: 0 0 14px; }
+  #dash .barra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 14px; font-size: 12px; color: var(--ink-2); }
+  #dash .barra select { font: inherit; font-size: 12px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  #dash .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  #dash .tj { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  #dash .tj b { display: block; font-size: 24px; line-height: 1.1; }
+  #dash .tj span { font-size: 12px; color: var(--ink-2); }
+  #dash .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  #dash .caja { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; min-width: 0; }
+  #dash .caja h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .03em; color: var(--ink-2); margin: 0 0 10px; }
+  #dash table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  #dash th { text-align: left; font-weight: 600; color: var(--ink-2); font-size: 11px; border-bottom: 1px solid var(--line); padding: 5px 6px; }
+  #dash td { border-bottom: 1px solid #f0efea; padding: 6px; vertical-align: top; }
+  #dash tr.clic { cursor: pointer; } #dash tr.clic:hover td { background: #faf9f5; } #dash tr.sel td { background: #f3f0e6; }
+  #dash td small { display: block; color: var(--ink-2); font-size: 11px; }
+  #dash .chip { display: inline-block; width: 22px; height: 14px; border-radius: 3px; vertical-align: middle; }
+  #dash .niv { display: inline-block; color: #fff; border-radius: 10px; padding: 1px 8px; font-size: 11px; white-space: nowrap; }
+  #dash .pt { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+  #dash .barras div { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 4px 0; }
+  #dash .barras span:first-child { width: 150px; flex: none; }
+  #dash .barras i { height: 12px; border-radius: 3px; display: inline-block; min-width: 2px; }
+  #dash .ley { font-size: 11px; color: var(--ink-2); margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  #dash .detalle { background: #faf9f5; border-radius: 8px; padding: 10px 12px; font-size: 12.5px; margin-top: 10px; }
+  #dash .mpi { display: grid; grid-template-columns: 70px repeat(3, 1fr); grid-auto-rows: minmax(70px, auto); gap: 4px; font-size: 11px; }
+  #dash .mpi .eje { display: flex; align-items: center; justify-content: center; color: var(--ink-2); text-align: center; }
+  #dash .mpi .celda { background: #f7f6f2; border-radius: 6px; padding: 6px; }
+  #dash .mpi .celda.k { background: #f1eef9; }
+  #dash .mpi .act { display: inline-block; margin: 2px; padding: 2px 6px; border-radius: 10px; color: #fff; cursor: pointer; font-size: 11px; }
+  #dash .vacio { color: var(--ink-2); font-size: 12.5px; }
+  #dash a { color: var(--accent); }
+  `;
+  document.head.appendChild(css);
+  const dash = document.createElement("section");
+  dash.id = "dash"; dash.setAttribute("aria-label", "Panel de análisis");
+  $("vistas").after(dash);
+  const btnMapa = document.createElement("button");
+  btnMapa.id = "dashMapaBtn"; btnMapa.type = "button"; btnMapa.textContent = "Agrandar mapa";
+  $("mapWrap").appendChild(btnMapa);
+  btnMapa.onclick = () => {
+    const g = $("app").classList.toggle("mapaGrande");
+    btnMapa.textContent = g ? "Achicar mapa" : "Agrandar mapa";
+    setTimeout(() => map.resize(), 50);
+  };
+
+  // ---------- Estado
+  const etapa = () => (ETAPAS.find(([id]) => $(id)?.getAttribute("aria-pressed") === "true") || [])[1] || null;
+  const filtro = { comuna: "", instr: "", rel: "", postura: "", sel: null };
+  let ultima = null;
+  const sisCods = () => { const d = detActual(); return d ? subsDe(d).map(s => s.cod) : []; };
+  const nomSis = () => { const d = detActual(); return d ? (d.partes ? d.nombre : "Sistema " + d.nombre) : ""; };
+  const deSis = (x, cods) => String(x.sistemas || x.sistema || "").split(/[,;\s]+/).some(c => cods.includes(c));
+
+  function actualizar() {
+    const et = etapa(), on = !!et && !!detActual();
+    const antes = $("app").classList.contains("dash");
+    $("app").classList.toggle("dash", on);
+    if (!on) { if (antes) setTimeout(() => map.resize(), 50); return; }
+    const clave = et + "|" + vista;
+    if (clave !== ultima) { filtro.comuna = filtro.instr = filtro.rel = filtro.postura = ""; filtro.sel = null; ultima = clave; dash.scrollTop = 0; }
+    dash.style.setProperty("--c", (ETAPAS.find(x => x[1] === et) || [])[2]);
+    if (et === "plan") renderPlan(); else if (et === "act") renderAct(); else renderPart();
+    if (!antes) setTimeout(() => map.resize(), 50);
+  }
+  const selComunas = lista => `<label>Comuna <select data-f="comuna"><option value="">Todas</option>${
+    [...new Set(lista)].sort().map(c => `<option${c === filtro.comuna ? " selected" : ""}>${e(c)}</option>`).join("")}</select></label>`;
+  const sel = (f, titulo, opciones) => `<label>${titulo} <select data-f="${f}"><option value="">Todas</option>${
+    opciones.map(o => `<option${o === filtro[f] ? " selected" : ""}>${e(o)}</option>`).join("")}</select></label>`;
+  function enlazarFiltros() {
+    dash.querySelectorAll("select[data-f]").forEach(s => s.onchange = () => { filtro[s.dataset.f] = s.value; filtro.sel = null; actualizar(); });
+  }
+  const barras = (pares, colores, total) => `<div class="barras">${pares.map(([k, n]) => `<div><span>${e(k)}</span>
+    <i style="width:${Math.max(2, n / (total || 1) * 100)}%;background:${colores[k] || "#9aa0a6"}"></i><b>${n}</b></div>`).join("")}</div>`;
+  const contar = (xs, f) => { const m = new Map(); xs.forEach(x => { const k = f(x) || "Sin dato"; m.set(k, (m.get(k) || 0) + 1); }); return [...m]; };
+  const enlace = u => /^https:\/\//.test(u || "") ? ` <a href="${e(u)}" target="_blank" rel="noopener">ver ↗</a>` : "";
+  // Enlace al documento fuente de una iniciativa: su propio enlace o el del instrumento de la comuna.
+  // Si es un PDF y la fuente indica la página («p. 326»), abre en esa página.
+  function docDe(i) {
+    const ins = (P.instrumentos || []).find(c => c.comuna === i.comuna) || {};
+    let u = i.enlace || (i.instrumento === "PIIMEP" ? ins.piimep_enlace : ins.pladeco_enlace) || "";
+    if (!/^https:\/\//.test(u)) return "";
+    const pg = (String(i.fuente || "").match(/pp?\. ?(\d+)/) || [])[1];
+    if (pg && /\.pdf($|\?)/i.test(u) && !u.includes("#")) u += "#page=" + pg;
+    return ` <a href="${e(u)}" target="_blank" rel="noopener" title="Abrir el documento${pg ? " (p. " + pg + ")" : ""}">abrir documento ↗</a>`;
+  }
+
+  // ---------- Etapa 3: planificación comunal
+  function renderPlan() {
+    const cods = sisCods();
+    const mat = (P.matriz || []).filter(m => deSis(m, cods));
+    const instr = (P.instrumentos || []).filter(m => deSis(m, cods));
+    const inis = (P.iniciativas || []).filter(i => cods.includes(i.sistema));
+    const comunas = mat.map(m => m.comuna);
+    const matF = mat.filter(m => !filtro.comuna || m.comuna === filtro.comuna)
+      .sort((a, b) => (ORDEN_NIV[a.alineamiento] ?? 9) - (ORDEN_NIV[b.alineamiento] ?? 9) || (b.puntaje || 0) - (a.puntaje || 0));
+    const iniF = inis.filter(i => (!filtro.comuna || i.comuna === filtro.comuna) && (!filtro.instr || i.instrumento === filtro.instr)
+      && (!filtro.rel || i.relacion === filtro.rel));
+    const vigP = instr.filter(c => /vigente/i.test(c.piimep || "")).length;
+    const vigL = mat.filter(m => m.pladeco_vigente === "Sí").length;
+    const sinInfo = mat.filter(m => m.alineamiento === "Sin información suficiente").length;
+    const m0 = filtro.sel && mat.find(m => m.comuna === filtro.sel);
+    const i0 = m0 && instr.find(c => c.comuna === m0.comuna);
+    dash.innerHTML = `<h1>Planificación comunal · ${e(nomSis())}</h1>
+      <p class="sub">Qué dicen los PIIMEP y PLADECO de las comunas que cruza el sistema, y cuánto se alinean con la ciclovía.</p>
+      <div class="barra">${selComunas(comunas)}${sel("instr", "Instrumento", ["PIIMEP", "PLADECO"])}${sel("rel", "Relación", Object.keys(REL))}</div>
+      <div class="tarjetas">
+        <div class="tj"><b>${mat.length}</b><span>comunas que cruza el sistema</span></div>
+        <div class="tj"><b>${vigP} de ${instr.length}</b><span>con PIIMEP vigente</span></div>
+        <div class="tj"><b>${vigL} de ${mat.length}</b><span>con PLADECO vigente revisado</span></div>
+        <div class="tj"><b>${inis.filter(i => i.relacion === "Coincide").length}</b><span>iniciativas que coinciden con la ciclovía</span></div>
+        <div class="tj"><b>${sinInfo}</b><span>comunas sin información suficiente</span></div>
+      </div>
+      <div class="caja"><h2>Matriz de alineamiento</h2>
+        <table><thead><tr><th>Comuna</th>${CRIT.map(c => `<th title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Nivel</th><th>Lectura</th></tr></thead><tbody>
+        ${matF.map(m => `<tr class="clic${filtro.sel === m.comuna ? " sel" : ""}" data-c="${e(m.comuna)}"><td><b>${e(m.comuna)}</b></td>
+          ${CRIT.map(c => `<td><span class="chip" title="${e(c[2])}: ${e(m[c[0]])}" style="background:${VAL[m[c[0]]] || "#e2e2e2"}"></span></td>`).join("")}
+          <td><span class="niv" style="background:${NIVEL[m.alineamiento] || "#9e9e9e"}">${e(m.alineamiento)}${m.alineamiento !== "Sin información suficiente" && m.puntaje != null ? " " + m.puntaje + "%" : ""}</span></td>
+          <td>${e(m.lectura)}</td></tr>`).join("")}</tbody></table>
+        <div class="ley">${CRIT.map(c => `<span><b>${c[1]}</b> ${e(c[2])}</span>`).join("")}</div>
+        <div class="ley">${Object.entries(VAL).filter(([k]) => k !== "No encontrado").map(([k, c]) => `<span><i class="chip" style="width:12px;height:10px;background:${c}"></i> ${k}</span>`).join("")}</div>
+        ${m0 ? `<div class="detalle"><b>${e(m0.comuna)}</b><br><b>Gestión sugerida:</b> ${e(m0.gestion)}
+          ${i0 ? `<br><b>PIIMEP:</b> ${e(i0.piimep)}${i0.piimep_decreto ? " · " + e(i0.piimep_decreto) : ""}${enlace(i0.piimep_enlace)}
+          <br><b>PLADECO:</b> ${e(i0.pladeco)}${enlace(i0.pladeco_enlace)}<br><b>Próximo paso:</b> ${e(i0.proximo)}` : ""}</div>` : ""}
+      </div>
+      <div class="grid2">
+        <div class="caja"><h2>Iniciativas por relación con la ciclovía</h2>${barras(contar(iniF, i => i.relacion), REL, iniF.length)}</div>
+        <div class="caja"><h2>Iniciativas por comuna</h2>${barras(contar(iniF, i => i.comuna).sort((a, b) => b[1] - a[1]), {}, iniF.length)}</div>
+      </div>
+      <div class="caja"><h2>Iniciativas (${iniF.length})</h2>
+        ${iniF.length ? `<table><thead><tr><th>Comuna</th><th>Iniciativa</th><th>Instrumento</th><th>Relación</th><th>Estado y prioridad</th><th>Comentario del equipo</th></tr></thead><tbody>
+        ${iniF.map(i => `<tr><td>${e(i.comuna)}</td><td><b>${e(i.nombre)}</b><small>${e([i.tipo, i.calle].filter(Boolean).join(" · "))}</small></td>
+          <td>${e(i.instrumento)}<small>${e(i.codigo || "")}</small></td>
+          <td><span class="pt" style="background:${REL[i.relacion] || "#c9c4b5"}"></span>${e(i.relacion)}</td>
+          <td>${e(i.estado)}<small>${e(i.prioridad && i.prioridad !== "—" ? i.prioridad : "")}</small></td>
+          <td>${e(i.comentario)}<small>${e(i.fuente || "")}${docDe(i)}</small></td></tr>`).join("")}</tbody></table>`
+          : `<p class="vacio">No hay iniciativas con estos filtros.</p>`}</div>`;
+    enlazarFiltros();
+    dash.querySelectorAll("tr[data-c]").forEach(tr => tr.onclick = () => {
+      filtro.sel = filtro.sel === tr.dataset.c ? null : tr.dataset.c; actualizar();
+      const f = map.getSource("plan-com")?._data?.features?.filter(x => x.properties.comuna === filtro.sel);
+      if (f?.length) map.fitBounds(bbox({ type: "FeatureCollection", features: f }), { padding: 20, duration: 500 });
+    });
+  }
+
+  // ---------- Etapa 4: actores clave y conflictos
+  function renderAct() {
+    const cods = sisCods();
+    const acts = (A.actores || []).filter(a => cods.includes(a.sistema));
+    const confs = (A.conflictos || []).filter(c => cods.includes(c.sistema));
+    const ids = new Set(acts.map(a => a.id));
+    const rels = (A.relaciones || []).filter(r => ids.has(r.a) || ids.has(r.b));
+    const prensa = (A.prensa || []).filter(n => cods.includes(n.sistema));
+    const porId = Object.fromEntries((A.actores || []).map(a => [a.id, a]));
+    const actF = acts.filter(a => (!filtro.comuna || a.comuna === filtro.comuna) && (!filtro.postura || a.postura === filtro.postura));
+    const confF = confs.filter(c => !filtro.comuna || c.comuna === filtro.comuna);
+    const NIV = ["Alto", "Medio", "Bajo"];
+    const celda = (inf, int) => actF.filter(a => (a.influencia || "Bajo") === inf && (a.interes || "Bajo") === int);
+    const abiertos = confF.filter(c => !/resuelto/i.test(c.estado || ""));
+    const a0 = filtro.sel && porId[filtro.sel];
+    dash.innerHTML = `<h1>Actores clave y conflictos · ${e(nomSis())}</h1>
+      <p class="sub">Mapeo de actores (MAC), matriz poder-interés y prominencia, conflictos territoriales y prensa.${A.ejemplo ? " <b>Datos ficticios de ejemplo.</b>" : ""}</p>
+      <div class="barra">${selComunas([...acts, ...confs].map(x => x.comuna).filter(Boolean))}${sel("postura", "Postura", Object.keys(POST))}</div>
+      <div class="tarjetas">
+        <div class="tj"><b>${actF.length}</b><span>actores registrados</span></div>
+        <div class="tj"><b>${actF.filter(a => /Definitivo|Dominante/.test(a.prominencia || "")).length}</b><span>definitivos o dominantes</span></div>
+        <div class="tj"><b>${actF.filter(a => a.postura === "En contra").length}</b><span>con postura en contra</span></div>
+        <div class="tj"><b>${abiertos.length}</b><span>conflictos abiertos</span></div>
+        <div class="tj"><b>${abiertos.filter(c => c.gravedad === "Alta").length}</b><span>conflictos graves abiertos</span></div>
+      </div>
+      <div class="grid2">
+        <div class="caja"><h2>Matriz poder-interés</h2>
+          <div class="mpi"><div></div>${NIV.slice().reverse().map(n => `<div class="eje">Interés ${n.toLowerCase()}</div>`).join("")}
+          ${NIV.map(inf => `<div class="eje">Poder ${inf.toLowerCase()}</div>${NIV.slice().reverse().map(int => `<div class="celda${inf === "Alto" && int === "Alto" ? " k" : ""}">${
+            celda(inf, int).map(a => `<span class="act" data-a="${e(a.id)}" title="${e(a.nombre)} · ${e(a.postura)}" style="background:${POST[a.postura] || "#c9c9c9"}">${e(a.nombre.split(/[–(]/)[0].trim())}</span>`).join("")}</div>`).join("")}`).join("")}
+          </div>
+          <div class="ley">${Object.entries(POST).map(([k, c]) => `<span><i class="pt" style="background:${c}"></i>${k}</span>`).join("")}</div>
+          ${a0 ? `<div class="detalle"><b>${e(a0.nombre)}</b> · ${e(a0.tipo)}<br>Postura: ${e(a0.postura)} · Prominencia: ${e(a0.prominencia || "—")}
+            <br>Temas: ${e(a0.temas || "—")}<br>Rol: ${e(a0.rol || "—")} · Canal: ${e(a0.canal || "—")}<br><small>Fuente: ${e(a0.fuente || "—")}${enlace(a0.enlace)}</small></div>` : ""}
+        </div>
+        <div class="caja"><h2>Actores por postura</h2>${barras(contar(actF, a => a.postura), POST, actF.length)}
+          <h2 style="margin-top:16px">Actores por prominencia</h2>${barras(contar(actF, a => a.prominencia).sort((a, b) => b[1] - a[1]), {}, actF.length)}</div>
+      </div>
+      <div class="caja"><h2>Actores (${actF.length})</h2>
+        ${actF.length ? `<table><thead><tr><th>Actor</th><th>Tipo</th><th>Postura</th><th>Poder / interés</th><th>Prominencia</th><th>Comuna y tramo</th></tr></thead><tbody>
+        ${actF.map(a => `<tr class="clic${filtro.sel === a.id ? " sel" : ""}" data-a="${e(a.id)}"><td><b>${e(a.nombre)}</b><small>${e(a.temas || "")}</small></td><td>${e(a.tipo)}</td>
+          <td><span class="pt" style="background:${POST[a.postura] || "#c9c9c9"}"></span>${e(a.postura)}</td><td>${e(a.influencia)} / ${e(a.interes)}</td>
+          <td>${e(a.prominencia || "—")}</td><td>${e(a.comuna)}<small>${e(a.tramo || "")}</small></td></tr>`).join("")}</tbody></table>` : `<p class="vacio">Sin actores con estos filtros.</p>`}</div>
+      <div class="grid2">
+        <div class="caja"><h2>Conflictos por gravedad</h2>${barras(contar(confF, c => c.gravedad), GRAV, confF.length)}
+          <h2 style="margin-top:16px">Conflictos por estado</h2>${barras(contar(confF, c => c.estado), {}, confF.length)}</div>
+        <div class="caja"><h2>Relaciones entre actores (${rels.length})</h2>
+          ${rels.length ? `<table><tbody>${rels.map(r => `<tr><td>${e(porId[r.a]?.nombre || r.a)} ↔ ${e(porId[r.b]?.nombre || r.b)}<small>${e(r.descripcion || "")}</small></td>
+            <td>${e(r.tipo)}<small>${e(r.intensidad || "")}</small></td></tr>`).join("")}</tbody></table>` : `<p class="vacio">Sin relaciones registradas.</p>`}</div>
+      </div>
+      <div class="caja"><h2>Conflictos (${confF.length})</h2>
+        ${confF.length ? `<table><thead><tr><th>Conflicto</th><th>Categoría</th><th>Gravedad</th><th>Estado</th><th>Ubicación</th><th>Actores</th><th>Medida</th></tr></thead><tbody>
+        ${confF.map(c => `<tr><td><b>${e(c.titulo)}</b><small>${e(c.descripcion || "")}</small></td><td>${e(c.categoria)}</td>
+          <td><span class="pt" style="background:${GRAV[c.gravedad] || "#9e9e9e"}"></span>${e(c.gravedad || "—")}</td><td>${e(c.estado || "—")}</td>
+          <td>${e(c.comuna)}<small>${e([c.alcance, c.precision].filter(Boolean).join(" · "))}</small></td>
+          <td>${e((c.actores || []).map(id => porId[id]?.nombre || id).join(", "))}</td><td>${e(c.medida || "—")}</td></tr>`).join("")}</tbody></table>` : `<p class="vacio">Sin conflictos con estos filtros.</p>`}</div>
+      <div class="caja"><h2>Prensa (${prensa.length})</h2>
+        ${prensa.length ? `<table><tbody>${prensa.map(n => `<tr><td>${e(n.fecha)}</td><td><b>${e(n.titular)}</b>${enlace(n.enlace)}<small>${e([n.medio, n.tema, n.organizaciones].filter(Boolean).join(" · "))}</small></td></tr>`).join("")}</tbody></table>`
+          : `<p class="vacio">Sin notas de prensa registradas.</p>`}</div>`;
+    enlazarFiltros();
+    dash.querySelectorAll("[data-a]").forEach(x => x.onclick = () => {
+      filtro.sel = filtro.sel === x.dataset.a ? null : x.dataset.a; actualizar();
+      const a = porId[filtro.sel];
+      if (a && a.lat != null) map.flyTo({ center: [a.lon, a.lat], zoom: Math.max(map.getZoom(), 15), duration: 600 });
+    });
+  }
+
+  // ---------- Etapa 5: participación
+  function renderPart() {
+    const cods = sisCods();
+    const inst = (PART().instancias || []).filter(i => !i.meta?.sistema || cods.some(c => String(i.meta.sistema).includes(c)));
+    const aportes = inst.flatMap(i => (i.features || []).map(f => ({ ...f.properties, _inst: i })));
+    dash.innerHTML = `<h1>Participación · ${e(nomSis())}</h1>
+      <p class="sub">Talleres, mesas técnicas y reuniones con municipios y organizaciones, y lo que se planteó en cada una.
+        Para registrar aportes se usa el panel de la izquierda, con el visor abierto desde <b>abrir_visor.bat</b>.</p>
+      <div class="tarjetas">
+        <div class="tj"><b>${inst.length}</b><span>instancias registradas</span></div>
+        <div class="tj"><b>${aportes.length}</b><span>aportes</span></div>
+        <div class="tj"><b>${aportes.filter(a => a.tipo === "Conflicto").length}</b><span>conflictos planteados</span></div>
+        <div class="tj"><b>${aportes.filter(a => a.tipo === "Oportunidad" || a.tipo === "Propuesta").length}</b><span>oportunidades y propuestas</span></div>
+      </div>
+      <div class="grid2">
+        <div class="caja"><h2>Aportes por tipo</h2>${aportes.length ? barras(contar(aportes, a => a.tipo), TIPO_AP, aportes.length) : `<p class="vacio">Todavía no hay aportes.</p>`}</div>
+        <div class="caja"><h2>Instancias</h2>${inst.length ? `<table><thead><tr><th>Fecha</th><th>Instancia</th><th>Aportes</th></tr></thead><tbody>
+          ${inst.slice().sort((a, b) => String(b.meta?.fecha).localeCompare(String(a.meta?.fecha))).map(i => `<tr><td>${e(i.meta?.fecha)}</td>
+          <td><b>${e(i.meta?.nombre || i.id)}</b><small>${e([i.meta?.tipo, i.meta?.comunas, i.meta?.organizaciones].filter(Boolean).join(" · "))}</small></td>
+          <td>${(i.features || []).length}</td></tr>`).join("")}</tbody></table>` : `<p class="vacio">Todavía no hay instancias registradas.</p>`}</div>
+      </div>
+      ${aportes.length ? `<div class="caja"><h2>Aportes (${aportes.length})</h2><table><thead><tr><th>Tipo</th><th>Aporte</th><th>Planteado por</th><th>Instancia</th></tr></thead><tbody>
+        ${aportes.map(a => `<tr><td><span class="pt" style="background:${TIPO_AP[a.tipo] || "#475569"}"></span>${e(a.tipo)}</td>
+        <td><b>${e(a.titulo || "")}</b><small>${e(a.descripcion || a.detalle || "")}</small></td><td>${e(a.planteado_por || "—")}</td>
+        <td>${e(a._inst.meta?.nombre || "")}<small>${e(a._inst.meta?.fecha || "")}</small></td></tr>`).join("")}</tbody></table></div>` : ""}`;
+  }
+
+  // ---------- Se actualiza al cambiar de etapa, de sistema o de vista
+  const tras = n => { const f = window[n]; window[n] = function (...a) { const r = f.apply(this, a); setTimeout(actualizar, 0); return r; }; };
+  ["aplicarVista"].forEach(tras);
+  window.addEventListener("etapa", () => setTimeout(actualizar, 0));
+  document.addEventListener("click", ev => {
+    if (ev.target.closest("#abrirPlan,#abrirMetodo,#abrirPart,#vistas button,.paso")) setTimeout(actualizar, 0);
+  });
+  actualizar();
+})();

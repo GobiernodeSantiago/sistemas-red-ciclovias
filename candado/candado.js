@@ -10,7 +10,8 @@
   });
   const cargarEtapas = async () => {
     await cargar("actores/actores.js"); await cargar("participacion/participacion.js"); await cargar("planificacion/planificacion.js");
-    await cargar("etapas/sin_factibilidad.js");   // etapas 3 a 5 sin colores ni datos de factibilidad
+    await cargar("etapas/sin_factibilidad.js");
+    await cargar("dashboard/dashboard.js");   // etapas 3 a 5 como panel de análisis, con el mapa chico al costado   // etapas 3 a 5 sin colores ni datos de factibilidad
   };
 
   const D = window.DATOS_CIFRADOS;
