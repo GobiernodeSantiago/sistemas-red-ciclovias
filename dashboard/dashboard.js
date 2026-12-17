@@ -37,6 +37,15 @@
   #dashMapaBtn { position: absolute; top: 4px; right: 8px; z-index: 5; font: inherit; font-size: 11px; border: 1px solid var(--line);
     background: #fff; border-radius: 6px; padding: 3px 8px; cursor: pointer; color: var(--ink-2); }
   #app:not(.dash) #dashMapaBtn { display: none; }
+  #dashLeyPlan { display: none; position: absolute; left: 8px; bottom: 26px; z-index: 5; background: rgba(255,255,255,.95);
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 11px; line-height: 1.5; max-width: 220px; box-shadow: 0 1px 6px rgba(0,0,0,.15); }
+  #app.dash.etapa5 #dashLeyPlan { display: block; }
+  #dashLeyPlan b { display: block; font-size: 11px; margin-top: 2px; }
+  #dashLeyPlan b + div { margin-top: 2px; }
+  #dashLeyPlan div { display: flex; align-items: center; gap: 6px; }
+  #dashLeyPlan i { width: 14px; height: 10px; border-radius: 2px; flex: none; }
+  #dashLeyPlan i.ln { height: 4px; border-radius: 2px; }
+  #dashLeyPlan .nota { color: var(--ink-2); margin-top: 4px; display: block; }
   #dash h1 { font-size: 20px; margin: 0 0 2px; }
   #dash .sub { color: var(--ink-2); font-size: 13px; margin: 0 0 14px; }
   #dash .barra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 14px; font-size: 12px; color: var(--ink-2); }
@@ -86,6 +95,17 @@
   dash.id = "dash"; dash.setAttribute("aria-label", "Panel de análisis");
   $("vistas").after(dash);
   const btnMapa = document.createElement("button");
+  // Simbología del mapa chico en la etapa de planificación comunal
+  const leyPlan = document.createElement("div");
+  leyPlan.id = "dashLeyPlan";
+  leyPlan.innerHTML = `<b>Comunas · estado del PIIMEP</b>
+    ${[["Vigente", "#4d9078"], ["En consulta o elaboración", "#e0a526"], ["No encontrado", "#c4c4c4"]].map(([t, c]) =>
+      `<div><i style="background:${c}33;border:1.5px solid ${c}"></i>${t}</div>`).join("")}
+    <b>Iniciativas · relación con la ciclovía</b>
+    ${[["Coincide", "#1f4e9c"], ["Complementa", "#2a9bb3"], ["Compite", "#d1495b"], ["Por definir", "#c9c4b5"]].map(([t, c]) =>
+      `<div><i class="ln" style="background:${c}"></i>${t}</div>`).join("")}
+    <div class="nota">Tramos del sistema en gris. Solo se pintan las comunas revisadas.</div>`;
+  $("mapWrap").appendChild(leyPlan);
   btnMapa.id = "dashMapaBtn"; btnMapa.type = "button"; btnMapa.textContent = "Agrandar mapa";
   $("mapWrap").appendChild(btnMapa);
   btnMapa.onclick = () => {
