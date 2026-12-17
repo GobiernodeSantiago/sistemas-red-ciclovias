@@ -1,14 +1,14 @@
-# Red de ciclovías por Sistema · contexto territorial
+# Visor interno: actores clave y conflictos territoriales
 
-Visor único del equipo de la Red Metropolitana de Ciclovías del GORE, organizado por etapas:
+> **Uso interno del equipo de la Red Metropolitana de Ciclovías.**
+> Es una copia del visor [GobiernodeSantiago/sistemas-red-ciclovias](https://github.com/GobiernodeSantiago/sistemas-red-ciclovias)
+> más las etapas de planificación comunal, actores clave y conflictos, y participación. Los datos de actores y
+> participación (posturas, prominencia, relaciones, aportes de talleres) sólo se publican **cifrados**: ver
+> «Publicación con clave (etapas 4 y 5)». Nunca subir `data/actores.js`, `data/participacion.js` ni la planilla de planificación.
 
-1. **Priorización de ejes**: enlace al evaluador de ciclovías.
-2. **Factibilidad**: el visor de sistemas (abierto). Al abrir el enlace parte en la pestaña *S. Consolidados*.
-3. **Planificación comunal** (PIIMEP y PLADECO), 4. **Actores clave y conflictos** y 5. **Participación**: piden la
-   clave del equipo. Sus datos sólo se publican **cifrados** (ver «Publicación con clave (etapas 3 a 5)»).
-   Nunca subir `data/actores.js`, `data/participacion.js`, `data/planificacion.js` ni las planillas.
+## Abrir el visor interno
 
-Para usarlo en el computador (y registrar talleres o editar capas): `abrir_visor.bat`.
+Clonar o descargar el repositorio y abrirlo con `abrir_visor.bat` (o doble clic en `index.html`).
 
 ## Actualizar actores y conflictos
 
@@ -24,7 +24,7 @@ Para usarlo en el computador (y registrar talleres o editar capas): `abrir_visor
    computador (datos **ficticios** de ejemplo; no se sube a GitHub). El script avisa si encuentra algo con forma de correo o teléfono: la ficha no debe tener datos de personas.
 3. Cifrar con `cifrar_datos.bat` y subir sólo `data/cifrado.js` (ver «Publicación con clave»).
 
-## Modo participación (botón 5)
+## Modo participación (botón 4)
 
 Para registrar en el mapa, durante un taller, mesa técnica o reunión, lo que plantean municipios, organizaciones y
 otros actores. Lo usa el equipo (no los participantes) con el visor abierto desde `abrir_visor.bat`.
@@ -61,7 +61,7 @@ los que no coinciden se dibujan como puntos nuevos con «+».
 
 ---
 
-## Visor de sistemas (etapa 2)
+# Red de ciclovías por Sistema
 
 Visor web (MapLibre GL JS) que muestra cómo cada Sistema de ciclovías activa la red
 de ciclovías existentes: tributarias directas, red alcanzable por km o por saltos,
@@ -188,7 +188,7 @@ restricción de sitio, y no subirla a GitHub.
 - Fragmentos unidos: componentes conexas de la red existente que quedan conectadas a través del sistema.
 - Brechas: extremos sueltos a entre 15 y 300 m de otro tramo (a ≤ 3 km de algún sistema).
 
-## Etapa 3 · Planificación comunal (PIIMEP y PLADECO)
+## Etapa 3: planificación comunal (PIIMEP y PLADECO)
 
 El botón **3 Planificación comunal** (va antes de actores clave: es la revisión de escritorio que prepara el mapeo) muestra, para el sistema abierto, el estado del PIIMEP y del PLADECO de cada
 comuna que cruza (color de la comuna) y las iniciativas de esos instrumentos que tocan sus tramos, con su relación
@@ -200,14 +200,14 @@ con la ciclovía: coincide, complementa o compite.
 Cada iniciativa se ubica con «Eje del sistema (visor)» (todos los tramos de ese eje) o con «Desde/Hasta tramo»
 (mismo formato que la ficha de actores). Sin ubicación, aparece solo en la lista del panel.
 
-## Publicación con clave (etapas 3 a 5)
+## Publicación con clave (etapas 4 y 5)
 
-El visor se puede publicar en GitHub Pages. La factibilidad queda abierta. Las etapas 3 (planificación comunal), 4 (actores clave y
-conflictos) y 5 (participación) piden la clave del equipo.
+El visor se puede publicar en GitHub Pages. La factibilidad y la etapa 3 (Análisis Planificación Comunal) quedan abiertas:
+`data/planificacion.js` se publica sin cifrar. Las etapas 4 (actores clave y conflictos) y 5 (participación) piden la clave del equipo.
 
 - Lo único que se publica de esas etapas es `data/cifrado.js`: los datos cifrados con AES-GCM de 256 bits
   (llave derivada de la clave con PBKDF2-SHA256, 600.000 iteraciones). El navegador los descifra con la clave.
-- `data/planificacion.js`, `planificacion/planificacion_comunal.xlsx`, `data/actores.js` y `data/participacion.js` (sin cifrar) **no se suben** (están en `.gitignore`). Sólo existen en el
+- `planificacion/planificacion_comunal.xlsx`, `data/actores.js` y `data/participacion.js` (sin cifrar) **no se suben** (están en `.gitignore`). Sólo existen en el
   computador de quien procesa la ficha o registra talleres. Si existen, el visor local abre las etapas sin pedir clave.
 - Es una clave compartida: si se filtra, hay que elegir otra y volver a cifrar. Quien guardó una copia antigua de
   `data/cifrado.js` podría seguir intentando adivinar la clave anterior, así que usa una clave larga (4 palabras o más).
@@ -216,13 +216,15 @@ conflictos) y 5 (participación) piden la clave del equipo.
 ### Flujo para actualizar los datos publicados
 
 1. Planificación: actualizar `C:\Plan_Maestro\Visor_capas\planificacion\planificacion_comunal.xlsx` y ejecutar
-   `python procesamiento/procesar_planificacion.py`. Actores: actualizar la ficha (`C:\Plan_Maestro\Visor_capas\actores\...`) y ejecutar `python procesamiento/procesar_actores.py`.
+   `python procesamiento/procesar_planificacion.py` (se sube `data/planificacion.js` tal cual, sin cifrar). Actores: actualizar la ficha (`C:\Plan_Maestro\Visor_capas\actores\...`) y ejecutar `python procesamiento/procesar_actores.py`.
    Los aportes de talleres se guardan solos en `data/participacion.js` al usar `abrir_visor.bat`.
 2. Doble clic en `cifrar_datos.bat` (o `python procesamiento/cifrar_datos.py`) e ingresar la clave del equipo.
    La primera vez: `pip install cryptography`.
-3. En GitHub Desktop, revisar que el cambio sea sólo `data/cifrado.js` (nunca `data/actores.js`), Commit y Push.
+3. En GitHub Desktop, revisar que el cambio sea sólo `data/cifrado.js` y/o `data/planificacion.js` (nunca `data/actores.js`), Commit y Push.
 
 ## Dashboard de las etapas 3 a 5
 
 Al abrir las etapas 3, 4 o 5 el centro de la pantalla muestra un panel de análisis (`dashboard/dashboard.js`) y el mapa
-queda chico al costado (botón «Agrandar mapa»). Cada iniciativa enlaza a su documento fuente (con la página, si es un PDF).
+queda chico al costado (botón «Agrandar mapa»). Cada iniciativa enlaza a su documento fuente: la columna «Enlace» de la
+hoja Iniciativas o, si está vacía, el enlace del PLADECO o PIIMEP de la comuna (hoja Instrumentos). Si el enlace es un
+PDF y la fuente indica la página («p. 326»), se abre en esa página.

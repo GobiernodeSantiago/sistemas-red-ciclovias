@@ -1,7 +1,8 @@
 """
-Cifra los datos de las etapas 3 (planificación comunal), 4 (actores clave y conflictos) y 5 (participación).
+Cifra los datos de las etapas 4 (actores clave y conflictos) y 5 (participación).
+La etapa 3 (Análisis Planificación Comunal) es abierta: data/planificacion.js se publica sin cifrar.
 
-Lee data/planificacion.js, data/actores.js y data/participacion.js (sin cifrar, sólo en el computador del equipo; no se suben a GitHub)
+Lee data/actores.js y data/participacion.js (sin cifrar, sólo en el computador del equipo; no se suben a GitHub)
 y escribe data/cifrado.js, que es lo único que se publica. El visor pide la clave y descifra en el navegador.
 
 Cifrado: AES-GCM de 256 bits; la llave se deriva de la clave con PBKDF2-SHA256 (600.000 iteraciones, sal aleatoria).
@@ -29,7 +30,6 @@ except ImportError:
 RAIZ = Path(__file__).resolve().parent.parent
 ACTORES = RAIZ / "data" / "actores.js"
 PART = RAIZ / "data" / "participacion.js"
-PLAN = RAIZ / "data" / "planificacion.js"
 SALIDA = RAIZ / "data" / "cifrado.js"
 ITER = 600_000
 
@@ -49,9 +49,6 @@ def main():
     if actores is None:
         sys.exit(f"No existe {ACTORES}. Primero ejecuta procesamiento/procesar_actores.py.")
     part = leer_js(PART, "PARTICIPACION") or {"generado": None, "instancias": []}
-    plan = leer_js(PLAN, "PLANIFICACION")
-    if plan is None:
-        sys.exit(f"No existe {PLAN}. Primero ejecuta procesamiento/procesar_planificacion.py.")
 
     clave = os.environ.get("VISOR_CLAVE")
     if not clave:
@@ -65,7 +62,7 @@ def main():
 
     sal, iv = os.urandom(16), os.urandom(12)
     llave = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=sal, iterations=ITER).derive(clave.encode("utf-8"))
-    datos = json.dumps({"actores": actores, "participacion": part, "planificacion": plan}, ensure_ascii=False).encode("utf-8")
+    datos = json.dumps({"actores": actores, "participacion": part}, ensure_ascii=False).encode("utf-8")
     cifrado = AESGCM(llave).encrypt(iv, datos, None)
     b = lambda x: base64.b64encode(x).decode("ascii")
     salida = {"v": 1, "generado": date.today().isoformat(), "kdf": "PBKDF2-SHA256", "iter": ITER,
@@ -73,8 +70,7 @@ def main():
     SALIDA.write_text("// Datos cifrados de las etapas 3, 4 y 5 (los genera procesamiento/cifrar_datos.py)\n"
                       "window.DATOS_CIFRADOS = " + json.dumps(salida) + ";\n", encoding="utf-8")
     print(f"Escrito {SALIDA} ({len(actores.get('actores', []))} actores, "
-          f"{len(part.get('instancias', []))} instancias de participación, "
-          f"{len(plan.get('iniciativas', []))} iniciativas de planificación)")
+          f"{len(part.get('instancias', []))} instancias de participación)")
 
 
 if __name__ == "__main__":

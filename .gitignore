@@ -12,6 +12,5 @@ _test*.html
 # Lo que se publica es data/cifrado.js (procesamiento/cifrar_datos.py).
 data/actores.js
 data/participacion.js
-data/planificacion.js
 planificacion/planificacion_comunal.xlsx
 actores/*.xlsx

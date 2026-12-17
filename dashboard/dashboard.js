@@ -4,7 +4,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const e = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const P = window.PLANIFICACION || {}, A = window.ACTORES || {}, PART = () => window.PARTICIPACION || {};
+  const P = window.PLANIFICACION || {}, AA = () => window.ACTORES || {}, PART = () => window.PARTICIPACION || {};
   const ETAPAS = [["abrirPlan", "plan", "#8a5a00"], ["abrirMetodo", "act", "#3b3486"], ["abrirPart", "part", "#0f766e"]];
 
   // ---------- Colores (los mismos de cada etapa)
@@ -241,7 +241,7 @@
     dash.innerHTML = `<div class="ambito" role="group" aria-label="Ámbito del análisis">
         <button data-amb="region" aria-pressed="${reg}">Región Metropolitana</button>
         <button data-amb="sistema" aria-pressed="${!reg}">${e(nomSis())}</button></div>
-      <h1>Planificación comunal · ${reg ? "Región Metropolitana" : e(nomSis())}</h1>
+      <h1>Análisis Planificación Comunal · ${reg ? "Región Metropolitana" : e(nomSis())}</h1>
       <p class="sub">${reg ? "Análisis transversal: todas las comunas revisadas, independiente del sistema. La columna «Sistemas que la cruzan» se calcula con las capas del visor, así que sirve para ampliar el análisis a cualquier comuna."
         : "Qué dicen los PIIMEP y PLADECO de las comunas que cruza el sistema, y cuánto se alinean con la ciclovía."}</p>
       <div class="barra">${selComunas(comunas)}${sel("instr", "Instrumento", ["PIIMEP", "PLADECO"])}${sel("rel", "Relación", Object.keys(REL))}</div>
@@ -298,6 +298,7 @@
   // ---------- Etapa 4: actores clave y conflictos
   function renderAct() {
     const cods = sisCods();
+    const A = AA();
     const acts = (A.actores || []).filter(a => cods.includes(a.sistema));
     const confs = (A.conflictos || []).filter(c => cods.includes(c.sistema));
     const ids = new Set(acts.map(a => a.id));

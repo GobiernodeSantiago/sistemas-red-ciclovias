@@ -1,4 +1,5 @@
-// Candado de las etapas 3 (planificación comunal), 4 (actores clave y conflictos) y 5 (participación).
+// Candado de las etapas 4 (actores clave y conflictos) y 5 (participación).
+// La etapa 3 (Análisis Planificación Comunal) es abierta: se carga siempre, sin clave, desde data/planificacion.js.
 // En el sitio publicado esos datos sólo existen cifrados (data/cifrado.js, AES-GCM 256 con clave derivada por
 // PBKDF2-SHA256). El visor pide la clave, descifra en el navegador y recién ahí carga las dos etapas.
 // En el computador del equipo, si existen data/actores.js, data/participacion.js y data/planificacion.js sin cifrar (no se suben a GitHub),
@@ -8,10 +9,16 @@
   const cargar = src => new Promise((ok, mal) => {
     const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = mal; document.body.appendChild(s);
   });
+  // Etapa 3 abierta + panel de análisis; las etapas 4 y 5 se agregan al abrir con la clave
+  const publicas = (async () => {
+    if (window.PLANIFICACION) await cargar("planificacion/planificacion.js");
+    await cargar("etapas/sin_factibilidad.js");   // etapas 3 a 5 sin colores ni datos de factibilidad
+    await cargar("dashboard/dashboard.js");       // etapas 3 a 5 como panel de análisis, con el mapa chico al costado
+  })();
   const cargarEtapas = async () => {
-    await cargar("actores/actores.js"); await cargar("participacion/participacion.js"); await cargar("planificacion/planificacion.js");
-    await cargar("etapas/sin_factibilidad.js");
-    await cargar("dashboard/dashboard.js");   // etapas 3 a 5 como panel de análisis, con el mapa chico al costado   // etapas 3 a 5 sin colores ni datos de factibilidad
+    await publicas;
+    await cargar("actores/actores.js"); await cargar("participacion/participacion.js");
+    document.dispatchEvent(new Event("etapasPrivadas"));
   };
 
   const D = window.DATOS_CIFRADOS;
@@ -38,11 +45,6 @@
   const b4 = $("abrirMetodo");
   b4.querySelector("b").insertAdjacentHTML("afterend", `<span class="candado" title="Requiere clave">🔒</span>`);
   b4.title = "Etapa 4: requiere la clave del equipo";
-  const b3 = document.createElement("button");
-  b3.type = "button"; b3.className = "btnMetodo btnPlan"; b3.id = "abrirPlanBloq";
-  b3.title = "Etapa 3: requiere la clave del equipo";
-  b3.innerHTML = `<span class="n">3</span><span><b>Planificación comunal</b><span class="candado">🔒</span></span><small>Requiere clave</small>`;
-  b4.before(b3);
   const b5 = document.createElement("button");
   b5.type = "button"; b5.className = "btnMetodo btnPart"; b5.id = "abrirPartBloq";
   b5.title = "Etapa 5: requiere la clave del equipo";
@@ -53,7 +55,7 @@
   <dialog id="dlgClave" aria-labelledby="dlgClaveT">
     <form method="dialog" id="frmClave">
       <h3 id="dlgClaveT">Etapas de uso interno</h3>
-      <p>Planificación comunal, actores clave, conflictos y participación son de uso interno del equipo de la Red Metropolitana de Ciclovías. Ingresa la clave del equipo.</p>
+      <p>Actores clave, conflictos y participación son de uso interno del equipo de la Red Metropolitana de Ciclovías. Ingresa la clave del equipo.</p>
       <input type="password" id="inClave" autocomplete="current-password" aria-label="Clave del equipo" required>
       <label class="rec"><input type="checkbox" id="recClave" checked> Recordar mientras esta pestaña esté abierta</label>
       <div class="err" id="errClave" role="alert"></div>
@@ -77,10 +79,9 @@
     const d = await descifrar(clave);           // lanza error si la clave no es correcta
     window.ACTORES = d.actores;
     window.PARTICIPACION = d.participacion || { generado: null, instancias: [] };
-    if (d.planificacion) window.PLANIFICACION = d.planificacion;
     abierto = true;
     b4.onclick = null; b4.querySelector(".candado")?.remove(); b4.title = "";
-    b5.remove(); b3.remove();
+    b5.remove();
     await cargarEtapas();
   }
   function pedir(cual) {
@@ -89,7 +90,6 @@
   }
   b4.onclick = () => pedir("abrirMetodo");
   b5.onclick = () => pedir("abrirPart");
-  b3.onclick = () => pedir("abrirPlan");
   $("cancClave").onclick = () => dlg.close();
   $("verMetodoBloq").onclick = e => { e.preventDefault(); dlg.close(); $("dlgMetodo").showModal(); };
   $("frmClave").addEventListener("submit", async e => {

@@ -125,7 +125,7 @@
   const btn = document.createElement("button");
   btn.type = "button"; btn.className = "btnMetodo btnPlan"; btn.id = "abrirPlan"; btn.setAttribute("aria-pressed", "false");
   btn.title = "Iniciativas de PIIMEP y PLADECO comunales y su relación con los tramos del sistema";
-  btn.innerHTML = `<span class="n">3</span><span><b>Planificación comunal</b></span><small>PIIMEP · PLADECO</small>`;
+  btn.innerHTML = `<span class="n">3</span><span><b>Análisis Planificación Comunal</b></span><small>PIIMEP · PLADECO</small>`;
   $("abrirMetodo").before(btn);
   const panel = document.createElement("div");
   panel.id = "vistaPlan"; panel.hidden = true;
@@ -200,7 +200,7 @@
     const nVig = coms.filter(c => estadoDe(c.piimep) === "Vigente").length;
     const nCoin = lista.filter(i => i.relacion === "Coincide").length;
     panel.innerHTML = `<h2>${d.partes ? "" : "Sistema "}${esc_(d.nombre)}</h2>
-      <p class="aviso">Etapa 3: planificación comunal. Iniciativas de PIIMEP y PLADECO que tocan el sistema. Lo marcado
+      <p class="aviso">Etapa 3: análisis de planificación comunal. Iniciativas de PIIMEP y PLADECO que tocan el sistema. Lo marcado
         «Por verificar» se extrajo de documentos públicos y falta revisarlo en el original.</p>
       <div class="kpis">
         <div class="kpi"><b>${nVig} de ${coms.length}</b><span>comunas con PIIMEP vigente</span></div>
