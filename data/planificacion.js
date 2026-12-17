@@ -39,7 +39,7 @@ window.PLANIFICACION = {
    "pladeco": "Vigente 2022-2028",
    "pladeco_enlace": "https://www.nunoa.cl/app/uploads/2025/07/Plan-de-Desarrollo-Comunal-de-Nunoa-2022-2028-1.pdf",
    "proximo": "Verificar prioridades de las iniciativas cargadas en la memoria 2025",
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-17"
   },
   {
    "comuna": "San Miguel",
@@ -89,7 +89,7 @@ window.PLANIFICACION = {
    "piimep_cartera": "No encontrada en línea",
    "pladeco": "2023-2028 (4 tomos, nov. 2024)",
    "pladeco_enlace": "https://www.independencia.cl/wp-content/uploads/2025/03/Tomo-3-PLADECO-INDEPENDENCIA-revision-final-V-12.11.2024.pdf",
-   "proximo": "Pedir cartera PIIMEP a SECPLA",
+   "proximo": "Pedir cartera PIIMEP a SECPLA. El enlace al tomo 3 del PLADECO ya no funciona (página no encontrada): pedir el documento o el enlace nuevo",
    "revisado": "2026-12-15"
   },
   {
@@ -114,7 +114,7 @@ window.PLANIFICACION = {
    "pladeco": "2020-2026; incluye estudio de PIIMEP (IDI 90) y plan de paseos peatonales (IDI 96)",
    "pladeco_enlace": "https://www.munimacul.cl/transparencia/documentos/pladeco/2020_2026/Informe_Final_PLADECO2020_2026.pdf",
    "proximo": "Preguntar a SECPLA por PIIMEP y por la actualización del PLADECO",
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-17"
   },
   {
    "comuna": "La Florida",
@@ -136,7 +136,7 @@ window.PLANIFICACION = {
    "pladeco": "Vigente 2025-2030",
    "pladeco_enlace": "https://www.municipalidadelbosque.cl/wp-content/uploads/2026/07/PLADECO-2025-2030-FINAL-1.pdf",
    "proximo": "Revisar secciones 4.3.3 (espacio público) y 5.3 (vialidad) del PLADECO",
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-17"
   },
   {
    "comuna": "La Cisterna",
@@ -169,7 +169,7 @@ window.PLANIFICACION = {
    "pladeco": "2019-2024 (vencido); actualización por confirmar",
    "pladeco_enlace": "https://huechuraba.cl/files/get/299",
    "proximo": "Preguntar a SECPLA",
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-17"
   },
   {
    "comuna": "Recoleta",
@@ -912,6 +912,75 @@ window.PLANIFICACION = {
    "enlace": "https://transparencia.mpuentealto.cl/doctos/1683840749.pdf",
    "verificacion": "Por verificar",
    "pagina": "297, 41"
+  },
+  {
+   "id": "PC-VM-027",
+   "comuna": "Ñuñoa",
+   "sistema": "VM",
+   "instrumento": "PLADECO",
+   "nombre": "Plan de ampliación de la red de ciclovías y su conexión intercomunal",
+   "tipo": "Plan o programa",
+   "calle": "Toda la comuna",
+   "estado": "Plan de acción, iniciativa 180 (Dirección de Tránsito), 2023-2028",
+   "prioridad": "3ª más votada en la consulta",
+   "relacion": "Complementa",
+   "segun_documento": "Plan de ampliación de la red de ciclovías de la comuna y su conexión intercomunal; también plan de mantención de ciclovías existentes (iniciativa 181)",
+   "comentario": "Oportunidad de que la conexión intercomunal se haga por los ejes del sistema Vicuña Mackenna",
+   "fuente": "PLADECO Ñuñoa 2022-2028",
+   "enlace": "https://www.nunoa.cl/app/uploads/2025/07/Plan-de-Desarrollo-Comunal-de-Nunoa-2022-2028-1.pdf",
+   "verificacion": "Por verificar",
+   "pagina": "339, 441"
+  },
+  {
+   "id": "PC-VM-028",
+   "comuna": "Macul",
+   "sistema": "VM",
+   "instrumento": "PLADECO",
+   "nombre": "Elaboración del plan maestro de ciclovías",
+   "tipo": "Estudio",
+   "calle": "Toda la comuna",
+   "estado": "Iniciativa de inversión 124 (FNDR, SECPLA)",
+   "relacion": "Complementa",
+   "segun_documento": "Plan maestro de ciclovías en concordancia con el plan metropolitano de SECTRA, priorizando tramos de movilidad intracomunal",
+   "comentario": "Proponer que el plan maestro incorpore el sistema Vicuña Mackenna",
+   "fuente": "PLADECO Macul 2020-2026",
+   "enlace": "https://www.munimacul.cl/transparencia/documentos/pladeco/2020_2026/Informe_Final_PLADECO2020_2026.pdf",
+   "verificacion": "Por verificar",
+   "pagina": "33, 76"
+  },
+  {
+   "id": "PC-NS-014",
+   "comuna": "Huechuraba",
+   "sistema": "NS",
+   "instrumento": "PLADECO",
+   "nombre": "Diseño e implementación del plan maestro de ciclovías",
+   "tipo": "Plan o programa",
+   "calle": "Toda la comuna",
+   "estado": "Plan de acción, línea 1.3, iniciativa 9 (SECPLAN, DOM)",
+   "relacion": "Complementa",
+   "segun_documento": "Plan maestro de ciclovías con conectividad externa e interna. El diagnóstico indica que Av. Pedro Fontova no tiene ciclovías",
+   "comentario": "Revisar si el mapa del plan maestro (p. 75) incluye Pedro Fontova; PLADECO vencido, confirmar vigencia del plan",
+   "fuente": "PLADECO Huechuraba 2019-2024",
+   "enlace": "https://huechuraba.cl/files/get/299",
+   "verificacion": "Por verificar",
+   "pagina": "392, 75, 71"
+  },
+  {
+   "id": "PC-NS-015",
+   "comuna": "El Bosque",
+   "sistema": "NS",
+   "instrumento": "PLADECO",
+   "nombre": "Nuevos proyectos para una red de ciclovías comunal",
+   "tipo": "Plan o programa",
+   "calle": "Toda la comuna (ciclovías actuales: Padre Hurtado, Lo Martínez, Lo Blanco)",
+   "estado": "Lineamiento de movilidad, sin cartera detallada",
+   "relacion": "Complementa",
+   "segun_documento": "Las ciclovías existentes no cumplen la norma; se anuncian nuevos proyectos para configurar una red que conecte la comuna con la ciudad",
+   "comentario": "Lo Blanco conecta con Gran Avenida: proponer que la red comunal se articule con el sistema Norte Sur",
+   "fuente": "PLADECO El Bosque 2025-2030",
+   "enlace": "https://www.municipalidadelbosque.cl/wp-content/uploads/2026/07/PLADECO-2025-2030-FINAL-1.pdf",
+   "verificacion": "Por verificar",
+   "pagina": "150, 147"
   }
  ],
  "matriz": [
@@ -955,16 +1024,16 @@ window.PLANIFICACION = {
    "piimep_ciclovias": "Sí",
    "piimep_eje": "Parcial",
    "pladeco_vigente": "Sí",
-   "pladeco_lineamiento": "Parcial",
-   "pladeco_eje": "Sin información",
+   "pladeco_lineamiento": "Sí",
+   "pladeco_eje": "Parcial",
    "puntaje": 75,
    "alineamiento": "Alto",
    "lectura": "El PIIMEP tenía ciclovías en Grecia, Duble Almeyda y San Eugenio, pero la actualización 2025 las retiró (costo, viabilidad, mitigación privada). Mantiene cruces seguros en esos ejes. El PLADECO 2022-2028 incluye una política de movilidad sustentable.",
    "gestion": "Oportunidad directa: ofrecer financiamiento GORE para Grecia y coordinar diseño de San Eugenio con la mitigación privada.",
    "lectura_piimep": "Tenía ciclovías en Grecia, Duble Almeyda y San Eugenio, pero la actualización 2025 las retiró (costo, viabilidad, mitigación privada). Mantiene cruces seguros en esos ejes.",
-   "lectura_pladeco": "PLADECO 2022-2028 con una política de movilidad sustentable.",
+   "lectura_pladeco": "PLADECO 2022-2028: el plan de acción incluye un plan de ampliación de la red de ciclovías y su conexión intercomunal, y un plan de mantención de ciclovías (p. 339). En la consulta ciudadana, la ampliación de ciclovías fue la 3ª iniciativa más votada (p. 441). La participación pide mejorar la ciclovía de Duble Almeyda (p. 383). Política de Movilidad Sustentable en elaboración (p. 187).",
    "pagina_piimep": "9, 10",
-   "pagina_pladeco": "187"
+   "pagina_pladeco": "339, 441, 383, 187"
   },
   {
    "comuna": "San Miguel",
@@ -1053,15 +1122,15 @@ window.PLANIFICACION = {
    "piimep_ciclovias": "No encontrado",
    "piimep_eje": "No encontrado",
    "pladeco_vigente": "Parcial",
-   "pladeco_lineamiento": "Parcial",
+   "pladeco_lineamiento": "Sí",
    "pladeco_eje": "No",
-   "puntaje": 12,
+   "puntaje": 19,
    "alineamiento": "Bajo",
    "lectura": "Sin PIIMEP. El PLADECO 2020-2026 (vence) incluye un estudio para hacer el PIIMEP y un plan de paseos peatonales; Vicuña Mackenna aparece solo como eje de Metro.",
    "gestion": "Acompañar la elaboración del PIIMEP para que incluya Vicuña Mackenna.",
    "lectura_piimep": "Sin PIIMEP.",
-   "lectura_pladeco": "PLADECO 2020-2026 (por vencer): estudio para elaborar el PIIMEP y plan de paseos peatonales. Vicuña Mackenna aparece solo como eje de Metro.",
-   "pagina_pladeco": "30"
+   "lectura_pladeco": "PLADECO 2020-2026 (por vencer): plan maestro de ciclovías (IDI 124) alineado con el plan metropolitano de SECTRA, priorizando tramos de movilidad intracomunal (pp. 33-34 y 76), y política de uso de la bicicleta (p. 19). Vicuña Mackenna aparece solo como eje de Metro.",
+   "pagina_pladeco": "33, 76, 19"
   },
   {
    "comuna": "La Florida",
@@ -1086,15 +1155,15 @@ window.PLANIFICACION = {
    "piimep_ciclovias": "No encontrado",
    "piimep_eje": "No encontrado",
    "pladeco_vigente": "Sí",
-   "pladeco_lineamiento": "Parcial",
-   "pladeco_eje": "Sin información",
+   "pladeco_lineamiento": "Sí",
+   "pladeco_eje": "No",
    "puntaje": 25,
    "alineamiento": "Bajo",
    "lectura": "Sin PIIMEP. PLADECO 2025-2030 plantea una movilidad centrada en el peatón, sin ciclovías explícitas en lo revisado.",
    "gestion": "Revisar secciones 4.3.3 y 5.3 del PLADECO; consultar por PIIMEP.",
    "lectura_piimep": "Sin PIIMEP.",
-   "lectura_pladeco": "PLADECO 2025-2030: movilidad centrada en el peatón, sin ciclovías explícitas en lo revisado.",
-   "pagina_pladeco": "39"
+   "lectura_pladeco": "PLADECO 2025-2030: no hay ciclovías conforme a norma; tres tramos en acera de bajo estándar (Padre Hurtado, Lo Martínez y Lo Blanco) (p. 147). Anuncia nuevos proyectos para una red de ciclovías que conecte la comuna (p. 150) y la participación pide un plan comunal con ciclovías y cruces seguros (p. 443). Gran Avenida no aparece asociada a ciclovías.",
+   "pagina_pladeco": "147, 150, 443"
   },
   {
    "comuna": "La Cisterna",
@@ -1110,8 +1179,8 @@ window.PLANIFICACION = {
    "lectura": "PLADECO 2019-2025 (vencido) con proyecto de ciclovías que nombra Gran Avenida (prioridad normal) y proyecto de vialidad inclusiva en Gran Avenida entre Lo Ovalle y Vespucio. Vecinos piden red de ciclovías. Hay PLADECO nuevo recién aprobado sin revisar.",
    "gestion": "Revisar el PLADECO nuevo y preguntar a SECPLA por el avance de la vialidad inclusiva en Gran Avenida para coordinar el diseño.",
    "lectura_piimep": "No encontrado.",
-   "lectura_pladeco": "PLADECO 2019-2025 (vencido): proyecto de ciclovías que nombra Gran Avenida y vialidad inclusiva en Gran Avenida entre Lo Ovalle y Vespucio. Vecinos piden red de ciclovías. Hay un PLADECO nuevo sin revisar.",
-   "pagina_pladeco": "327, 340"
+   "lectura_pladeco": "PLADECO 2019-2025 (vencido): proyecto de ciclovías que nombra Gran Avenida y vialidad inclusiva en Gran Avenida entre Lo Ovalle y Vespucio. Vecinos piden red de ciclovías y más ciclovías «además de la Gran Avenida» (p. 261). Hay un PLADECO nuevo sin revisar.",
+   "pagina_pladeco": "327, 340, 261"
   },
   {
    "comuna": "Conchalí",
@@ -1136,15 +1205,15 @@ window.PLANIFICACION = {
    "piimep_ciclovias": "No encontrado",
    "piimep_eje": "No encontrado",
    "pladeco_vigente": "No",
-   "pladeco_lineamiento": "Sin información",
-   "pladeco_eje": "Sin información",
-   "puntaje": 0,
+   "pladeco_lineamiento": "Sí",
+   "pladeco_eje": "Parcial",
+   "puntaje": 25,
    "alineamiento": "Bajo",
    "lectura": "Sin PIIMEP. PLADECO 2019-2024 vencido.",
    "gestion": "Consultar por actualización del PLADECO y por PIIMEP.",
    "lectura_piimep": "Sin PIIMEP.",
-   "lectura_pladeco": "PLADECO 2019-2024 vencido.",
-   "pagina_pladeco": "1"
+   "lectura_pladeco": "PLADECO 2019-2024 (vencido): plan de diseño e implementación de un plan maestro de ciclovías con conectividad externa e interna (p. 392), con mapa del plan maestro (p. 75). Señala que Av. Pedro Fontova no tiene ciclovías (p. 71).",
+   "pagina_pladeco": "392, 75, 71"
   },
   {
    "comuna": "Recoleta",
