@@ -151,7 +151,8 @@
   function datos() {
     const d = detActual(), cods = d ? subsDe(d).map(s => s.cod) : [];
     const est = {};
-    instr.filter(c => cods.some(k => deSis(c, k))).forEach(c => est[norm(c.comuna)] = estadoDe(c.piimep));
+    const region = (localStorage.getItem("planAmbito") || "region") !== "sistema";   // modo Región: todas las comunas revisadas
+    instr.filter(c => region || cods.some(k => deSis(c, k))).forEach(c => est[norm(c.comuna)] = estadoDe(c.piimep));
     const com = (REF.comunas?.features || []).filter(f => est[norm(f.properties.COMUNA)])
       .map(f => ({ ...f, properties: { comuna: f.properties.COMUNA, estado: est[norm(f.properties.COMUNA)] } }));
     const lin = inis.filter(i => cods.includes(i.sistema)).flatMap(i => i._tramos.map(t => ({ type: "Feature", geometry: t.geometry,
@@ -175,6 +176,7 @@
     actualizarMapa();
   }
   let orig = null;
+  window.addEventListener("planAmbito", () => actualizarMapa());
   function actualizarMapa() {
     if (!map.getLayer("plan-com")) return;
     const d = detActual(), on = activo && !!d;

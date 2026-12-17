@@ -287,7 +287,8 @@
           : `<p class="vacio">No hay iniciativas con estos filtros.</p>`}</div>`;
     enlazarFiltros();
     dash.querySelectorAll("button[data-amb]").forEach(b => b.onclick = () => {
-      ambito = b.dataset.amb; localStorage.setItem("planAmbito", ambito); filtro.comuna = ""; filtro.sel = null; actualizar(); });
+      ambito = b.dataset.amb; localStorage.setItem("planAmbito", ambito); filtro.comuna = ""; filtro.sel = null; actualizar();
+      window.dispatchEvent(new Event("planAmbito")); });
     dash.querySelectorAll("tr[data-c]").forEach(tr => tr.onclick = () => {
       filtro.sel = filtro.sel === tr.dataset.c ? null : tr.dataset.c; actualizar();
       const f = map.getSource("plan-com")?._data?.features?.filter(x => x.properties.comuna === filtro.sel);
