@@ -351,5 +351,5 @@
     actualizarMapa();
   };
 
-  if (map.loaded() && map.getLayer("det-tramos")) crearCapas(); else map.on("load", crearCapas);
+  (function esperar() { if (map.getLayer("det-tramos")) crearCapas(); else setTimeout(esperar, 200); })();   // el mapa puede seguir cargando teselas aunque sus capas ya existan
 })();

@@ -510,6 +510,6 @@
   }
   window.addEventListener("etapa", e => { if (e.detail !== 3 && modo) activarModo(false); });
 
-  if (map.loaded() && map.getLayer("det-conf")) crearCapas(); else map.on("load", crearCapas);
+  (function esperar() { if (map.getLayer("det-conf")) crearCapas(); else setTimeout(esperar, 200); })();
   const d0 = detActual(); if (d0) { leyendaSis(d0); renderSis(d0); }
 })();

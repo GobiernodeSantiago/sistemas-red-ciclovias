@@ -104,7 +104,7 @@
     <b>Iniciativas · relación con la ciclovía</b>
     ${[["Coincide", "#1f4e9c"], ["Complementa", "#2a9bb3"], ["Compite", "#d1495b"], ["Por definir", "#c9c4b5"]].map(([t, c]) =>
       `<div><i class="ln" style="background:${c}"></i>${t}</div>`).join("")}
-    <div class="nota">Tramos del sistema en gris. Solo se pintan las comunas revisadas.</div>`;
+    <div class="nota">Solo se pintan las comunas revisadas.</div>`;
   $("mapWrap").appendChild(leyPlan);
   btnMapa.id = "dashMapaBtn"; btnMapa.type = "button"; btnMapa.textContent = "Agrandar mapa";
   $("mapWrap").appendChild(btnMapa);

@@ -55,5 +55,5 @@
   ["aplicarVista", "renderSis", "leyendaSis", "ponerBase"].forEach(tras);
   window.addEventListener("etapa", () => setTimeout(aplicar, 0));
   document.addEventListener("click", e => { if (e.target.closest("#" + BOTONES.join(",#"))) setTimeout(aplicar, 0); });
-  if (map.loaded()) aplicar(); else map.on("load", aplicar);
+  (function esperar() { if (map.getLayer("det-tramos")) aplicar(); else setTimeout(esperar, 200); })();
 })();
