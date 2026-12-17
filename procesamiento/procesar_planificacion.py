@@ -39,7 +39,8 @@ COLS = {
                "PIIMEP con iniciativa en el eje del sistema": "piimep_eje", "PLADECO vigente": "pladeco_vigente",
                "PLADECO con lineamiento de ciclovías o movilidad activa": "pladeco_lineamiento",
                "PLADECO menciona el eje del sistema": "pladeco_eje", "Puntaje (%)": "puntaje",
-               "Alineamiento": "alineamiento", "Lectura": "lectura", "Gestión sugerida": "gestion"},
+               "Alineamiento": "alineamiento", "Lectura": "lectura", "Gestión sugerida": "gestion",
+               "Lectura PIIMEP": "lectura_piimep", "Lectura PLADECO": "lectura_pladeco"},
 }
 
 

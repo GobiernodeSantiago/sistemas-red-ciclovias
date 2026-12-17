@@ -33,7 +33,7 @@
     color: var(--ink-2); padding: 10px 12px 6px; background: var(--surface); }
   #app.dash #panelDer { display: none; }
   #app.dash #factLey, #app.dash #cmpPanel { display: none !important; }
-  #app.dash.mapaGrande { --mapaDash: 55%; }
+  #app.dash.mapaGrande { --mapaDash: 55% !important; }
   #dashMapaBtn { position: absolute; top: 4px; right: 8px; z-index: 5; font: inherit; font-size: 11px; border: 1px solid var(--line);
     background: #fff; border-radius: 6px; padding: 3px 8px; cursor: pointer; color: var(--ink-2); }
   #app:not(.dash) #dashMapaBtn { display: none; }
@@ -53,6 +53,11 @@
   #dash td { border-bottom: 1px solid #f0efea; padding: 6px; vertical-align: top; }
   #dash tr.clic { cursor: pointer; } #dash tr.clic:hover td { background: #faf9f5; } #dash tr.sel td { background: #f3f0e6; }
   #dash td small { display: block; color: var(--ink-2); font-size: 11px; }
+  #dash .caja { overflow-x: auto; }
+  #dash .mtz { min-width: 760px; }
+  #dash .mtz th.grupo { text-align: center; color: var(--ink); font-size: 12px; border-bottom: 2px solid var(--c, #8a5a00); }
+  #dash .mtz td.lect { width: 34%; font-size: 12px; }
+  #dash .mtz td:nth-child(5), #dash .mtz th:nth-child(5) { border-right: 1px solid var(--line); }
   #dash .chip { display: inline-block; width: 22px; height: 14px; border-radius: 3px; vertical-align: middle; }
   #dash .niv { display: inline-block; color: #fff; border-radius: 10px; padding: 1px 8px; font-size: 11px; white-space: nowrap; }
   #dash .pt { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
@@ -81,6 +86,54 @@
     btnMapa.textContent = g ? "Achicar mapa" : "Agrandar mapa";
     setTimeout(() => map.resize(), 50);
   };
+
+  // ---------- Bordes arrastrables: ancho del mapa (borde izquierdo del mapa) y del panel de resumen (borde derecho)
+  const css2 = document.createElement("style");
+  css2.textContent = `
+  .tirador { position: absolute; top: 0; bottom: 0; width: 8px; cursor: col-resize; z-index: 20; display: none; }
+  .tirador::after { content: ""; position: absolute; top: 50%; left: 2px; width: 4px; height: 40px; margin-top: -20px;
+    border-radius: 2px; background: #c9c7c0; }
+  .tirador:hover::after, .tirador.activo::after { background: var(--c, #8a5a00); }
+  #app.dash .tirador { display: block; }
+  #app.dash #mapWrap { position: relative; }
+  #app.dash #centro { position: relative; }
+  #app.dash #panel { width: var(--panelDash, 360px); }
+  body.arrastrando, body.arrastrando * { cursor: col-resize !important; user-select: none !important; }`;
+  document.head.appendChild(css2);
+  const guardado = JSON.parse(localStorage.getItem("dashAnchos") || "{}");
+  if (guardado.mapa) $("app").style.setProperty("--mapaDash", guardado.mapa + "px");
+  if (guardado.panel) $("app").style.setProperty("--panelDash", guardado.panel + "px");
+  function tirador(contenedor, lado, aplicar) {
+    const t = document.createElement("div");
+    t.className = "tirador"; t.title = "Arrastra para cambiar el ancho · doble clic para volver al tamaño original";
+    t.style[lado] = "-4px";
+    contenedor.appendChild(t);
+    t.addEventListener("pointerdown", ev => {
+      ev.preventDefault(); t.setPointerCapture(ev.pointerId); t.classList.add("activo"); document.body.classList.add("arrastrando");
+      const mover = m => { aplicar(m.clientX); map.resize(); };
+      const soltar = () => {
+        t.removeEventListener("pointermove", mover); t.classList.remove("activo"); document.body.classList.remove("arrastrando");
+        localStorage.setItem("dashAnchos", JSON.stringify(guardado)); map.resize();
+      };
+      t.addEventListener("pointermove", mover);
+      t.addEventListener("pointerup", soltar, { once: true });
+    });
+    t.addEventListener("dblclick", () => aplicar(null));
+  }
+  tirador($("mapWrap"), "left", x => {
+    $("app").classList.remove("mapaGrande"); btnMapa.textContent = "Agrandar mapa";
+    if (x == null) { delete guardado.mapa; $("app").style.removeProperty("--mapaDash"); }
+    else {
+      const w = Math.round(Math.min(Math.max(window.innerWidth - x, 220), window.innerWidth - $("panel").offsetWidth - 320));
+      guardado.mapa = w; $("app").style.setProperty("--mapaDash", w + "px");
+    }
+    localStorage.setItem("dashAnchos", JSON.stringify(guardado)); setTimeout(() => map.resize(), 30);
+  });
+  tirador($("centro"), "left", x => {
+    if (x == null) { delete guardado.panel; $("app").style.removeProperty("--panelDash"); }
+    else { const w = Math.round(Math.min(Math.max(x - $("panel").getBoundingClientRect().left, 240), 640)); guardado.panel = w; $("app").style.setProperty("--panelDash", w + "px"); }
+    localStorage.setItem("dashAnchos", JSON.stringify(guardado)); setTimeout(() => map.resize(), 30);
+  });
 
   // ---------- Estado
   const etapa = () => (ETAPAS.find(([id]) => $(id)?.getAttribute("aria-pressed") === "true") || [])[1] || null;
@@ -150,11 +203,15 @@
         <div class="tj"><b>${sinInfo}</b><span>comunas sin información suficiente</span></div>
       </div>
       <div class="caja"><h2>Matriz de alineamiento</h2>
-        <table><thead><tr><th>Comuna</th>${CRIT.map(c => `<th title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Nivel</th><th>Lectura</th></tr></thead><tbody>
-        ${matF.map(m => `<tr class="clic${filtro.sel === m.comuna ? " sel" : ""}" data-c="${e(m.comuna)}"><td><b>${e(m.comuna)}</b></td>
-          ${CRIT.map(c => `<td><span class="chip" title="${e(c[2])}: ${e(m[c[0]])}" style="background:${VAL[m[c[0]]] || "#e2e2e2"}"></span></td>`).join("")}
-          <td><span class="niv" style="background:${NIVEL[m.alineamiento] || "#9e9e9e"}">${e(m.alineamiento)}${m.alineamiento !== "Sin información suficiente" && m.puntaje != null ? " " + m.puntaje + "%" : ""}</span></td>
-          <td>${e(m.lectura)}</td></tr>`).join("")}</tbody></table>
+        <table class="mtz"><thead>
+          <tr><th></th><th colspan="4" class="grupo">PIIMEP</th><th colspan="4" class="grupo">PLADECO</th><th></th></tr>
+          <tr><th>Comuna</th>${CRIT.slice(0, 3).map(c => `<th title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Qué dice el PIIMEP</th>
+          ${CRIT.slice(3).map(c => `<th class="sep0" title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Qué dice el PLADECO</th><th>Nivel</th></tr></thead><tbody>
+        ${matF.map(m => { const chips = cs => cs.map((c, k) => `<td${k === 0 && cs === CRIT.slice(3) ? "" : ""}><span class="chip" title="${e(c[2])}: ${e(m[c[0]])}" style="background:${VAL[m[c[0]]] || "#e2e2e2"}"></span></td>`).join("");
+          return `<tr class="clic${filtro.sel === m.comuna ? " sel" : ""}" data-c="${e(m.comuna)}"><td><b>${e(m.comuna)}</b></td>
+          ${chips(CRIT.slice(0, 3))}<td class="lect">${e(m.lectura_piimep || "—")}</td>
+          ${chips(CRIT.slice(3))}<td class="lect">${e(m.lectura_pladeco || (m.lectura_piimep ? "—" : m.lectura))}</td>
+          <td><span class="niv" style="background:${NIVEL[m.alineamiento] || "#9e9e9e"}">${e(m.alineamiento)}${m.alineamiento !== "Sin información suficiente" && m.puntaje != null ? " " + m.puntaje + "%" : ""}</span></td></tr>`; }).join("")}</tbody></table>
         <div class="ley">${CRIT.map(c => `<span><b>${c[1]}</b> ${e(c[2])}</span>`).join("")}</div>
         <div class="ley">${Object.entries(VAL).filter(([k]) => k !== "No encontrado").map(([k, c]) => `<span><i class="chip" style="width:12px;height:10px;background:${c}"></i> ${k}</span>`).join("")}</div>
         ${m0 ? `<div class="detalle"><b>${e(m0.comuna)}</b><br><b>Gestión sugerida:</b> ${e(m0.gestion)}
