@@ -28,7 +28,7 @@ COLS = {
                      "PIIMEP: enlace": "piimep_enlace", "PIIMEP: ¿cartera por calle disponible en línea?": "piimep_cartera",
                      "PLADECO: estado": "pladeco", "PLADECO: enlace": "pladeco_enlace", "Próximo paso": "proximo",
                      "Revisado": "revisado"},
-    "Iniciativas": {"ID": "id", "Comuna": "comuna", "Sistema": "sistema", "Instrumento": "instrumento",
+    "Iniciativas": {"ID": "id", "Comuna": "comuna", "Sistema": "sistema", "Instrumento": "instrumento", "Página (PDF)": "pagina",
                     "Código en el instrumento": "codigo", "Iniciativa": "nombre", "Tipo": "tipo", "Calle / tramo": "calle",
                     "Eje del sistema (visor)": "eje", "Desde tramo (visor)": "desde", "Hasta tramo (visor)": "hasta",
                     "Estado en el instrumento": "estado", "Prioridad / plazo": "prioridad",
@@ -40,7 +40,7 @@ COLS = {
                "PLADECO con lineamiento de ciclovías o movilidad activa": "pladeco_lineamiento",
                "PLADECO menciona el eje del sistema": "pladeco_eje", "Puntaje (%)": "puntaje",
                "Alineamiento": "alineamiento", "Lectura": "lectura", "Gestión sugerida": "gestion",
-               "Lectura PIIMEP": "lectura_piimep", "Lectura PLADECO": "lectura_pladeco"},
+               "Página PIIMEP (PDF)": "pagina_piimep", "Página PLADECO (PDF)": "pagina_pladeco", "Lectura PIIMEP": "lectura_piimep", "Lectura PLADECO": "lectura_pladeco"},
 }
 
 
@@ -67,12 +67,54 @@ def hoja(wb, nombre):
     return out
 
 
+def cargar_js(ruta):
+    t = ruta.read_text(encoding="utf-8")
+    return json.loads(t[t.index("=") + 1:].strip().rstrip(";"))
+
+
+def cruces_por_comuna():
+    """Sistemas y ciclovías que cruzan cada comuna de la región, con km dentro de la comuna.
+    Se calcula con las capas del visor (data/capas.js y data/datos.js), así sirve para las 52 comunas."""
+    try:
+        from shapely.geometry import shape
+        import unicodedata
+    except ImportError:
+        print("Aviso: falta shapely; no se calculan los sistemas por comuna (pip install shapely)")
+        return {}
+    base = Path(__file__).resolve().parent.parent / "data"
+    capas, datos = cargar_js(base / "capas.js"), cargar_js(base / "datos.js")
+    lineas = []   # (nombre del sistema, geometría)
+    for f in datos["geo"]["sistemas"]["features"]:
+        lineas.append((f["properties"]["sistema"].replace("Sistema ", ""), shape(f["geometry"])))
+    conocidos = {n for n, _ in lineas}
+    for f in capas.get("fact_tramos", {}).get("features", []):
+        n = f["properties"].get("sistema") or ""
+        n = {"NS": "Norte Sur", "VM": "Vicuña Mackenna"}.get(n, n)
+        if n and n not in conocidos:
+            lineas.append((n, shape(f["geometry"])))
+    def nom(c):
+        c = unicodedata.normalize("NFD", c).encode("ascii", "ignore").decode().upper()
+        return c.strip()
+    out = {}
+    for f in capas["comunas"]["features"]:
+        pol = shape(f["geometry"])
+        km = {}
+        for n, g in lineas:
+            if g.intersects(pol):
+                largo = g.intersection(pol).length * 100   # grados -> km aprox. (como en el resto del visor)
+                if largo >= 0.05:
+                    km[n] = km.get(n, 0) + largo
+        out[nom(f["properties"]["COMUNA"])] = [{"sistema": n, "km": round(v, 1)} for n, v in sorted(km.items(), key=lambda x: -x[1])]
+    return out
+
+
 def main():
     ruta = Path(sys.argv[1]) if len(sys.argv) > 1 else (PLANILLA if PLANILLA.exists() else RESPALDO)
     wb = load_workbook(ruta, data_only=True)
     datos = {"fuente": ruta.name, "generado": date.today().isoformat(),
              "instrumentos": hoja(wb, "Instrumentos"), "iniciativas": hoja(wb, "Iniciativas"),
              "matriz": [m for m in hoja(wb, "Matriz") if m.get("comuna") and m.get("alineamiento")]}
+    datos["cruces"] = cruces_por_comuna()
     for i in datos["iniciativas"]:
         if not i.get("relacion"):
             i["relacion"] = "Por definir"

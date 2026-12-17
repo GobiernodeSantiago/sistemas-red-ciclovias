@@ -54,6 +54,9 @@
   #dash tr.clic { cursor: pointer; } #dash tr.clic:hover td { background: #faf9f5; } #dash tr.sel td { background: #f3f0e6; }
   #dash td small { display: block; color: var(--ink-2); font-size: 11px; }
   #dash .caja { overflow: auto; resize: vertical; }
+  #dash td.cruza { min-width: 120px; }
+  #dash .sisch { display: inline-block; background: #efeadf; border-radius: 10px; padding: 1px 7px; margin: 0 3px 3px 0; font-size: 11px; white-space: nowrap; }
+  #dash .sisch small { display: inline; color: var(--ink-2); }
   #dash .caja.alto { max-height: none; }
   #dash .ambito { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 0 0 12px; }
   #dash .ambito button { font: inherit; font-size: 12px; padding: 6px 12px; border: 0; background: #fff; cursor: pointer; color: var(--ink-2); }
@@ -175,14 +178,31 @@
   // Si es un PDF y la fuente indica la página («p. 326»), abre en esa página.
   function docDe(i) {
     const ins = (P.instrumentos || []).find(c => c.comuna === i.comuna) || {};
-    let u = i.enlace || (i.instrumento === "PIIMEP" ? ins.piimep_enlace : ins.pladeco_enlace) || "";
+    const u = i.enlace || (i.instrumento === "PIIMEP" ? ins.piimep_enlace : ins.pladeco_enlace) || "";
     if (!/^https:\/\//.test(u)) return "";
-    const pg = (String(i.fuente || "").match(/pp?\. ?(\d+)/) || [])[1];
-    if (pg && /\.pdf($|\?)/i.test(u) && !u.includes("#")) u += "#page=" + pg;
-    return ` <a href="${e(u)}" target="_blank" rel="noopener" title="Abrir el documento${pg ? " (p. " + pg + ")" : ""}">abrir documento ↗</a>`;
+    const ps = String(i.pagina || "").split(/[,;\s]+/).filter(x => /^\d+$/.test(x));
+    if (!ps.length || !/\.pdf($|[?#])/i.test(u)) return ` <a href="${e(u)}" target="_blank" rel="noopener">abrir documento ↗</a>`;
+    return " " + ps.map(n => `<a href="${e(u.replace(/#.*$/, ""))}#page=${n}" target="_blank" rel="noopener" title="Abre el PDF en la página ${n}">abrir en p. ${n} ↗</a>`).join(" · ");
   }
 
   // ---------- Etapa 3: planificación comunal
+  const normC = c => String(c || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim();
+  // Sistemas que cruzan la comuna (calculado con las capas del visor) y ejes anotados en la planilla
+  function cruzaHtml(comuna) {
+    const cr = (P.cruces || {})[normC(comuna)] || [];
+    const ejes = ((P.instrumentos || []).find(c => c.comuna === comuna) || {}).ejes;
+    if (!cr.length && !ejes) return "—";
+    return cr.map(x => `<span class="sisch">${e(x.sistema)} <small>${String(x.km).replace(".", ",")} km</small></span>`).join("")
+      + (ejes ? `<small>Ejes: ${e(ejes)}</small>` : "");
+  }
+  // Enlace al documento del instrumento, abierto en la página donde está lo citado (página del PDF, no la impresa)
+  function pagLink(comuna, tipo, pags) {
+    const u = ((P.instrumentos || []).find(c => c.comuna === comuna) || {})[tipo + "_enlace"];
+    if (!/^https:\/\//.test(u || "")) return "";
+    const ps = String(pags || "").split(/[,;\s]+/).filter(x => /^\d+$/.test(x));
+    if (!ps.length || !/\.pdf($|[?#])/i.test(u)) return `<small><a href="${e(u)}" target="_blank" rel="noopener">abrir documento ↗</a></small>`;
+    return `<small>${ps.map(n => `<a href="${e(u.replace(/#.*$/, ""))}#page=${n}" target="_blank" rel="noopener">p. ${n} ↗</a>`).join(" · ")}</small>`;
+  }
   function renderPlan() {
     const cods = sisCods(), reg = ambito === "region";
     const mat = (P.matriz || []).filter(m => reg || deSis(m, cods));
@@ -202,7 +222,7 @@
         <button data-amb="region" aria-pressed="${reg}">Región Metropolitana</button>
         <button data-amb="sistema" aria-pressed="${!reg}">${e(nomSis())}</button></div>
       <h1>Planificación comunal · ${reg ? "Región Metropolitana" : e(nomSis())}</h1>
-      <p class="sub">${reg ? "Análisis transversal: todas las comunas revisadas, independiente del sistema. La columna Sistemas indica qué sistemas cruzan cada comuna."
+      <p class="sub">${reg ? "Análisis transversal: todas las comunas revisadas, independiente del sistema. La columna «Sistemas que la cruzan» se calcula con las capas del visor, así que sirve para ampliar el análisis a cualquier comuna."
         : "Qué dicen los PIIMEP y PLADECO de las comunas que cruza el sistema, y cuánto se alinean con la ciclovía."}</p>
       <div class="barra">${selComunas(comunas)}${sel("instr", "Instrumento", ["PIIMEP", "PLADECO"])}${sel("rel", "Relación", Object.keys(REL))}</div>
       <div class="tarjetas">
@@ -214,13 +234,13 @@
       </div>
       <div class="caja"><h2>Matriz de alineamiento</h2>
         <table class="mtz"><thead>
-          <tr><th></th>${reg ? "<th></th>" : ""}<th colspan="4" class="grupo">PIIMEP</th><th colspan="4" class="grupo">PLADECO</th><th></th></tr>
-          <tr><th>Comuna</th>${reg ? "<th>Sistemas</th>" : ""}${CRIT.slice(0, 3).map(c => `<th title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Qué dice el PIIMEP</th>
+          <tr><th></th><th></th><th colspan="4" class="grupo">PIIMEP</th><th colspan="4" class="grupo">PLADECO</th><th></th></tr>
+          <tr><th>Comuna</th><th title="Calculado con las capas del visor: km aproximados del sistema dentro de la comuna">Sistemas que la cruzan</th>${CRIT.slice(0, 3).map(c => `<th title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Qué dice el PIIMEP</th>
           ${CRIT.slice(3).map(c => `<th class="sep0" title="${e(c[2])}">${c[1]}</th>`).join("")}<th>Qué dice el PLADECO</th><th>Nivel</th></tr></thead><tbody>
         ${matF.map(m => { const chips = cs => cs.map((c, k) => `<td${k === 0 && cs === CRIT.slice(3) ? "" : ""}><span class="chip" title="${e(c[2])}: ${e(m[c[0]])}" style="background:${VAL[m[c[0]]] || "#e2e2e2"}"></span></td>`).join("");
-          return `<tr class="clic${filtro.sel === m.comuna ? " sel" : ""}" data-c="${e(m.comuna)}"><td><b>${e(m.comuna)}</b></td>${reg ? `<td>${e(m.sistemas || "—")}</td>` : ""}
-          ${chips(CRIT.slice(0, 3))}<td class="lect">${e(m.lectura_piimep || "—")}</td>
-          ${chips(CRIT.slice(3))}<td class="lect">${e(m.lectura_pladeco || (m.lectura_piimep ? "—" : m.lectura))}</td>
+          return `<tr class="clic${filtro.sel === m.comuna ? " sel" : ""}" data-c="${e(m.comuna)}"><td><b>${e(m.comuna)}</b></td><td class="cruza">${cruzaHtml(m.comuna)}</td>
+          ${chips(CRIT.slice(0, 3))}<td class="lect">${e(m.lectura_piimep || "—")}${pagLink(m.comuna, "piimep", m.pagina_piimep)}</td>
+          ${chips(CRIT.slice(3))}<td class="lect">${e(m.lectura_pladeco || (m.lectura_piimep ? "—" : m.lectura))}${pagLink(m.comuna, "pladeco", m.pagina_pladeco)}</td>
           <td><span class="niv" style="background:${NIVEL[m.alineamiento] || "#9e9e9e"}">${e(m.alineamiento)}${m.alineamiento !== "Sin información suficiente" && m.puntaje != null ? " " + m.puntaje + "%" : ""}</span></td></tr>`; }).join("")}</tbody></table>
         <div class="ley">${CRIT.map(c => `<span><b>${c[1]}</b> ${e(c[2])}</span>`).join("")}</div>
         <div class="ley">${Object.entries(VAL).filter(([k]) => k !== "No encontrado").map(([k, c]) => `<span><i class="chip" style="width:12px;height:10px;background:${c}"></i> ${k}</span>`).join("")}</div>
@@ -228,6 +248,11 @@
           ${i0 ? `<br><b>PIIMEP:</b> ${e(i0.piimep)}${i0.piimep_decreto ? " · " + e(i0.piimep_decreto) : ""}${enlace(i0.piimep_enlace)}
           <br><b>PLADECO:</b> ${e(i0.pladeco)}${enlace(i0.pladeco_enlace)}<br><b>Próximo paso:</b> ${e(i0.proximo)}` : ""}</div>` : ""}
       </div>
+      ${reg ? (() => { const hechas = new Set(mat.map(m => normC(m.comuna)));
+        const pend = Object.entries(P.cruces || {}).filter(([c, cr]) => cr.length && !hechas.has(c)).sort((a, b) => a[0].localeCompare(b[0]));
+        return pend.length ? `<div class="caja"><h2>Comunas cruzadas por un sistema y aún sin revisar (${pend.length})</h2>
+          <table><thead><tr><th>Comuna</th><th>Sistemas que la cruzan</th></tr></thead><tbody>
+          ${pend.map(([c, cr]) => `<tr><td>${e(c.charAt(0) + c.slice(1).toLowerCase())}</td><td>${cr.map(x => `<span class="sisch">${e(x.sistema)} <small>${String(x.km).replace(".", ",")} km</small></span>`).join("")}</td></tr>`).join("")}</tbody></table></div>` : ""; })() : ""}
       <div class="grid2">
         <div class="caja"><h2>Iniciativas por relación con la ciclovía</h2>${barras(contar(iniF, i => i.relacion), REL, iniF.length)}</div>
         <div class="caja"><h2>Iniciativas por comuna</h2>${barras(contar(iniF, i => i.comuna).sort((a, b) => b[1] - a[1]), {}, iniF.length)}</div>
