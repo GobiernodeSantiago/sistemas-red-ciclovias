@@ -57,7 +57,7 @@ window.PLANIFICACION = {
   {
    "comuna": "San Joaquín",
    "sistemas": "VM",
-   "ejes": "Vicuña Mackenna, Departamental (VM); Santa Rosa (sistema Santa Rosa)",
+   "ejes": "Vicuña Mackenna, Departamental",
    "piimep": "Vigente desde 2026",
    "piimep_decreto": "D. 2.563, corregido por D. 2.601 (17-11-2026), periodo 2026-2036",
    "piimep_enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/12/Resumen-Ejecutivo-PIIMEP.pdf",
@@ -249,8 +249,8 @@ window.PLANIFICACION = {
   },
   {
    "comuna": "La Granja",
-   "sistemas": "Santa Rosa",
-   "ejes": "Santa Rosa",
+   "sistemas": "—",
+   "ejes": "No lo cruza ningún sistema del visor (Santa Rosa no es parte de un sistema)",
    "piimep": "No encontrado",
    "piimep_cartera": "—",
    "pladeco": "No encontrado en línea (solo PADEC 2024)",
@@ -259,8 +259,8 @@ window.PLANIFICACION = {
   },
   {
    "comuna": "La Pintana",
-   "sistemas": "Santa Rosa",
-   "ejes": "Santa Rosa",
+   "sistemas": "—",
+   "ejes": "No lo cruza ningún sistema del visor (Santa Rosa no es parte de un sistema)",
    "piimep": "No encontrado",
    "piimep_cartera": "—",
    "pladeco": "En elaboración (participación marzo-abril 2026)",
@@ -270,8 +270,8 @@ window.PLANIFICACION = {
   },
   {
    "comuna": "San Ramón",
-   "sistemas": "Santa Rosa",
-   "ejes": "Santa Rosa (tramo muy corto)",
+   "sistemas": "—",
+   "ejes": "No lo cruza ningún sistema del visor (Santa Rosa no es parte de un sistema)",
    "piimep": "No encontrado",
    "piimep_cartera": "—",
    "pladeco": "No encontrado en línea (solo PADEC 2024)",
@@ -1236,7 +1236,7 @@ window.PLANIFICACION = {
   {
    "id": "PC-SR-001",
    "comuna": "San Joaquín",
-   "sistema": "Santa Rosa",
+   "sistema": "—",
    "instrumento": "PIIMEP",
    "nombre": "Demarcación y señalización de eje Av. Santa Rosa",
    "tipo": "Demarcación y señalización",
@@ -1245,7 +1245,7 @@ window.PLANIFICACION = {
    "prioridad": "Media",
    "relacion": "Complementa",
    "segun_documento": "Proyecto de demarcación y señalización del eje, sin mención de ciclovía",
-   "comentario": "Eje del sistema Santa Rosa (fuera del piloto NS y VM)",
+   "comentario": "Santa Rosa no es parte de un sistema; se mantiene como referencia. Eje del sistema Santa Rosa (fuera del piloto NS y VM)",
    "fuente": "PIIMEP San Joaquín 2026-2036, resumen ejecutivo (cartera de movilidad)",
    "enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/12/Resumen-Ejecutivo-PIIMEP.pdf",
    "verificacion": "Por verificar",
@@ -1254,7 +1254,7 @@ window.PLANIFICACION = {
   {
    "id": "PC-SR-002",
    "comuna": "San Joaquín",
-   "sistema": "Santa Rosa",
+   "sistema": "—",
    "instrumento": "PIIMEP",
    "nombre": "Semáforo peatonal en Av. Santa Rosa a la altura de Vargas Buston",
    "tipo": "Semáforo",
@@ -1263,7 +1263,7 @@ window.PLANIFICACION = {
    "prioridad": "Media",
    "relacion": "Complementa",
    "segun_documento": "Estudio y materialización de semáforo peatonal",
-   "comentario": "Cruce seguro sobre el eje del sistema Santa Rosa",
+   "comentario": "Santa Rosa no es parte de un sistema; se mantiene como referencia. Cruce seguro sobre el eje del sistema Santa Rosa",
    "fuente": "PIIMEP San Joaquín 2026-2036, resumen ejecutivo (cartera de movilidad)",
    "enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/12/Resumen-Ejecutivo-PIIMEP.pdf",
    "verificacion": "Por verificar",
@@ -1979,7 +1979,7 @@ window.PLANIFICACION = {
   },
   {
    "comuna": "La Granja",
-   "sistemas": "Santa Rosa",
+   "sistemas": "—",
    "piimep_vigente": "No encontrado",
    "piimep_ciclovias": "No encontrado",
    "piimep_eje": "No encontrado",
@@ -1995,7 +1995,7 @@ window.PLANIFICACION = {
   },
   {
    "comuna": "La Pintana",
-   "sistemas": "Santa Rosa",
+   "sistemas": "—",
    "piimep_vigente": "No encontrado",
    "piimep_ciclovias": "No encontrado",
    "piimep_eje": "No encontrado",
@@ -2011,7 +2011,7 @@ window.PLANIFICACION = {
   },
   {
    "comuna": "San Ramón",
-   "sistemas": "Santa Rosa",
+   "sistemas": "—",
    "piimep_vigente": "No encontrado",
    "piimep_ciclovias": "No encontrado",
    "piimep_eje": "No encontrado",
@@ -2487,10 +2487,6 @@ window.PLANIFICACION = {
    {
     "sistema": "Extensión Alameda",
     "km": 4.5
-   },
-   {
-    "sistema": "Santa Rosa",
-    "km": 1.9
    }
   ],
   "CERRILLOS": [
@@ -2550,18 +2546,8 @@ window.PLANIFICACION = {
     "km": 7.6
    }
   ],
-  "LA GRANJA": [
-   {
-    "sistema": "Santa Rosa",
-    "km": 4.0
-   }
-  ],
-  "LA PINTANA": [
-   {
-    "sistema": "Santa Rosa",
-    "km": 6.6
-   }
-  ],
+  "LA GRANJA": [],
+  "LA PINTANA": [],
   "LA REINA": [],
   "LAS CONDES": [],
   "LO BARNECHEA": [],
@@ -2632,10 +2618,6 @@ window.PLANIFICACION = {
   ],
   "SAN JOAQUIN": [
    {
-    "sistema": "Santa Rosa",
-    "km": 2.0
-   },
-   {
     "sistema": "Vicuña Mackenna",
     "km": 0.8
    }
@@ -2644,27 +2626,14 @@ window.PLANIFICACION = {
    {
     "sistema": "Norte Sur",
     "km": 3.9
-   },
-   {
-    "sistema": "Santa Rosa",
-    "km": 2.4
    }
   ],
-  "SAN RAMON": [
-   {
-    "sistema": "Santa Rosa",
-    "km": 0.2
-   }
-  ],
+  "SAN RAMON": [],
   "VITACURA": [],
   "PUENTE ALTO": [
    {
     "sistema": "Vicuña Mackenna",
     "km": 6.0
-   },
-   {
-    "sistema": "Santa Rosa",
-    "km": 0.9
    }
   ],
   "PIRQUE": [

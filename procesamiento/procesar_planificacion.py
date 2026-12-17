@@ -72,6 +72,9 @@ def cargar_js(ruta):
     return json.loads(t[t.index("=") + 1:].strip().rstrip(";"))
 
 
+NO_SON_SISTEMA = {"Santa Rosa"}
+
+
 def cruces_por_comuna():
     """Sistemas y ciclovías que cruzan cada comuna de la región, con km dentro de la comuna.
     Se calcula con las capas del visor (data/capas.js y data/datos.js), así sirve para las 52 comunas."""
@@ -86,6 +89,8 @@ def cruces_por_comuna():
     lineas = []   # (nombre del sistema, geometría)
     for f in datos["geo"]["sistemas"]["features"]:
         lineas.append((f["properties"]["sistema"].replace("Sistema ", ""), shape(f["geometry"])))
+    # Ejes que están en la capa de sistemas pero no son parte de ningún sistema (decisión del equipo, 17-12-2026)
+    lineas = [(n, g) for n, g in lineas if n not in NO_SON_SISTEMA]
     conocidos = {n for n, _ in lineas}
     for f in capas.get("fact_tramos", {}).get("features", []):
         n = f["properties"].get("sistema") or ""
