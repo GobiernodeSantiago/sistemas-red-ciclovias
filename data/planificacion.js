@@ -245,9 +245,10 @@ window.PLANIFICACION = {
    "piimep_decreto": "Diciembre 2021",
    "piimep_enlace": "https://renca.cl/wp-content/uploads/2021/12/02_Informe-General_PIIMEP.pdf",
    "piimep_cartera": "Sí",
-   "pladeco": "No encontrado",
-   "proximo": "Confirmar decreto del PIIMEP y pedir PLADECO vigente",
-   "revisado": "2026-12-17"
+   "pladeco": "Versión compendiada publicada en enero 2022 (período no indicado; se usa mientras se busca el vigente)",
+   "pladeco_enlace": "https://renca.cl/wp-content/uploads/2022/01/PLADECO-FINAL-Version-compendiada.pdf",
+   "proximo": "Confirmar decreto del PIIMEP y pedir a SECPLAN el PLADECO vigente y el Plan de Ciclovías",
+   "revisado": "2026-12-18"
   },
   {
    "comuna": "La Granja",
@@ -1691,6 +1692,26 @@ window.PLANIFICACION = {
    "enlace": "https://www.ecentral.cl/wp-content/uploads/2026/10/PLADECO_Estacion_Central_reducido.pdf",
    "verificacion": "Por verificar",
    "pagina": "353"
+  },
+  {
+   "id": "PC-VM-035",
+   "comuna": "Renca",
+   "sistema": "VM",
+   "instrumento": "PLADECO",
+   "codigo": "Área urbana, EP3 I9",
+   "nombre": "Implementación y ejecución del Plan de Ciclovías",
+   "tipo": "Ciclovía",
+   "calle": "Red comunal de ciclovías",
+   "eje": "Vicuña Mackenna",
+   "estado": "Iniciativa del plan de acción",
+   "prioridad": "Sin plazo legible en la versión compendiada",
+   "relacion": "Complementa",
+   "segun_documento": "Estrategia principal 3: «Gestionar e implementar los proyectos de ciclovías, mediante el aumento de gasto municipal»; I9 Implementación y ejecución del Plan de Ciclovías (SECPLAN)",
+   "comentario": "Pedir el Plan de Ciclovías para revisar sus empalmes con Vicuña Mackenna",
+   "fuente": "PLADECO Renca, versión compendiada (ene. 2022)",
+   "enlace": "https://renca.cl/wp-content/uploads/2022/01/PLADECO-FINAL-Version-compendiada.pdf",
+   "verificacion": "Por verificar",
+   "pagina": "58"
   }
  ],
  "matriz": [
@@ -2033,16 +2054,17 @@ window.PLANIFICACION = {
    "piimep_vigente": "Sí",
    "piimep_ciclovias": "Sí",
    "piimep_eje": "Sí",
-   "pladeco_vigente": "No encontrado",
-   "pladeco_lineamiento": "Sin información",
-   "pladeco_eje": "Sin información",
-   "puntaje": 67,
+   "pladeco_vigente": "Parcial",
+   "pladeco_lineamiento": "Sí",
+   "pladeco_eje": "No",
+   "puntaje": 88,
    "alineamiento": "Alto",
-   "lectura": "PIIMEP (informe dic. 2021) con plan de 5 ciclovías prioritarias y obras sobre Av. Vicuña Mackenna: cruce seguro con Brasil, veredas Costanera a Miraflores y ciclovías Miraflores y José Miguel Infante que llegan al eje. La SEREMITT aprobó en 2025 la ciclovía Av. Miraflores (Vespucio a Vicuña Mackenna). PLADECO no encontrado.",
-   "gestion": "Coordinar con Asesoría Urbana de Renca las conexiones Miraflores y José Miguel Infante con el sistema, y confirmar el decreto del PIIMEP.",
+   "lectura": "PIIMEP (informe dic. 2021) con plan de 5 ciclovías prioritarias y obras sobre Av. Vicuña Mackenna: cruce seguro con Brasil, veredas Costanera a Miraflores y ciclovías Miraflores y José Miguel Infante que llegan al eje. La SEREMITT aprobó en 2025 la ciclovía Av. Miraflores (Vespucio a Vicuña Mackenna). PLADECO (versión compendiada, ene. 2022, se usa mientras se busca el vigente) con una estrategia para gestionar e implementar el Plan de Ciclovías y un programa de fomento a la bicicleta; no nombra Vicuña Mackenna.",
+   "gestion": "Coordinar con Asesoría Urbana de Renca las conexiones Miraflores y José Miguel Infante con el sistema, confirmar el decreto del PIIMEP y pedir el PLADECO vigente y el Plan de Ciclovías.",
    "lectura_piimep": "Informe general dic. 2021 (aprobación por verificar). Ciclovías Miraflores y José Miguel Infante conectan con Vicuña Mackenna; cruce seguro Vicuña Mackenna con Brasil; veredas en Vicuña Mackenna (pp. 48, 73, 74).",
-   "lectura_pladeco": "No encontrado.",
-   "pagina_piimep": "74, 73, 48"
+   "lectura_pladeco": "Versión compendiada publicada en enero 2022 (no indica período; se usa mientras se busca el vigente). Área urbana: estrategia 3 «Gestionar e implementar los proyectos de ciclovías, mediante el aumento de gasto municipal», I9 Implementación y ejecución del Plan de Ciclovías (p. 58); I3 elaboración del PIMEP (p. 57); I15 Plan Maestro de Movilidad e I16 ejecución del PIMEP, con cruces para transporte público, ciclista y peatonal (p. 60); I17 Programa de fomento al uso de la bicicleta (p. 60). Medio ambiente: Estrategia Comunal de Movilidad (p. 65). No nombra Vicuña Mackenna.",
+   "pagina_piimep": "74, 73, 48",
+   "pagina_pladeco": "58, 57, 60, 65"
   },
   {
    "comuna": "La Granja",
