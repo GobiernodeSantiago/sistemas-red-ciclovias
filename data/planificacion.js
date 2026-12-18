@@ -1,6 +1,6 @@
 window.PLANIFICACION = {
  "fuente": "planificacion_comunal.xlsx",
- "generado": "2026-12-17",
+ "generado": "2026-12-18",
  "instrumentos": [
   {
    "comuna": "Santiago",
@@ -254,9 +254,10 @@ window.PLANIFICACION = {
    "ejes": "No lo cruza ningún sistema del visor (Santa Rosa no es parte de un sistema)",
    "piimep": "No encontrado",
    "piimep_cartera": "—",
-   "pladeco": "No encontrado en línea (solo PADEC 2024)",
-   "proximo": "Pedir PLADECO y PIIMEP a SECPLA",
-   "revisado": "2026-12-17"
+   "pladeco": "En elaboración 2027-2032 (proceso participativo; sin documentos publicados)",
+   "pladeco_enlace": "https://www.municipalidadlagranja.cl/mi-municipio/pladeco/",
+   "proximo": "Participar en el PLADECO 2027-2032 para que la cartera incluya ciclovías y movilidad activa; pedir PIIMEP a SECPLA",
+   "revisado": "2026-12-18"
   },
   {
    "comuna": "La Pintana",
@@ -1991,10 +1992,10 @@ window.PLANIFICACION = {
    "pladeco_eje": "Sin información",
    "puntaje": 0,
    "alineamiento": "Bajo",
-   "lectura": "No se encontró PLADECO ni PIIMEP en línea. El puntaje bajo refleja falta de documentos.",
-   "gestion": "Pedir PLADECO y PIIMEP a SECPLA.",
+   "lectura": "PLADECO 2027-2032 en elaboración (proceso participativo); aún sin documento publicado. Sin PIIMEP encontrado. El puntaje bajo refleja falta de documentos, no desalineamiento.",
+   "gestion": "Aportar en la etapa de priorización y cartera del PLADECO 2027-2032 para que incluya ciclovías y movilidad activa; pedir PIIMEP a SECPLA.",
    "lectura_piimep": "No encontrado.",
-   "lectura_pladeco": "No encontrado (solo el PADEC 2024)."
+   "lectura_pladeco": "En elaboración 2027-2032. La página del municipio describe el proceso (diagnóstico, participación, necesidades, priorización y cartera de proyectos), sin indicar la etapa actual ni publicar documentos; no menciona ciclovías ni movilidad."
   },
   {
    "comuna": "La Pintana",
