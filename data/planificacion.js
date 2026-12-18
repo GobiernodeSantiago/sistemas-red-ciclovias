@@ -424,9 +424,10 @@ window.PLANIFICACION = {
    "ejes": "No lo cruza ningún sistema del visor",
    "piimep": "No encontrado",
    "piimep_cartera": "—",
-   "pladeco": "No encontrado",
-   "proximo": "Revisión rápida: completar con SECPLA",
-   "revisado": "2026-12-17"
+   "pladeco": "2020-2025 vencido (revisado el resumen ejecutivo; informe final de 554 pp. no revisado)",
+   "pladeco_enlace": "https://www.portaltransparencia.cl/PortalPdT/documents/10179/62801/Resumen+Ejecutivo+PLADECO2020-2025_compressed.pdf/3d215528-5055-4731-838d-e99150370d1e",
+   "proximo": "Consultar a SECPLA por la actualización del PLADECO y por un PIIMEP, y proponer que incluyan ciclovías en los ejes del PMC (Lo Ovalle, General Velásquez)",
+   "revisado": "2026-12-18"
   },
   {
    "comuna": "Quilicura",
@@ -2289,15 +2290,16 @@ window.PLANIFICACION = {
    "piimep_vigente": "No encontrado",
    "piimep_ciclovias": "No encontrado",
    "piimep_eje": "Sin información",
-   "pladeco_vigente": "No encontrado",
-   "pladeco_lineamiento": "Sin información",
+   "pladeco_vigente": "Parcial",
+   "pladeco_lineamiento": "No",
    "pladeco_eje": "Sin información",
-   "puntaje": 0,
+   "puntaje": 13,
    "alineamiento": "Bajo",
-   "lectura": "Revisión rápida (por verificar). No se encontró PIIMEP ni PLADECO en línea. El puntaje bajo refleja falta de documentos, no desalineamiento.",
-   "gestion": "Pedir PIIMEP y PLADECO a SECPLA.",
+   "lectura": "PLADECO 2020-2025 vencido, sin lineamientos de ciclovías ni movilidad activa en el resumen ejecutivo. El lineamiento de Desarrollo Urbano, penúltimo en prioridad, trae conectividad vial (integración al Metro), calzadas y veredas con accesibilidad universal, seguridad vial y transporte público. Sin PIIMEP encontrado. Ningún sistema del visor cruza la comuna.",
+   "gestion": "Consultar por la actualización del PLADECO y por un PIIMEP, y proponer que incluyan ciclovías en los ejes del PMC que cruzan la comuna (Lo Ovalle, General Velásquez).",
    "lectura_piimep": "No encontrado.",
-   "lectura_pladeco": "No encontrado."
+   "lectura_pladeco": "2020-2025 vencido (Praxis Consultores, noviembre 2019). Resumen ejecutivo: 84 iniciativas en 10 lineamientos, ninguna de ciclovías. LE9 Desarrollo Urbano-Territorial (9.º de 10 en prioridad): n.º 2 mejoramiento de calzadas, veredas y calles con accesibilidad universal; n.º 3 plan de conectividad y accesibilidad vial que integre la comuna al Metro; n.º 5 plan de seguridad vial; n.º 8 gestión del transporte público (p. 15). No se revisó el informe final completo.",
+   "pagina_pladeco": "15, 9"
   },
   {
    "comuna": "Quilicura",
