@@ -390,12 +390,12 @@ window.PLANIFICACION = {
    "comuna": "Pedro Aguirre Cerda",
    "sistemas": "—",
    "ejes": "No lo cruza ningún sistema del visor",
-   "piimep": "No encontrado",
+   "piimep": "No encontrado (el PLADECO 2025-2030 propone elaborarlo: iniciativa 22, prioridad alta)",
    "piimep_cartera": "—",
-   "pladeco": "Vigente (publicado en 2025, 3 tomos; no revisado)",
-   "pladeco_enlace": "https://www.pedroaguirrecerda.cl/app/uploads/2025/05/PLADECO-TOMO-1-1.pdf",
-   "proximo": "Revisión rápida: completar con SECPLA",
-   "revisado": "2026-12-17"
+   "pladeco": "Vigente 2025-2030 (3 tomos: diagnóstico, plan de acción e inversiones, plan institucional)",
+   "pladeco_enlace": "https://munipedroaguirrecerda.gob.cl/app/uploads/2025/05/PLADECO-TOMO-2.pdf",
+   "proximo": "Proponer a SECPLA que el estudio de conectividad vial/PIIMEP (iniciativa 22) y el mejoramiento de Av. Carlos Valdovinos (iniciativa 21) incluyan ciclovías del PMC",
+   "revisado": "2026-12-18"
   },
   {
    "comuna": "Cerro Navia",
@@ -2242,14 +2242,15 @@ window.PLANIFICACION = {
    "piimep_ciclovias": "No encontrado",
    "piimep_eje": "Sin información",
    "pladeco_vigente": "Sí",
-   "pladeco_lineamiento": "Sin información",
+   "pladeco_lineamiento": "Parcial",
    "pladeco_eje": "Sin información",
-   "puntaje": 33,
+   "puntaje": 38,
    "alineamiento": "Medio",
-   "lectura": "Revisión rápida (por verificar). No encontrado. PLADECO publicado en 2025 (3 tomos); pendiente de revisar.",
-   "gestion": "Completar la revisión con los documentos completos.",
-   "lectura_piimep": "No encontrado.",
-   "lectura_pladeco": "PLADECO publicado en 2025 (3 tomos); pendiente de revisar."
+   "lectura": "PLADECO 2025-2030 vigente: plantea la movilidad sostenible priorizando transporte público, bicicleta y peatón, pero el plan de inversiones no trae ciclovías. Sí incluye el estudio de conectividad y accesibilidad vial/PIIMEP (iniciativa 22) y el mejoramiento de Av. Carlos Valdovinos, eje intercomunal del PMC (iniciativa 21, $12.000 millones). La comunidad pide más ciclovías. Ningún sistema del visor cruza la comuna.",
+   "gestion": "Pedir a SECPLA que el PIIMEP (iniciativa 22) incluya la red de ciclovías del PMC y que el mejoramiento de Carlos Valdovinos (iniciativa 21) incorpore ciclovía.",
+   "lectura_piimep": "No existe. El PLADECO lo incluye como estudio a elaborar: «Plan de Mejoramiento de Conectividad y Accesibilidad Vial/PIIMEP» (iniciativa 22, SECPLAN, prioridad alta, $60 millones FNDR; tomo II, p. 31 y 37 del PDF).",
+   "lectura_pladeco": "Vigente 2025-2030 (3 tomos, Praxis Consultores). Tomo II: «Movilidad Sostenible: priorizar el transporte público, la bicicleta y el peatón» (p. 14); plan de inversiones sin ciclovías; iniciativa 21 «Mejoramiento Avda. Carlos Valdovinos» ($12.000 millones) e iniciativa 22 PIIMEP (p. 31 y 37). Tomo I: ciclovía Clotario Blest ejecutada en 2010 (p. 75); vecinos piden «más ciclovías» (p. 309).",
+   "pagina_pladeco": "14, 31, 37"
   },
   {
    "comuna": "Cerro Navia",
