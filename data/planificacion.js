@@ -337,9 +337,10 @@ window.PLANIFICACION = {
    "piimep": "En elaboración (informe 1 en participación)",
    "piimep_enlace": "https://participa.penalolen.cl/uploads/archivos/Informe%20n1%20PIIMEP%20Pe%C3%B1alol%C3%A9n_v3.pdf",
    "piimep_cartera": "—",
-   "pladeco": "No encontrado",
-   "proximo": "Revisión rápida: completar con SECPLA",
-   "revisado": "2026-12-17"
+   "pladeco": "Vigente 2026-2030 (publicado en diciembre de 2025)",
+   "pladeco_enlace": "https://www.penalolen.cl/wp-content/uploads/2025/12/PLADECO_2026-2030_co.pdf",
+   "proximo": "Seguir la ciclovía eje Tobalaba (E3-08) y el plan maestro de Tobalaba (E3-20), y pedir el PIIMEP final para revisar su cartera de ciclovías",
+   "revisado": "2026-12-18"
   },
   {
    "comuna": "Peñaflor",
@@ -2161,15 +2162,16 @@ window.PLANIFICACION = {
    "piimep_vigente": "Parcial",
    "piimep_ciclovias": "Sin información",
    "piimep_eje": "Sin información",
-   "pladeco_vigente": "No encontrado",
-   "pladeco_lineamiento": "Sin información",
+   "pladeco_vigente": "Sí",
+   "pladeco_lineamiento": "Sí",
    "pladeco_eje": "Sin información",
-   "puntaje": 25,
-   "alineamiento": "Bajo",
-   "lectura": "Revisión rápida (por verificar). PIIMEP en elaboración. No encontrado.",
-   "gestion": "Completar la revisión con los documentos completos.",
+   "puntaje": 83,
+   "alineamiento": "Alto",
+   "lectura": "PLADECO 2026-2030 vigente con una «Ciclovía eje Tobalaba» en su cartera de grandes obras (E3-08, en postulación a financiamiento de ejecución) y un plan maestro del eje Tobalaba (E3-20, idea). La comunidad y el Concejo piden más ciclovías integradas. PIIMEP en elaboración (diagnóstico 2023). Ningún sistema del visor cruza la comuna.",
+   "gestion": "Apoyar el financiamiento de la ciclovía eje Tobalaba (E3-08) y pedir que el PIIMEP y el mejoramiento del eje Grecia (E3-07) incluyan la red de ciclovías del PMC.",
    "lectura_piimep": "PIIMEP en elaboración.",
-   "lectura_pladeco": "No encontrado."
+   "lectura_pladeco": "Vigente 2026-2030 (176 pp.). Eje 3 «Impulsando grandes obras»: E3-08 «Ciclovía eje Tobalaba» (SECPLA, postulación financiamiento ejecución), E3-07 «Mejoramiento eje Grecia» (idea), E3-20 «Plan maestro eje Tobalaba» (idea), E3-16 y E3-18 paseos peatonales (p. 166-167). Participación: piden más ciclovías y accesibilidad universal (p. 156); Concejo propone «ciclovías integradas» (p. 125). Diagnóstico: canales Las Perdices y San Carlos con ciclovías (p. 22).",
+   "pagina_pladeco": "166, 167, 156, 125"
   },
   {
    "comuna": "Peñaflor",
