@@ -1793,7 +1793,7 @@ window.PLANIFICACION = {
   {
    "id": "PC-VM-036",
    "comuna": "Renca",
-   "sistema": "Vicuña Mackenna",
+   "sistema": "VM",
    "instrumento": "PLADECO",
    "codigo": "Lineamiento 2, objetivo 2.1 (Tabla N°130)",
    "nombre": "Proyecto «Corredor Verde Condell»: ciclovías, luminarias y renovación de veredas",
@@ -1812,7 +1812,7 @@ window.PLANIFICACION = {
   {
    "id": "PC-VM-037",
    "comuna": "Renca",
-   "sistema": "Vicuña Mackenna",
+   "sistema": "VM",
    "instrumento": "PLADECO",
    "codigo": "Diagnóstico 1.4.4.1",
    "nombre": "Ciclovía Vicuña Mackenna Norte (materializada)",
