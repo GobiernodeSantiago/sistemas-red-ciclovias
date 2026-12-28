@@ -177,10 +177,10 @@ window.PLANIFICACION = {
    "ejes": "Pío Nono (tramo corto)",
    "piimep": "No encontrado",
    "piimep_cartera": "—",
-   "pladeco": "Último encontrado 2015-2018; vigente por confirmar",
-   "pladeco_enlace": "https://www.recoleta.cl/pladeco/",
-   "proximo": "Preguntar a SECPLA",
-   "revisado": "2026-12-15"
+   "pladeco": "Vigente 2019-2026 (3 tomos: I Caracterización, II Diagnóstico participativo, III Planificación estratégica)",
+   "pladeco_enlace": "https://storage.googleapis.com/media-recoletacl/wp-content/uploads/2023/09/Tomo-III-Planificacion-Estrategica.pdf",
+   "proximo": "El PLADECO vence en 2026: aportar en el próximo para que incluya una red de ciclovías y el eje Pío Nono; pedir PIIMEP a SECPLA",
+   "revisado": "2026-12-28"
   },
   {
    "comuna": "Maipú",
@@ -1904,6 +1904,25 @@ window.PLANIFICACION = {
    "enlace": "https://ligup-v2.s3.amazonaws.com/quintanormal/multimedia/62758_resumen_pladeco_2022_2025_vf_febrero_2024_1_.pdf",
    "verificacion": "Verificado en documento",
    "pagina": "14"
+  },
+  {
+   "id": "PC-VM-038",
+   "comuna": "Recoleta",
+   "sistema": "VM",
+   "instrumento": "PLADECO",
+   "codigo": "Lineamiento «Mejoramiento de la pavimentación de la comuna», iniciativa emblemática 1",
+   "nombre": "Continuación del Plan de Mejoramiento de vialidad urbana (calles y veredas)",
+   "tipo": "Plan o programa",
+   "calle": "Comunal (sin calles)",
+   "estado": "Plan de acción 2019-2026",
+   "prioridad": "Hasta 2026",
+   "relacion": "Sin relación directa",
+   "segun_documento": "1 Continuación de Plan Mejoramiento de vialidad urbana (Proyecto); 4 Elaboración de catastro con georreferenciación del estado de vialidad y veredas de la comuna (Estudio)",
+   "comentario": "No incluye ciclovías; si se interviene Pío Nono, coordinar con el diseño del sistema",
+   "fuente": "PLADECO Recoleta 2019-2026, Tomo III Planificación estratégica",
+   "enlace": "https://storage.googleapis.com/media-recoletacl/wp-content/uploads/2023/09/Tomo-III-Planificacion-Estrategica.pdf",
+   "verificacion": "Verificado en documento",
+   "pagina": "62"
   }
  ],
  "matriz": [
@@ -2147,15 +2166,16 @@ window.PLANIFICACION = {
    "piimep_vigente": "No encontrado",
    "piimep_ciclovias": "No encontrado",
    "piimep_eje": "No encontrado",
-   "pladeco_vigente": "No",
-   "pladeco_lineamiento": "Sin información",
-   "pladeco_eje": "Sin información",
-   "puntaje": 0,
-   "alineamiento": "Bajo",
-   "lectura": "Sin PIIMEP. Último PLADECO encontrado 2015-2018.",
-   "gestion": "Tramo corto del sistema (Pío Nono): baja prioridad de gestión.",
+   "pladeco_vigente": "Sí",
+   "pladeco_lineamiento": "Parcial",
+   "pladeco_eje": "No",
+   "puntaje": 38,
+   "alineamiento": "Medio",
+   "lectura": "PLADECO 2019-2026 vigente (3 tomos). La planificación estratégica no incluye ciclovías: solo un lineamiento de pavimentación de calles y veredas y la redefinición de usos viales y peatonales. El diagnóstico reconoce que las ciclovías son escasas y están desconectadas. No menciona Pío Nono como eje de movilidad. Sin PIIMEP encontrado.",
+   "gestion": "Tramo corto del sistema (Pío Nono). El PLADECO vence en 2026: aportar en el próximo para que incorpore una red de ciclovías conectada; pedir PIIMEP a SECPLA.",
    "lectura_piimep": "Sin PIIMEP.",
-   "lectura_pladeco": "Último PLADECO encontrado 2015-2018; la página del nuevo no se pudo leer."
+   "lectura_pladeco": "Vigente 2019-2026 (imagen objetivo 2020-2026). Tomo III: lineamiento «Mejoramiento de la pavimentación de la comuna», con continuación del Plan de Mejoramiento de vialidad urbana y catastro georreferenciado de vialidad y veredas (pp. 60-62), y redefinición de usos viales y peatonales en sectores comerciales (p. 102); no nombra ciclovías. Tomo I (diagnóstico, p. 130): «Las ciclovías como eje de movilidad son escasas… a muchas de ellas les falta conectividad para armar una red». Pío Nono aparece solo como zona de conservación histórica y vialidad.",
+   "pagina_pladeco": "62, 60, 102"
   },
   {
    "comuna": "Maipú",
