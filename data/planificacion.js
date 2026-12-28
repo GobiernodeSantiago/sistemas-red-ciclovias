@@ -199,10 +199,10 @@ window.PLANIFICACION = {
    "ejes": "Camino a Melipilla",
    "piimep": "No encontrado",
    "piimep_cartera": "—",
-   "pladeco": "En elaboración 2026-2031 (talleres participativos terminados; encuesta de validación abierta)",
-   "pladeco_enlace": "https://pladecocerrillos.participayplanifica.cl/",
-   "proximo": "Seguir el PLADECO 2026-2031 y aportar en la etapa de plan de acción e inversiones; pedir PIIMEP a SECPLA",
-   "revisado": "2026-12-17"
+   "pladeco": "2019-2023 vencido (se usa mientras se elabora el 2026-2031: talleres terminados, encuesta de validación abierta)",
+   "pladeco_enlace": "https://mcerrillos.cl/pdf/PLADECO/PLADECO%202019%20-%202023.pdf",
+   "proximo": "Seguir el PLADECO 2026-2031 y aportar en su plan de acción para que retome el estudio de red comunal de ciclovías e incluya Camino a Melipilla; pedir PIIMEP a SECPLA",
+   "revisado": "2026-12-28"
   },
   {
    "comuna": "Estación Central",
@@ -1827,6 +1827,25 @@ window.PLANIFICACION = {
    "enlace": "https://renca.cl/wp-content/uploads/2026/02/Dossier-Tecnico-Actualizacion-PLADECO-Renca-2025-2030_compressed-1.pdf",
    "verificacion": "Verificado en documento",
    "pagina": "39"
+  },
+  {
+   "id": "PC-CM-004",
+   "comuna": "Cerrillos",
+   "sistema": "Camino Melipilla",
+   "instrumento": "PLADECO",
+   "codigo": "Desarrollo territorial, lineamiento III, objetivo 3.1, idea 3.1.1",
+   "nombre": "Estudio para una red comunal de ciclovías",
+   "tipo": "Estudio",
+   "calle": "Comunal (sin calles)",
+   "estado": "Plan de inversiones del PLADECO 2019-2023 (vencido)",
+   "prioridad": "Prioridad 1; FNDR / fondos sectoriales; Tránsito; M$ 95.000",
+   "relacion": "Complementa",
+   "segun_documento": "3.1 Mejorar el sistema de transporte público comunal: 3.1.1 Estudio para una red comunal de ciclovías (iniciativa 23: prioridad 1, FNDR, fondos sectoriales, Tránsito, 95.000)",
+   "comentario": "Consultar a Tránsito si el estudio se hizo; proponer que el PLADECO 2026-2031 lo retome con Camino a Melipilla como eje de la red",
+   "fuente": "PLADECO Cerrillos 2019-2023",
+   "enlace": "https://mcerrillos.cl/pdf/PLADECO/PLADECO%202019%20-%202023.pdf",
+   "verificacion": "Verificado en documento",
+   "pagina": "359, 376"
   }
  ],
  "matriz": [
@@ -2103,15 +2122,16 @@ window.PLANIFICACION = {
    "piimep_vigente": "No encontrado",
    "piimep_ciclovias": "No encontrado",
    "piimep_eje": "No encontrado",
-   "pladeco_vigente": "No encontrado",
-   "pladeco_lineamiento": "Sin información",
-   "pladeco_eje": "Sin información",
-   "puntaje": 0,
-   "alineamiento": "Bajo",
-   "lectura": "PLADECO 2026-2031 en elaboración (participación y validación ciudadana); aún sin documento publicado. Sin PIIMEP encontrado. El puntaje bajo refleja falta de documentos, no desalineamiento.",
-   "gestion": "Aportar en la etapa 3 del PLADECO (plan de acción e inversiones) para que incluya Camino a Melipilla y la red de ciclovías; pedir PIIMEP a SECPLA.",
+   "pladeco_vigente": "Parcial",
+   "pladeco_lineamiento": "Sí",
+   "pladeco_eje": "Parcial",
+   "puntaje": 38,
+   "alineamiento": "Medio",
+   "lectura": "PLADECO 2019-2023 vencido, usado mientras se elabora el 2026-2031: lineamiento «Mejorar la conectividad y el transporte comunal de cada barrio», con un estudio para una red comunal de ciclovías (prioridad 1, FNDR). Camino a Melipilla solo aparece en la participación (congestión y señalética). Sin PIIMEP encontrado.",
+   "gestion": "Aportar en la etapa de plan de acción e inversiones del PLADECO 2026-2031 para que retome el estudio de red comunal de ciclovías y lo conecte con Camino a Melipilla; pedir PIIMEP a SECPLA.",
    "lectura_piimep": "No encontrado.",
-   "lectura_pladeco": "En elaboración 2026-2031. El sitio del proceso muestra talleres participativos terminados y una encuesta de validación; no publica diagnóstico, lineamientos ni cartera, y no menciona ciclovías ni Camino a Melipilla."
+   "lectura_pladeco": "2019-2023 (vencido; el 2026-2031 está en elaboración en pladecocerrillos.participayplanifica.cl). Desarrollo territorial, lineamiento III «Mejorar la conectividad y el transporte comunal de cada barrio», objetivo 3.1: 3.1.1 Estudio para una red comunal de ciclovías (p. 359), prioridad 1, FNDR / fondos sectoriales, Tránsito, M$ 95.000 (p. 376). En la participación los vecinos señalan que «no existe circuito de ciclovías» (p. 315) y una ciclovía sin pavimentar ni iluminar (p. 322); Camino a Melipilla aparece por congestión y señalética (pp. 321, 324).",
+   "pagina_pladeco": "359, 376, 315, 321"
   },
   {
    "comuna": "Estación Central",
