@@ -112,9 +112,11 @@ conflicto y los pines de perfiles (enlaces a Streetmix). Los datos están en
 Después de editarlos en QGIS, ejecutar `procesar_red.py`. Las pestañas y los colores se definen en `DETALLE` y `FACT`
 de `index.html`. Se puede abrir directo una pestaña con `index.html#NS`.
 
-En «S. Consolidados», la casilla «Ciclovías existentes que cruzan los sistemas» (simbología, panel derecho) muestra sólo los tramos
-del catastro que llegan a ≤ 50 m (`tolerancia_m`) de los sistemas prendidos. Quedan fuera los que van sobre el mismo eje (≥ 70 % de su
-largo a ≤ 30 m) y los repetidos. Se calcula al abrir el visor (`CRUCES` en `index.html`), sin volver a ejecutar el script.
+En «S. Consolidados», las ciclovías existentes conectadas se miden sólo desde los sistemas de esa pestaña que estén prendidos
+(NS, VM, Bonilla), con las reglas de `procesar_red.py` (tramos a ≤ 50 m, `tolerancia_m`, se consideran conectados). El recuadro
+«km conectados» separa las que cruzan los sistemas de las que se conectan a través de ellas; cada grupo tiene su casilla en la
+simbología. No se suman los tramos que van sobre el mismo eje (≥ 70 % de su largo a ≤ 30 m) ni los repetidos en el catastro. Se
+calcula al abrir el visor (en `index.html`), sin volver a ejecutar el script.
 
 ## Pestaña «Alameda T3» (aporte del tramo 3)
 

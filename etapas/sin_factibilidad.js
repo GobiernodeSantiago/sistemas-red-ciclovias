@@ -22,7 +22,7 @@
     if (on) {
       map.setPaintProperty("det-tramos", "line-color", GRIS);
       if (orig.e) map.setPaintProperty("det-emplaz", "line-color", GRIS);
-      ["det-perf", "det-perf-n", "det-conf", "det-conf-n", "ex-cruce", "ex-cruce-casing"].forEach(id => vis(id, false));
+      ["det-perf", "det-perf-n", "det-conf", "det-conf-n", "ex-cruce", "ex-cruce-casing", "ex-redcon", "ex-redcon-casing"].forEach(id => vis(id, false));
       if (!document.getElementById("vistaPart")?.hidden) leyendaPart();
     } else if (antes) {
       // al volver a la etapa 2 se restablece todo con el render original
