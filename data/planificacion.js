@@ -1,6 +1,6 @@
 window.PLANIFICACION = {
  "fuente": "planificacion_comunal.xlsx",
- "generado": "2026-12-28",
+ "generado": "2026-12-29",
  "instrumentos": [
   {
    "comuna": "Santiago",
@@ -109,12 +109,14 @@ window.PLANIFICACION = {
    "comuna": "Macul",
    "sistemas": "VM",
    "ejes": "Vicuña Mackenna",
-   "piimep": "No encontrado",
-   "piimep_cartera": "—",
+   "piimep": "Vigente (PIIMEP Macul 2024)",
+   "piimep_decreto": "Decreto alcaldicio N° 948, 17-05-2024; D.O. 31-08-2024",
+   "piimep_enlace": "https://www.munimacul.cl/portalnv/wp-content/uploads/2024/09/DECRETO-NRO.-948-2024-APRUEBA-PLAN-DE-INVERSIONES-EN-INFRAESTRUCTURA-DE-MOVILIDAD-Y-ESPACIO-PUBLICO-PIIMEP-MACUL-2024.pdf",
+   "piimep_cartera": "Sí (cartera priorizada en el decreto; plano en munimacul.cl/portalnv/index.php/piimep/)",
    "pladeco": "2020-2026; incluye estudio de PIIMEP (IDI 90) y plan de paseos peatonales (IDI 96)",
    "pladeco_enlace": "https://www.munimacul.cl/transparencia/documentos/pladeco/2020_2026/Informe_Final_PLADECO2020_2026.pdf",
-   "proximo": "Preguntar a SECPLA por PIIMEP y por la actualización del PLADECO",
-   "revisado": "2026-12-17"
+   "proximo": "Pedir a SECPLA el expediente con fichas del PIIMEP; proponer ciclovías en su actualización y en el plan maestro de ciclovías (PLADECO IDI 124)",
+   "revisado": "2026-12-29"
   },
   {
    "comuna": "La Florida",
@@ -1923,6 +1925,46 @@ window.PLANIFICACION = {
    "enlace": "https://storage.googleapis.com/media-recoletacl/wp-content/uploads/2023/09/Tomo-III-Planificacion-Estrategica.pdf",
    "verificacion": "Verificado en documento",
    "pagina": "62"
+  },
+  {
+   "id": "PC-VM-039",
+   "comuna": "Macul",
+   "sistema": "VM",
+   "instrumento": "PIIMEP",
+   "codigo": "ID 92",
+   "nombre": "Mejoramiento luminarias Vicuña Mackenna",
+   "tipo": "Proyecto",
+   "calle": "Av. Vicuña Mackenna entre Rodrigo de Araya y Departamental",
+   "eje": "Vicuña Mackenna",
+   "estado": "Cartera priorizada PIIMEP 2024",
+   "prioridad": "Media",
+   "relacion": "Complementa",
+   "segun_documento": "92 E. Público. Mejoramiento Luminarias Vicuña Mackenna. Av. Vicuña Mackenna entre Rodrigo de Araya y Departamental",
+   "comentario": "Coordinar la iluminación con el diseño de la ciclovía para que cubra también la pista",
+   "fuente": "PIIMEP Macul 2024, Decreto 948 (D.O. 31-08-2024)",
+   "enlace": "https://www.munimacul.cl/portalnv/wp-content/uploads/2024/09/DECRETO-NRO.-948-2024-APRUEBA-PLAN-DE-INVERSIONES-EN-INFRAESTRUCTURA-DE-MOVILIDAD-Y-ESPACIO-PUBLICO-PIIMEP-MACUL-2024.pdf",
+   "verificacion": "Verificado en documento",
+   "pagina": "6"
+  },
+  {
+   "id": "PC-VM-040",
+   "comuna": "Macul",
+   "sistema": "VM",
+   "instrumento": "PIIMEP",
+   "codigo": "ID 7, 8, 9, 10 y 11",
+   "nombre": "Ensanche de calzada de calles transversales a Vicuña Mackenna (Rodrigo de Araya, Aysén, Domingo Arteaga, José Ananías, Juan Mitjans)",
+   "tipo": "Proyecto",
+   "calle": "Entre Av. Vicuña Mackenna y calle Til-Til",
+   "eje": "Vicuña Mackenna",
+   "estado": "Cartera priorizada PIIMEP 2024",
+   "prioridad": "Baja",
+   "relacion": "Sin relación directa",
+   "segun_documento": "7 Ensanche de calzada Avenida Rodrigo de Araya; 8 calle Aysén; 9 calle Domingo Arteaga; 10 calle José Ananías; 11 calle Juan Mitjans, entre Avenida Vicuña Mackenna con calle Til-Til",
+   "comentario": "Revisar las intersecciones con Vicuña Mackenna (giros y cruces) si se ejecutan",
+   "fuente": "PIIMEP Macul 2024, Decreto 948 (D.O. 31-08-2024)",
+   "enlace": "https://www.munimacul.cl/portalnv/wp-content/uploads/2024/09/DECRETO-NRO.-948-2024-APRUEBA-PLAN-DE-INVERSIONES-EN-INFRAESTRUCTURA-DE-MOVILIDAD-Y-ESPACIO-PUBLICO-PIIMEP-MACUL-2024.pdf",
+   "verificacion": "Verificado en documento",
+   "pagina": "8"
   }
  ],
  "matriz": [
@@ -2062,18 +2104,19 @@ window.PLANIFICACION = {
   {
    "comuna": "Macul",
    "sistemas": "VM",
-   "piimep_vigente": "No encontrado",
-   "piimep_ciclovias": "No encontrado",
-   "piimep_eje": "No encontrado",
+   "piimep_vigente": "Sí",
+   "piimep_ciclovias": "No",
+   "piimep_eje": "Sí",
    "pladeco_vigente": "Parcial",
    "pladeco_lineamiento": "Sí",
    "pladeco_eje": "No",
-   "puntaje": 38,
-   "alineamiento": "Medio",
-   "lectura": "Sin PIIMEP. El PLADECO 2020-2026 (vence) incluye un estudio para hacer el PIIMEP y un plan de paseos peatonales; Vicuña Mackenna aparece solo como eje de Metro.",
-   "gestion": "Acompañar la elaboración del PIIMEP para que incluya Vicuña Mackenna.",
-   "lectura_piimep": "Sin PIIMEP.",
+   "puntaje": 63,
+   "alineamiento": "Alto",
+   "lectura": "PIIMEP 2024 vigente, pero su cartera (unas 200 iniciativas) no incluye ciclovías: veredas, resaltos, bacheos, medianas, semáforos y luminarias. En Vicuña Mackenna solo hay luminarias (ID 92) y ensanches de calles que llegan a la avenida (ID 7-11). El PLADECO 2020-2026 sí incluye un plan maestro de ciclovías.",
+   "gestion": "Usar el plan maestro de ciclovías del PLADECO (IDI 124) para que el sistema Vicuña Mackenna entre en la próxima actualización del PIIMEP; coordinar las luminarias de Vicuña Mackenna y los ensanches de las calles transversales con el diseño.",
+   "lectura_piimep": "PIIMEP Macul 2024 (Decreto 948, D.O. 31-08-2024). Cartera priorizada Alta/Media/Baja sin ciclovías ni ciclobandas. En el eje: ID 92 «Mejoramiento Luminarias Vicuña Mackenna», Av. Vicuña Mackenna entre Rodrigo de Araya y Departamental (prioridad Media, p. 6); ID 7-11 ensanche de calzada de Rodrigo de Araya, Aysén, Domingo Arteaga, José Ananías y Juan Mitjans entre Vicuña Mackenna y Til-Til (prioridad Baja, p. 8).",
    "lectura_pladeco": "PLADECO 2020-2026 (por vencer): plan maestro de ciclovías (IDI 124) alineado con el plan metropolitano de SECTRA, priorizando tramos de movilidad intracomunal (pp. 33-34 y 76), y política de uso de la bicicleta (p. 19). Vicuña Mackenna aparece solo como eje de Metro.",
+   "pagina_piimep": "6, 8",
    "pagina_pladeco": "33, 76, 19"
   },
   {
