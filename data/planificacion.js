@@ -84,13 +84,13 @@ window.PLANIFICACION = {
    "sistemas": "NS",
    "ejes": "Av. Independencia",
    "piimep": "Vigente",
-   "piimep_decreto": "D. Ex. 5.116 (26-12-2025)",
+   "piimep_decreto": "D. Ex. 5.116 (26-12-2025); D.O. 25-02-2026",
    "piimep_enlace": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/02/25/44385/01/2770385.pdf",
-   "piimep_cartera": "No encontrada en línea",
+   "piimep_cartera": "Sí: listado de ciclovías y espacios públicos en el decreto (D.O. 25-02-2026, pp. 2-3)",
    "pladeco": "2023-2028 (4 tomos, nov. 2024)",
    "pladeco_enlace": "https://www.independencia.cl/wp-content/uploads/2025/03/Tomo-3-PLADECO-INDEPENDENCIA-revision-final-V-12.11.2024.pdf",
    "proximo": "Pedir cartera PIIMEP a SECPLA. El enlace al tomo 3 del PLADECO ya no funciona (página no encontrada): pedir el documento o el enlace nuevo",
-   "revisado": "2026-12-15"
+   "revisado": "2026-12-29"
   },
   {
    "comuna": "Puente Alto",
@@ -1635,7 +1635,8 @@ window.PLANIFICACION = {
    "comentario": "Oportunidad para que el plan maestro incluya Gran Avenida / San Diego",
    "fuente": "Decreto PIIMEP San Miguel 2026-2036, Diario Oficial 07-04-2026",
    "enlace": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/04/07/44418/01/2788541.pdf",
-   "verificacion": "Por verificar"
+   "verificacion": "Por verificar",
+   "pagina": "2"
   },
   {
    "id": "PC-EA-003",
@@ -1965,6 +1966,25 @@ window.PLANIFICACION = {
    "enlace": "https://www.munimacul.cl/portalnv/wp-content/uploads/2024/09/DECRETO-NRO.-948-2024-APRUEBA-PLAN-DE-INVERSIONES-EN-INFRAESTRUCTURA-DE-MOVILIDAD-Y-ESPACIO-PUBLICO-PIIMEP-MACUL-2024.pdf",
    "verificacion": "Verificado en documento",
    "pagina": "8"
+  },
+  {
+   "id": "PC-NS-019",
+   "comuna": "Independencia",
+   "sistema": "NS",
+   "instrumento": "PIIMEP",
+   "codigo": "Ciclovía N.º 1",
+   "nombre": "Ciclovía Av. Independencia",
+   "tipo": "Ciclovía",
+   "calle": "Av. Independencia entre Cotapos y Santa María",
+   "eje": "Av. Independencia",
+   "estado": "Cartera PIIMEP 2025 (decreto)",
+   "relacion": "Coincide",
+   "segun_documento": "N° 1 CICLOVIA AV. INDEPENDENCIA, ENTRE CALLES COTAPOS - SANTA MARÍA",
+   "comentario": "Mismo eje del sistema Norte-Sur: coordinar con SECPLA para no duplicar el diseño y definir quién la ejecuta",
+   "fuente": "PIIMEP Independencia, D. Ex. 5.116 (D.O. 25-02-2026)",
+   "enlace": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/02/25/44385/01/2770385.pdf",
+   "verificacion": "Verificado en documento",
+   "pagina": "2"
   }
  ],
  "matriz": [
@@ -1982,7 +2002,8 @@ window.PLANIFICACION = {
    "lectura": "PIIMEP contempla normalización y construcción de ciclovías (Mo_1 a Mo_4) y rediseño (Em_2), sin calles publicadas. El PLADECO 2024-2034 pide identificar rutas prioritarias de ciclovías y menciona el eje San Diego solo en diagnóstico.",
    "gestion": "Pedir a SECPLA el plano del PIIMEP y proponer NS y VM como rutas prioritarias del PLADECO.",
    "lectura_piimep": "Vigente (2ª actualización 2026). Contempla normalización y construcción de ciclovías (Mo_1 a Mo_4) y rediseño (Em_2), sin calles publicadas; la cartera por calle requiere clave.",
-   "lectura_pladeco": "PLADECO 2024-2034: pide identificar rutas prioritarias de ciclovías y normalizar las existentes. Menciona el eje San Diego solo en el diagnóstico."
+   "lectura_pladeco": "PLADECO 2024-2034: pide identificar rutas prioritarias de ciclovías y normalizar las existentes. Menciona el eje San Diego solo en el diagnóstico.",
+   "pagina_piimep": "2, 3"
   },
   {
    "comuna": "Providencia",
@@ -2033,7 +2054,8 @@ window.PLANIFICACION = {
    "lectura": "PIIMEP 2026-2036 vigente (22 proyectos) con un «Plan maestro de ciclovías comunal» de prioridad media, sin calles nombradas. PLADECO 2027-2032 en elaboración, en etapa de cartera.",
    "gestion": "Proponer a SECPLA que el plan maestro de ciclovías incluya Gran Avenida / San Diego, y participar en la etapa IV del PLADECO.",
    "lectura_piimep": "PIIMEP 2026-2036 vigente (D. Ex. 852, D.O. 07-04-2026). Cartera de 22 proyectos: N.º 7 «Plan maestro de ciclovías comunal» (prioridad media, ID 2.1.2.1), zonas 30 y pavimentación de aceras, sin calles nombradas.",
-   "lectura_pladeco": "PLADECO 2027-2032 en elaboración, en etapa de cartera de iniciativas."
+   "lectura_pladeco": "PLADECO 2027-2032 en elaboración, en etapa de cartera de iniciativas.",
+   "pagina_piimep": "2"
   },
   {
    "comuna": "San Joaquín",
@@ -2072,17 +2094,18 @@ window.PLANIFICACION = {
    "comuna": "Independencia",
    "sistemas": "NS",
    "piimep_vigente": "Sí",
-   "piimep_ciclovias": "Sin información",
-   "piimep_eje": "Sin información",
+   "piimep_ciclovias": "Sí",
+   "piimep_eje": "Sí",
    "pladeco_vigente": "Sí",
    "pladeco_lineamiento": "Sin información",
    "pladeco_eje": "Sin información",
    "puntaje": 100,
    "alineamiento": "Alto",
-   "lectura": "PIIMEP aprobado en diciembre 2025 y PLADECO 2023-2028; ninguno revisado en detalle.",
-   "gestion": "Pedir cartera PIIMEP; revisar Tomo 3 del PLADECO.",
-   "lectura_piimep": "Aprobado en diciembre 2025, no revisado en detalle.",
-   "lectura_pladeco": "PLADECO 2023-2028, no revisado en detalle."
+   "lectura": "El PIIMEP vigente incluye una ciclovía en Av. Independencia entre Cotapos y Santa María, en el eje del sistema Norte-Sur, dentro de una red de 23 ciclovías. PLADECO 2023-2028 no revisado en detalle.",
+   "gestion": "Coordinar con SECPLA la ciclovía de Av. Independencia del PIIMEP (Cotapos–Santa María) con el diseño del sistema Norte-Sur; revisar Tomo 3 del PLADECO.",
+   "lectura_piimep": "PIIMEP vigente (D. Ex. 5.116, 26-12-2025; D.O. 25-02-2026). La cartera del decreto lista 23 ciclovías; la N.º 1 es Av. Independencia entre Cotapos y Santa María, en el eje del sistema Norte-Sur (p. 2). Otras: Vivaceta, Hipódromo, Lo Caña, La Chimba, El Guanaco, Einstein, Santa Laura, Olivos, Rivera (pp. 2-3).",
+   "lectura_pladeco": "PLADECO 2023-2028, no revisado en detalle.",
+   "pagina_piimep": "2, 3"
   },
   {
    "comuna": "Puente Alto",
@@ -2416,7 +2439,8 @@ window.PLANIFICACION = {
    "lectura": "Revisión rápida (por verificar). Vigente. Cartera con Plan de Ciclovías: segregadas en vías estructurantes, zonas 30, vías verdes junto al Mapocho y conexiones norte-sur sobre el río. 2016-2030: potenciar los modos activos y elaborar el Plan Maestro de Ciclovías y Zonas 30 (pp. 29 y 31, página impresa).",
    "gestion": "Completar la revisión con los documentos completos.",
    "lectura_piimep": "Vigente. Cartera con Plan de Ciclovías: segregadas en vías estructurantes, zonas 30, vías verdes junto al Mapocho y conexiones norte-sur sobre el río.",
-   "lectura_pladeco": "2016-2030: potenciar los modos activos y elaborar el Plan Maestro de Ciclovías y Zonas 30 (pp. 29 y 31, página impresa)."
+   "lectura_pladeco": "2016-2030: potenciar los modos activos y elaborar el Plan Maestro de Ciclovías y Zonas 30 (pp. 29 y 31, página impresa).",
+   "pagina_piimep": "45, 137"
   },
   {
    "comuna": "La Reina",
@@ -2464,8 +2488,9 @@ window.PLANIFICACION = {
    "alineamiento": "Alto",
    "lectura": "Revisión rápida (por verificar). Informe final 2024; diagnóstico revisa el Plan Regional de Ciclovías; cartera no revisada. PLADECO 2021-2026; no revisado en detalle.",
    "gestion": "Completar la revisión con los documentos completos.",
-   "lectura_piimep": "Informe final 2024; diagnóstico revisa el Plan Regional de Ciclovías; cartera no revisada.",
-   "lectura_pladeco": "PLADECO 2021-2026; no revisado en detalle."
+   "lectura_piimep": "Informe final 2024; diagnóstico revisa el Plan Regional de Ciclovías y deja a Peñaflor fuera de él (pp. 84-85); cartera no revisada.",
+   "lectura_pladeco": "PLADECO 2021-2026; no revisado en detalle.",
+   "pagina_piimep": "84, 85"
   },
   {
    "comuna": "Isla de Maipo",
