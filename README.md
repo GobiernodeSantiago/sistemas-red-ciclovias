@@ -114,7 +114,7 @@ de `index.html`. Se puede abrir directo una pestaña con `index.html#NS`.
 
 En «S. Consolidados», las ciclovías existentes conectadas se miden sólo desde los sistemas de esa pestaña que estén prendidos
 (NS, VM, Bonilla), con las reglas de `procesar_red.py` (tramos a ≤ 50 m, `tolerancia_m`, se consideran conectados). El recuadro
-«km conectados» separa las que cruzan los sistemas de las que se conectan a través de ellas; cada grupo tiene su casilla en la
+«km conectados» separa las que intersectan los sistemas del resto de la red conectada; cada grupo tiene su casilla en la
 simbología. No se suman los tramos que van sobre el mismo eje (≥ 70 % de su largo a ≤ 30 m) ni los repetidos en el catastro. Se
 calcula al abrir el visor (en `index.html`), sin volver a ejecutar el script.
 

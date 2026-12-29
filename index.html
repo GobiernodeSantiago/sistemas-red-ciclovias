@@ -1397,7 +1397,7 @@ function filtrarDet(d) {
 // Mismas reglas que activar() en procesar_red.py, pero medidas desde los tramos de factibilidad de esta pestaña:
 // dos tramos se conectan si están a ≤ D.tolerancia_m. Para cada sistema quedan en el catastro de existentes
 //   h_<cod>, d_<cod>: conexiones y km por la red desde el sistema (sin valor = no conectada);
-//   cruza: sistemas que toca directamente; sobre: sistemas con los que comparte eje (≥ 70 % de su largo a ≤ 30 m).
+//   cruza: sistemas cuyo trazado intersecta (las que llegan a ≤ tolerancia sin tocarlo sólo quedan conectadas); sobre: sistemas con los que comparte eje (≥ 70 % de su largo a ≤ 30 m).
 // Los tramos «sobre» el eje ya son parte del sistema y no se suman como red conectada; los repetidos (rep), tampoco.
 const COL_CRUCE = "#2b2b2b", COL_REDCON = "#8a8982", CAPAS_CRUCE = ["ex-redcon-casing", "ex-redcon", "ex-cruce-casing", "ex-cruce"];
 let verCruce = false, verRedCon = false;
@@ -1414,14 +1414,14 @@ let verCruce = false, verRedCon = false;
     return Math.hypot(px - ax - t * x, py - ay - t * y);
   };
   const lado = (a, x, y) => (a[2] - a[0]) * (y - a[1]) - (a[3] - a[1]) * (x - a[0]);
-  const segCerca = (a, b) => !separadas(caja([a]), caja([b]), tol) && (
+  const segCerca = (a, b, m) => !separadas(caja([a]), caja([b]), m) && (
     (lado(a, b[0], b[1]) * lado(a, b[2], b[3]) < 0 && lado(b, a[0], a[1]) * lado(b, a[2], a[3]) < 0) ||
-    dPS(a[0], a[1], b) <= tol || dPS(a[2], a[3], b) <= tol || dPS(b[0], b[1], a) <= tol || dPS(b[2], b[3], a) <= tol);
+    dPS(a[0], a[1], b) <= m || dPS(a[2], a[3], b) <= m || dPS(b[0], b[1], a) <= m || dPS(b[2], b[3], a) <= m);
   const linea = f => { const ss = segs(f.geometry); return { ss, c: caja(ss) }; };
-  const cerca = (A, B) => {   // sólo se comparan los segmentos de A que caen cerca de la caja de B
-    if (separadas(A.c, B.c, tol)) return false;
-    const bs = B.ss.filter(b => !separadas(caja([b]), A.c, tol));
-    return A.ss.some(a => !separadas(caja([a]), B.c, tol) && bs.some(b => segCerca(a, b)));
+  const cerca = (A, B, m = tol) => {   // sólo se comparan los segmentos de A que caen cerca de la caja de B
+    if (separadas(A.c, B.c, m)) return false;
+    const bs = B.ss.filter(b => !separadas(caja([b]), A.c, m));
+    return A.ss.some(a => !separadas(caja([a]), B.c, m) && bs.some(b => segCerca(a, b, m)));
   };
   const ex = D.geo.existentes.features, L = ex.map(linea);
   const vec = ex.map(() => []);
@@ -1445,7 +1445,8 @@ let verCruce = false, verRedCon = false;
         }
       }
       const enEje = sobre / largo >= .7;
-      ex[i].properties[enEje ? "sobre" : "cruza"] += cod + "|";
+      if (enEje) ex[i].properties.sobre += cod + "|";
+      else if (eje.some(e => cerca(L[i], e, 1))) ex[i].properties.cruza += cod + "|";   // 1 m: la capa se exporta simplificada a 1 m
       h[i] = enEje ? 0 : 1; dist[i] = 0;
     }
     // conexiones (por niveles) y km por la red (Dijkstra; el costo es el largo del tramo que se recorre)
@@ -1464,7 +1465,7 @@ let verCruce = false, verRedCon = false;
     for (const i in h) { ex[i].properties["h_" + cod] = h[i]; ex[i].properties["d_" + cod] = +dist[i].toFixed(2); }
   }
 })();
-// Existentes conectadas a los sistemas `subs`: las que los cruzan y las que se alcanzan a través de esas
+// Existentes conectadas a los sistemas `subs`: las que los intersectan y el resto de la red conectada
 function conectadas(subs) {
   const de = (p, k) => subs.some(s => p[k].includes(`|${s.cod}|`));
   const red = D.geo.existentes.features.filter(({ properties: p }) => !p.rep && !de(p, "sobre") && subs.some(s => p["h_" + s.cod] != null));
@@ -1474,8 +1475,8 @@ function conectadas(subs) {
 }
 function textoCruces(d) {
   const c = conectadas(subsDe(d)), def = document.getElementById("defCruce"), def2 = document.getElementById("defRedCon");
-  if (def) def.textContent = `${c.nCruzan} tramos · ${fmt(c.kmCruzan)} km. Se muestran completos, a ≤ ${D.tolerancia_m} m de los sistemas prendidos`;
-  if (def2) def2.textContent = `${c.nResto} tramos · ${fmt(c.kmResto)} km. No tocan un sistema, pero se llega a ellas sin cortes por las que sí`;
+  if (def) def.textContent = `${c.nCruzan} tramos · ${fmt(c.kmCruzan)} km. Su trazado intersecta un sistema prendido; se muestran completos`;
+  if (def2) def2.textContent = `${c.nResto} tramos · ${fmt(c.kmResto)} km. No los cruzan: llegan a ≤ ${D.tolerancia_m} m de un sistema o de otra ciclovía conectada`;
 }
 function mostrarCruces() {   // capas, filtros según los sistemas prendidos y textos de la leyenda
   const d = detActual(), subs = d?.partes ? subsDe(d) : [];
@@ -1500,7 +1501,7 @@ function apagarExistentes() {
 function kmConectados(d, subs, kmSis) {
   const c = conectadas(subs), fila = (col, nom, km) => `<div class="knFila"><i${col ? ` style="background:${col}"` : ""}></i><span>${nom}</span><em>${fmt(km)} km</em></div>`;
   return `<div id="kmConect" class="kpi"><b>${fmt(c.km)} km</b><span>de ciclovías existentes conectadas</span>
-    <div class="knLista">${fila(COL_CRUCE, "Cruzan los sistemas", c.kmCruzan)}${fila(COL_REDCON, "Se conectan a través de ellas", c.kmResto)}</div>
+    <div class="knLista">${fila(COL_CRUCE, "Cruzan los sistemas", c.kmCruzan)}${fila(COL_REDCON, "Conectadas sin cruzarlos", c.kmResto)}</div>
     ${subs.length > 1 ? `<div class="knLista"><div class="knSub">Conectadas a cada sistema</div>${subs.map(s =>
       fila("", esc(s.nombre), conectadas([s]).km)).join("")}</div>
     <p class="ayuda" style="margin:6px 0 0">Los sistemas comparten parte de la red, por eso no se suman entre sí.</p>` : ""}
@@ -1732,7 +1733,7 @@ function leyendaSis(d) {
     (d.partes ? `<label class="ley lPunto lCruce"><input type="checkbox" id="cCruce" ${verCruce ? "checked" : ""}>${linea(COL_CRUCE)}
       <div><b>Ciclovías existentes que cruzan los sistemas</b><span class="def" id="defCruce"></span></div></label>
     <label class="ley lPunto lCruce"><input type="checkbox" id="cRedCon" ${verRedCon ? "checked" : ""}>${linea(COL_REDCON)}
-      <div><b>Red que se conecta a través de ellas</b><span class="def" id="defRedCon"></span></div></label>` : "") +
+      <div><b>Red conectada que no los cruza</b><span class="def" id="defRedCon"></span></div></label>` : "") +
     (d.emplaz ? `<details class="lEmplaz"${abrirCapasSis ? " open" : ""}><summary class="ayuda">Capas del sistema</summary>
       <label class="ley"><input type="checkbox" id="cTramosSis" ${verTramosSis ? "checked" : ""}><div><b>Sistema
         ${esc(nomEmplaz(d))}</b><span class="def">Tramos del análisis de factibilidad</span></div></label>
