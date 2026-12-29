@@ -60,8 +60,8 @@ window.PLANIFICACION = {
    "ejes": "Vicuña Mackenna, Departamental",
    "piimep": "Vigente desde 2026",
    "piimep_decreto": "D. 2.563, corregido por D. 2.601 (17-11-2026), periodo 2026-2036",
-   "piimep_enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/12/Resumen-Ejecutivo-PIIMEP.pdf",
-   "piimep_cartera": "Sí, resumen ejecutivo con 93 iniciativas (56 de movilidad); la memoria (31-08-2026, previa al decreto) agrega la red de ciclovías comunal (pp. 59-60): https://sanjoaquin.cl/wp-content/uploads/2026/09/Memoria-PIIMEP-2026-2036.pdf",
+   "piimep_enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/09/Memoria-PIIMEP-2026-2036.pdf",
+   "piimep_cartera": "Sí: memoria 2026-2036 (97 pp.) con red de ciclovías (pp. 59-60) y cartera (pp. 86-96); también hay un resumen ejecutivo de 22 pp. (10-11-2026) sin ciclovías",
    "pladeco": "No encontrado en línea",
    "proximo": "Pedir a SECPLA el Plan de Ciclovías comunal en elaboración y el detalle de la demarcación de Vicuña Mackenna y Departamental para incluir la ciclovía. Buscar el PLADECO vigente",
    "revisado": "2026-12-29"
@@ -1222,10 +1222,10 @@ window.PLANIFICACION = {
    "relacion": "Complementa",
    "segun_documento": "Proyecto de demarcación y señalización del eje, sin mención de ciclovía",
    "comentario": "Coordinar para que la demarcación incluya la ciclovía del sistema o no la dificulte",
-   "fuente": "PIIMEP San Joaquín 2026-2036, resumen ejecutivo (cartera de movilidad)",
-   "enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/12/Resumen-Ejecutivo-PIIMEP.pdf",
+   "fuente": "Memoria PIIMEP San Joaquín 2026-2036",
+   "enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/09/Memoria-PIIMEP-2026-2036.pdf",
    "verificacion": "Por verificar",
-   "pagina": "16"
+   "pagina": "90"
   },
   {
    "id": "PC-VM-024",
@@ -1241,10 +1241,10 @@ window.PLANIFICACION = {
    "relacion": "Complementa",
    "segun_documento": "Proyecto de demarcación y señalización del eje, sin mención de ciclovía",
    "comentario": "Departamental es un eje del sistema VM: coordinar el diseño",
-   "fuente": "PIIMEP San Joaquín 2026-2036, resumen ejecutivo (cartera de movilidad)",
-   "enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/12/Resumen-Ejecutivo-PIIMEP.pdf",
+   "fuente": "Memoria PIIMEP San Joaquín 2026-2036",
+   "enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/09/Memoria-PIIMEP-2026-2036.pdf",
    "verificacion": "Por verificar",
-   "pagina": "16"
+   "pagina": "90"
   },
   {
    "id": "PC-SR-001",
@@ -1259,10 +1259,10 @@ window.PLANIFICACION = {
    "relacion": "Complementa",
    "segun_documento": "Proyecto de demarcación y señalización del eje, sin mención de ciclovía",
    "comentario": "Santa Rosa no es parte de un sistema; se mantiene como referencia. Eje del sistema Santa Rosa (fuera del piloto NS y VM)",
-   "fuente": "PIIMEP San Joaquín 2026-2036, resumen ejecutivo (cartera de movilidad)",
-   "enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/12/Resumen-Ejecutivo-PIIMEP.pdf",
+   "fuente": "Memoria PIIMEP San Joaquín 2026-2036",
+   "enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/09/Memoria-PIIMEP-2026-2036.pdf",
    "verificacion": "Por verificar",
-   "pagina": "15"
+   "pagina": "90"
   },
   {
    "id": "PC-SR-002",
@@ -1277,10 +1277,10 @@ window.PLANIFICACION = {
    "relacion": "Complementa",
    "segun_documento": "Estudio y materialización de semáforo peatonal",
    "comentario": "Santa Rosa no es parte de un sistema; se mantiene como referencia. Cruce seguro sobre el eje del sistema Santa Rosa",
-   "fuente": "PIIMEP San Joaquín 2026-2036, resumen ejecutivo (cartera de movilidad)",
-   "enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/12/Resumen-Ejecutivo-PIIMEP.pdf",
+   "fuente": "Memoria PIIMEP San Joaquín 2026-2036",
+   "enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/09/Memoria-PIIMEP-2026-2036.pdf",
    "verificacion": "Por verificar",
-   "pagina": "17"
+   "pagina": "91"
   },
   {
    "id": "PC-VM-025",
@@ -2371,7 +2371,7 @@ window.PLANIFICACION = {
    "relacion": "Coincide",
    "segun_documento": "5 Vicuña Mackenna, desde Celia Solar hasta Isabel Riquelme, Ciclovía, 1,52 km. Las ciclovías, construidas en calzada, y las pistas recreativas, ubicadas en la acera o platabanda, no son utilizadas con alta frecuencia.",
    "comentario": "Tramo existente sobre el eje: evaluar si se normaliza e integra al sistema o se reemplaza",
-   "fuente": "Memoria PIIMEP San Joaquín 2026-2036 (31-08-2026)",
+   "fuente": "Memoria PIIMEP San Joaquín 2026-2036",
    "enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/09/Memoria-PIIMEP-2026-2036.pdf",
    "verificacion": "Verificado en documento",
    "pagina": "59"
@@ -2390,7 +2390,7 @@ window.PLANIFICACION = {
    "relacion": "Complementa",
    "segun_documento": "3 Departamental, desde Av. Santa Rosa hasta Vicuña Mackenna, Pista Recreativa, 2 km. Las pistas recreativas, que son las más antiguas, tienen un bajo estándar constructivo, con pistas muy estrechas y sinuosas.",
    "comentario": "Bajo estándar: no sirve como red del sistema; considerar reemplazo en el diseño",
-   "fuente": "Memoria PIIMEP San Joaquín 2026-2036 (31-08-2026)",
+   "fuente": "Memoria PIIMEP San Joaquín 2026-2036",
    "enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/09/Memoria-PIIMEP-2026-2036.pdf",
    "verificacion": "Verificado en documento",
    "pagina": "59"
@@ -2409,7 +2409,7 @@ window.PLANIFICACION = {
    "relacion": "Complementa",
    "segun_documento": "En el marco del proyecto regional de diseño de ciclovías intercomunales (financiamiento FNDR, código IDI N° 40047226-0), se seleccionaron: 2 URETA COX-CAPITÁN PRAT, inicio SANTA ROSA, término VICUÑA MACKENNA, SAN JOAQUÍN, 2,3 km",
    "comentario": "Proyecto del propio GORE que llega al eje: coordinar el empalme en el mismo estudio",
-   "fuente": "Memoria PIIMEP San Joaquín 2026-2036 (31-08-2026)",
+   "fuente": "Memoria PIIMEP San Joaquín 2026-2036",
    "enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/09/Memoria-PIIMEP-2026-2036.pdf",
    "verificacion": "Verificado en documento",
    "pagina": "60"
@@ -2428,7 +2428,7 @@ window.PLANIFICACION = {
    "relacion": "Coincide",
    "segun_documento": "Es también atingente, para asegurar la continuidad de las redes, que se pueda regularizar y reconstruir con las normas vigentes: (...) 2) Las intersecciones y conexiones de las ciclovías, como la de Av. Carlos Valdovinos con Av. Vicuña Mackenna y Av. Carlos Valdovinos con Isabel Riquelme por la calzada poniente de Av. Vicuña Mackenna.",
    "comentario": "Nodo del sistema: incluirlo en el diseño de Vicuña Mackenna",
-   "fuente": "Memoria PIIMEP San Joaquín 2026-2036 (31-08-2026)",
+   "fuente": "Memoria PIIMEP San Joaquín 2026-2036",
    "enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/09/Memoria-PIIMEP-2026-2036.pdf",
    "verificacion": "Verificado en documento",
    "pagina": "60"
@@ -2446,7 +2446,7 @@ window.PLANIFICACION = {
    "relacion": "Complementa",
    "segun_documento": "Se está levantando un Plan de Ciclovías que propone mejorar y complementar las ciclovías existentes. Así mismo, se han coordinado acciones con el Gobierno Regional para coordinar las propuestas comunales e intercomunales a nivel del Plan Regional de Ciclovías.",
    "comentario": "Oportunidad para que el plan incorpore el sistema Vicuña Mackenna",
-   "fuente": "Memoria PIIMEP San Joaquín 2026-2036 (31-08-2026)",
+   "fuente": "Memoria PIIMEP San Joaquín 2026-2036",
    "enlace": "https://sanjoaquin.cl/wp-content/uploads/2026/09/Memoria-PIIMEP-2026-2036.pdf",
    "verificacion": "Verificado en documento",
    "pagina": "59"
@@ -2535,9 +2535,9 @@ window.PLANIFICACION = {
    "alineamiento": "Alto",
    "lectura": "PIIMEP 2026-2036 vigente. La cartera no trae ciclovías como proyecto, pero la memoria diagnostica la red (incluye la ciclovía existente de Vicuña Mackenna entre Celia Solar e Isabel Riquelme), informa un Plan de Ciclovías comunal en elaboración y prioriza cuatro ejes del diseño intercomunal del GORE. En Vicuña Mackenna y Departamental hay demarcación y señalización. PLADECO sin revisar.",
    "gestion": "Coordinar con SECPLA el Plan de Ciclovías comunal y la demarcación de Vicuña Mackenna y Departamental con el sistema; regularizar la conexión Carlos Valdovinos con Vicuña Mackenna, que la memoria pide. Buscar el PLADECO vigente.",
-   "lectura_piimep": "PIIMEP 2026-2036 vigente: 93 iniciativas en el resumen ejecutivo, ninguna ciclovía; en los ejes, demarcación y señalización de Vicuña Mackenna ($180 millones) y Departamental ($130 millones), prioridad media (resumen, pp. 16 y 9). La memoria (31-08-2026) agrega el capítulo «Red de ciclovías comunal» (pp. 59-60): 17,5 km existentes, entre ellos la ciclovía de Vicuña Mackenna (Celia Solar–Isabel Riquelme, 1,52 km) y la pista recreativa de Departamental (Santa Rosa–Vicuña Mackenna, 2 km); un Plan de Ciclovías comunal en elaboración; cuatro ejes del diseño de ciclovías intercomunales del GORE (IDI 40047226-0): Santa Rosa, Ureta Cox–Capitán Prat (hasta Vicuña Mackenna), 1° de Mayo y Lo Ovalle; y regularizar la conexión Carlos Valdovinos con Vicuña Mackenna.",
+   "lectura_piimep": "PIIMEP 2026-2036 vigente: 93 iniciativas en el resumen ejecutivo, ninguna ciclovía; en los ejes, demarcación y señalización de Vicuña Mackenna ($180 millones) y Departamental ($130 millones), prioridad media (memoria, p. 90). La memoria (31-08-2026) agrega el capítulo «Red de ciclovías comunal» (pp. 59-60): 17,5 km existentes, entre ellos la ciclovía de Vicuña Mackenna (Celia Solar–Isabel Riquelme, 1,52 km) y la pista recreativa de Departamental (Santa Rosa–Vicuña Mackenna, 2 km); un Plan de Ciclovías comunal en elaboración; cuatro ejes del diseño de ciclovías intercomunales del GORE (IDI 40047226-0): Santa Rosa, Ureta Cox–Capitán Prat (hasta Vicuña Mackenna), 1° de Mayo y Lo Ovalle; y regularizar la conexión Carlos Valdovinos con Vicuña Mackenna.",
    "lectura_pladeco": "Sin información.",
-   "pagina_piimep": "16, 9"
+   "pagina_piimep": "59, 60, 90"
   },
   {
    "comuna": "San Bernardo",
