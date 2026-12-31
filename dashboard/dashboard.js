@@ -199,6 +199,8 @@
     <i style="width:${Math.max(2, n / (total || 1) * 100)}%;background:${colores[k] || "#9aa0a6"}"></i><b>${n}</b></div>`).join("")}</div>`;
   const contar = (xs, f) => { const m = new Map(); xs.forEach(x => { const k = f(x) || "Sin dato"; m.set(k, (m.get(k) || 0) + 1); }); return [...m]; };
   const enlace = u => /^https:\/\//.test(u || "") ? ` <a href="${e(u)}" target="_blank" rel="noopener">ver ↗</a>` : "";
+  // Texto con direcciones https: las convierte en enlaces «documento ↗».
+  const conEnlaces = t => e(t).replace(/https:\/\/[^\s<"]+/g, u => `<a href="${u}" target="_blank" rel="noopener">documento ↗</a>`);
   // Enlace al documento fuente de una iniciativa: su propio enlace o el del instrumento de la comuna.
   // Si es un PDF y la fuente indica la página («p. 326»), abre en esa página.
   function docDe(i) {
@@ -278,7 +280,7 @@
         <div class="ley">${CRIT.map(c => `<span><b>${c[1]}</b> ${e(c[2])}</span>`).join("")}</div>
         <div class="ley">${Object.entries(VAL).filter(([k]) => k !== "No encontrado").map(([k, c]) => `<span><i class="chip" style="width:12px;height:10px;background:${c}"></i> ${k}</span>`).join("")}</div>
         ${m0 ? `<div class="detalle"><b>${e(m0.comuna)}</b><br><b>Gestión sugerida:</b> ${e(m0.gestion)}
-          ${i0 ? `<br><b>PIIMEP:</b> ${e(i0.piimep)}${i0.piimep_decreto ? " · " + e(i0.piimep_decreto) : ""}${enlace(i0.piimep_enlace)}
+          ${i0 ? `<br><b>PIIMEP:</b> ${e(i0.piimep)}${i0.piimep_decreto ? " · " + conEnlaces(i0.piimep_decreto) : ""}${enlace(i0.piimep_enlace)}
           <br><b>PLADECO:</b> ${e(i0.pladeco)}${enlace(i0.pladeco_enlace)}<br><b>Próximo paso:</b> ${e(i0.proximo)}` : ""}</div>` : ""}
       </div>
       ${reg ? (() => { const hechas = new Set(mat.map(m => normC(m.comuna)));

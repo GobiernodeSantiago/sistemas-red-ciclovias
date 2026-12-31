@@ -19,6 +19,7 @@
   const estadoDe = t => /^vigente/i.test(t || "") ? "Vigente" : /consulta|elabora|actualiza/i.test(t || "") ? "En consulta o elaboración" : "No encontrado";
   const colEstado = e => (ESTADO.find(x => x[0] === e) || ESTADO[2])[1];
   const enlace = (u, t = "ver ↗") => /^https:\/\//.test(u || "") ? `<a href="${esc_(u)}" target="_blank" rel="noopener">${t}</a>` : "";
+  const conEnlaces = t => esc_(t).replace(/https:\/\/[^\s<"]+/g, u => `<a href="${u}" target="_blank" rel="noopener">documento ↗</a>`);
 
   const instr = P.instrumentos || [], inis = P.iniciativas || [], matriz = P.matriz || [];
   // Comunas urbanas (ámbito del Plan Maestro de Ciclovías): las 32 de la provincia de Santiago, San Bernardo y Puente Alto.
@@ -227,7 +228,7 @@
       <h3>Instrumentos por comuna</h3>
       ${coms.map(c => `<div class="com"><b>${esc_(c.comuna)}</b>
         <div class="est"><span>PIIMEP</span><span><i style="background:${colEstado(estadoDe(c.piimep))}"></i>${esc_(c.piimep || "—")}
-          ${c.piimep_decreto ? `<br><small>${esc_(c.piimep_decreto)}</small>` : ""} ${enlace(c.piimep_enlace)}</span>
+          ${c.piimep_decreto ? `<br><small>${conEnlaces(c.piimep_decreto)}</small>` : ""} ${enlace(c.piimep_enlace)}</span>
           <span>PLADECO</span><span>${esc_(c.pladeco || "—")} ${enlace(c.pladeco_enlace)}</span></div>
         ${c.proximo ? `<div class="px">Próximo paso: ${esc_(c.proximo)}</div>` : ""}</div>`).join("")}
       <p class="nota">Fuente: ${esc_(P.fuente)}, procesado el ${esc_(P.generado)}.</p>`;
