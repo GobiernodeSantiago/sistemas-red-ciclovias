@@ -1,6 +1,6 @@
 window.PLANIFICACION = {
  "fuente": "planificacion_comunal.xlsx",
- "generado": "2026-12-30",
+ "generado": "2026-12-31",
  "instrumentos": [
   {
    "comuna": "Santiago",
@@ -3021,7 +3021,7 @@ window.PLANIFICACION = {
    "alineamiento": "Alto",
    "lectura": "PIIMEP 2023-2033 vigente (D.O. 25-04-2024). Gran Avenida es el eje con más obras de la cartera: mejoramiento integral de cruces (seguridad vial, en Gran Avenida, Gran Avenida Norte y Sur), veredas, pavimento y sumideros por anegamiento, varias urgentes. La única ciclovía es el «Plan maestro de ciclovía» en Goycolea, que cruza Gran Avenida. El PLADECO 2019-2025 (vencido) nombra Gran Avenida para ciclovías; hay un PLADECO nuevo sin revisar.",
    "gestion": "Coordinar con SECPLA que los cruces, veredas y pavimentos de Gran Avenida del PIIMEP se diseñen junto con la ciclovía del sistema, y conectar el plan de ciclovía de Goycolea. Revisar el PLADECO nuevo.",
-   "lectura_piimep": "1.er PIIMEP 2023-2033 (D. 2.529, D.O. 25-04-2024). Cartera de unas 80 iniciativas con carácter Urgente o Alta. En Gran Avenida: 2.4.1 seguridad vial y mejoramiento integral de cruces (E, H, B Gran Avenida Norte, C Gran Avenida Sur; Alta), 2.1.2 veredas (S Urgente; T, U Alta), 2.3.2 pavimento (M Urgente; N Alta) y 2.4.3 sumideros por anegamiento (A, E, H Urgente). Entorno de las estaciones intermodales La Cisterna y Lo Ovalle (2.2.1-A, 2.2.1-B, 2.2.2-A). Ciclovías: 2.4.2 Programa de construcción de Plan maestro de ciclovía en Goycolea (K, L; Alta). La «Vicuña Mackenna» de la cartera es la calle de La Cisterna, no el sistema VM.",
+   "lectura_piimep": "1.er PIIMEP 2023-2033 (D. 2.529, D.O. 25-04-2024). Cartera de unas 80 iniciativas con carácter Urgente o Alta. En Gran Avenida: 2.4.1 seguridad vial y mejoramiento integral de cruces (E, H, B Gran Avenida Norte, C Gran Avenida Sur; Alta), 2.1.2 veredas (S Urgente; T, U Alta), 2.3.2 pavimento (M Urgente; N Alta) y 2.4.3 sumideros por anegamiento (A, E, H Urgente). Entorno de las estaciones intermodales La Cisterna y Lo Ovalle (2.2.1-A, 2.2.1-B, 2.2.2-A). Ciclovías: 2.4.2 Programa de construcción de Plan maestro de ciclovía en Goycolea (K, L; Alta).",
    "lectura_pladeco": "PLADECO 2019-2025 (vencido): proyecto de ciclovías que nombra Gran Avenida y vialidad inclusiva en Gran Avenida entre Lo Ovalle y Vespucio. Vecinos piden red de ciclovías y más ciclovías «además de la Gran Avenida» (p. 261). Hay un PLADECO nuevo sin revisar.",
    "pagina_pladeco": "327, 340, 261"
   },
