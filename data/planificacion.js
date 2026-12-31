@@ -228,7 +228,7 @@ window.PLANIFICACION = {
    "sistemas": "Extensión Alameda, Bonilla",
    "ejes": "Alameda; eje Bonilla",
    "piimep": "Vigente 2026-2035 (versión final de Mapocho Consultores, 2024)",
-   "piimep_decreto": "D. Alcaldicio N° 259/2026, 27-03-2026 (promulga); aprobado por el Concejo (Acuerdo N° 69/2024, 28-05-2024). Publicación en el Diario Oficial por confirmar",
+   "piimep_decreto": "D. Alcaldicio N° 259/2026, 27-03-2026 (promulga); aprobado por el Concejo (Acuerdo N° 69/2024, 28-05-2024). Publicación en el Diario Oficial por confirmar. Decreto: https://drive.google.com/file/d/1w5nSySlQyGRQPIT1dm_gprE4mIMbMXm2/view",
    "piimep_enlace": "https://drive.google.com/file/d/11NK16EeEAYwy4wcGzZktCF3paTCrbwv6/view",
    "piimep_cartera": "Sí: cartera por calle con priorización (Relevante, Alta, Media, Baja), sin montos",
    "pladeco": "2018-2022 vencido (cargado)",
@@ -2816,6 +2816,26 @@ window.PLANIFICACION = {
    "enlace": "https://www.diariooficial.interior.gob.cl/publicaciones/2024/05/16/43852/01/2491544.pdf",
    "verificacion": "Por verificar",
    "pagina": 4
+  },
+  {
+   "id": "PC-EA-013",
+   "comuna": "Lo Prado",
+   "sistema": "Bonilla",
+   "instrumento": "PIIMEP",
+   "codigo": "2.2.4",
+   "nombre": "Diseño y construcción de sistema de infiltración de aguas lluvias",
+   "tipo": "Proyecto",
+   "calle": "Tramos de 9 de Julio, Capitán Trizano, Corona Sueca, Coronel Alfonso Ugarte, Crisantemos, Dorsal, Ecuador, Gabriela Mistral, General Oscar Bonilla, Jack London, Los Alerces y otras",
+   "eje": "General Oscar Bonilla",
+   "estado": "Cartera priorizada PIIMEP 2026-2035",
+   "prioridad": "Alta (27,02 pts)",
+   "relacion": "Complementa",
+   "segun_documento": "2.2.4 Diseño y construcción de sistema de infiltración de aguas lluvias — Tramos de 9 de Julio, … General Oscar Bonilla, … — Alta, 27,02",
+   "comentario": "Obras de aguas lluvias en Bonilla: coordinarlas con el diseño de la ciclovía",
+   "fuente": "PIIMEP Lo Prado 2026-2035 (informe final, Mapocho Consultores 2024; D.A. 259/2026)",
+   "enlace": "https://drive.google.com/file/d/11NK16EeEAYwy4wcGzZktCF3paTCrbwv6/view",
+   "verificacion": "Verificado en documento",
+   "pagina": 69
   }
  ],
  "matriz": [
