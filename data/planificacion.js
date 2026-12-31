@@ -228,7 +228,7 @@ window.PLANIFICACION = {
    "sistemas": "Extensión Alameda, Bonilla",
    "ejes": "Alameda; eje Bonilla",
    "piimep": "Vigente 2026-2035 (versión final de Mapocho Consultores, 2024)",
-   "piimep_decreto": "D. Alcaldicio N° 259/2026, 27-03-2026 (promulga); aprobado por el Concejo (Acuerdo N° 69/2024, 28-05-2024). Publicación en el Diario Oficial por confirmar. Decreto: https://drive.google.com/file/d/1w5nSySlQyGRQPIT1dm_gprE4mIMbMXm2/view",
+   "piimep_decreto": "D. Alcaldicio N° 259/2026, 27-03-2026 (promulga); aprobado por el Concejo (Acuerdo N° 69/2024, 28-05-2024). Publicación en el Diario Oficial por confirmar",
    "piimep_enlace": "https://drive.google.com/file/d/11NK16EeEAYwy4wcGzZktCF3paTCrbwv6/view",
    "piimep_cartera": "Sí: cartera por calle con priorización (Relevante, Alta, Media, Baja), sin montos",
    "pladeco": "2018-2022 vencido (cargado)",
